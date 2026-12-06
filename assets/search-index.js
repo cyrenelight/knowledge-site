@@ -150,6 +150,66 @@ window.SEARCH_INDEX = [
   "k": " 第 5 课：团队协作流程 一个人用 Git 是备份， 一群人用 Git 是工程。 这一课在整条路的哪里 第4课 远程仓库 第5课 团队协作 ← 终点 一、最常见的工作流：GitHub Flow 1. 从 main 开分支 2. 改代码、提交 3. 推上去、开 Pull Request 4. 别人 review 5. 合并到 main 6. 删掉分支 分支活不过几天。 二、Pull Request 是什么 PR = \"我改好了，请把我的分支合并进主干\"。 ① 推分支到 GitHub ② 网页上点 \"Compare & pull request\" ③ 写清楚：改了什么、为什么改 ④ 作者 review（提意见 / 要求改） ⑤ 改进 → 再 push（PR 自动更新） ⑥ 点 \"Merge pull request\" PR 描述模板 markdown 改了什么 修复了搜索框输入中文时闪退 为什么 输入法组合期间触发了 input 事件，v model 拿到空值 怎么测的 Chrome 120 + 微软拼音，输入\"测试\"不再闪退 关联 issue Closes 42 写上 Closes 42 ，合并后会自动关闭那个 issue。 三、先同步再开发（每天第一件事） bash git switch main git pull 拿到别人的改动 git switch c feature x 再"
  },
  {
+  "t": "Kali 学习路线",
+  "s": "Kali 与渗透测试 · 九篇，从装好到会用",
+  "u": "pages/kali00-track.html",
+  "k": " Kali 学习路线：从「装好了」到「会用」 装完 Kali 最大的问题是： 几百个工具，不知道从哪个点开。 这一篇在整条路的哪里 装好 Kali（第 2 篇） ↓ 会用它做一次扫描（第 3~6 篇） ← 你在这里 ↓ 能跑完整流程 + 写报告 一、先把三件事想清楚 问题 答案 Kali 是什么 Debian + 预装 600 多个安全工具的 发行版 装了就会渗透吗 不会 。工具是锤子，懂原理的人用记事本也能干活 能当日常系统吗 不建议。它是工具箱，不是家 二、学习顺序（别乱跳） ① 网络基础 IP / 端口 / 协议 ← 没这个，nmap 输出看不懂 ② 信息收集 nmap / whatweb / curl ③ Web 测试 burp / ffuf / sqlmap ← 岗位最多 ④ 漏洞利用 searchsploit / metasploit ⑤ 密码 hashcat / john ⑥ 报告 把发现写成能交付的文档 ::: warn 不要一上来就开 metasploit 不知道目标开了什么端口、跑什么版本，msf 的模块根本选不出来。 顺序反了，工具再强也没用。 ::: 三、四篇教程 篇 讲什么 学完能干什么 [第 2 篇：安装与环境](kali01 install.html) VirtualBox 装 Kali 有台能用的 Kali [第 3 篇：基本使用](kali02 b"
+ },
+ {
+  "t": "第 2 篇：安装与环境",
+  "s": "Kali 与渗透测试 · VirtualBox 装 Kali 实录",
+  "u": "pages/kali01-install.html",
+  "k": " 第 2 篇：安装 Kali（VirtualBox 实录） 本篇记录的是 真实装一遍的过程 ，包括踩过的两个坑。 一、先看配置要求 项 最低 建议 内存 2 GB 8 GB CPU 1 核 4 核 磁盘 20 GB 60 GB （动态分配） 显卡 默认 VBoxSVGA + 128 MB ::: tip 磁盘放哪 别放 C 盘 。装完工具集大概占 20 GB，放 D 盘更宽裕。 ::: 二、下载镜像 官方地址： https://www.kali.org/get kali/ 选 Installer Images （不要 Live 版，Live 不能持久保存）。 国内建议用镜像站，速度快十倍： https://mirrors.tuna.tsinghua.edu.cn/kali images/current/ https://mirrors.bfsu.edu.cn/kali images/current/ 下载完 一定校验 SHA256 ： bash Windows PowerShell Get FileHash kali linux 2026.3 installer amd64.iso Algorithm SHA256 和同目录 SHA256SUMS 里的值对比，一致才用。 三、创建虚拟机（命令行最快） powershell $vb = \"C:\\Program Files\\Oracle"
+ },
+ {
+  "t": "第 3 篇：基本使用",
+  "s": "Kali 与渗透测试 · 终端、sudo、换源、快照",
+  "u": "pages/kali02-basics.html",
+  "k": " 第 3 篇：Kali 基本使用 装好之后最该熟悉的不是工具，是 这个系统怎么用 。 一、桌面与终端 位置 用途 Applications 菜单 工具按分类列好了（01 信息收集、03 Web…） 终端 Ctrl+Alt+T 你 90% 的时间在这 文件管理器 和 Windows 差不多 右侧工作区 可以开多个虚拟桌面 二、四个必须记住的命令 bash sudo apt update 刷新软件列表（装东西前必做） sudo apt install 包名 装软件 ls / cd / cat 看、进、读 man 命令 看手册（按 q 退出） 三、权限：为什么老要 sudo bash whoami 我是谁 → kali sudo 命令 临时用管理员权限 sudo i 直接变成 root（危险，少用） ::: warn Kali 默认不用 root 登录 这是好事。 权限越高，手滑的破坏力越大。 用 sudo 相当于\"这一步我需要权限\"，系统会给你一次机会想清楚。 ::: 让 sudo 免密（可选） bash echo \"kali ALL=(ALL) NOPASSWD: ALL\" sudo tee /etc/sudoers.d/kali sudo chmod 440 /etc/sudoers.d/kali 自己的虚拟机里方便； 真实服务器别这么干 。 四、换源（国内必做） Kali 202"
+ },
+ {
+  "t": "第 4 篇：信息收集",
+  "s": "Kali 与渗透测试 · ss / nmap / whatweb / searchsploit",
+  "u": "pages/kali03-info.html",
+  "k": " 第 4 篇：信息收集（nmap 四件套） 渗透测试的第一步永远不是攻击，是 看清目标 。 一、为什么先做这个 不知道开什么端口 → 不知道跑什么服务 → 不知道该查什么漏洞 信息收集决定了后面所有选择。 二、 ss ：看本机开了哪些端口 bash ss tlnp 参数 作用 t TCP l 只看监听 n 显示端口号（不解析服务名） p 显示进程 LISTEN 0 128 0.0.0.0:22 users:((\"sshd\",pid=812)) LISTEN 0 128 127.0.0.1:631 users:((\"cupsd\",pid=901)) 地址 含义 0.0.0.0:22 所有网卡都能连（ 对外 ） 127.0.0.1:631 只有本机能连（ 对内 ） 三、 nmap ：从外面看目标 bash nmap sV 127.0.0.1 参数 作用 场景 sV 探测服务版本 最常用 sS SYN 半开（要 sudo） 快、不易留日志 p 22,80 指定端口 知道看什么 p 全部 65535 个 全面 A 版本+系统+脚本 信息最多，最慢 T4 加速 内网 sn 只探活 找在线主机 输出怎么读 PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 10.0p2 Debian 4 80/tcp open http nginx 1.24."
+ },
+ {
+  "t": "第 5 篇：Web 测试",
+  "s": "Kali 与渗透测试 · burp / ffuf / sqlmap / DVWA",
+  "u": "pages/kali04-web.html",
+  "k": " 第 5 篇：Web 测试入门 岗位最多、门槛最低、最实用的方向。 一、先搭靶场 DVWA 是最经典的入门靶场（故意做了一堆漏洞）： bash sudo apt install y docker.io sudo docker run d p 80:80 vulnerables/web dvwa 浏览器打开 http://127.0.0.1 ，默认账号 admin / password ， 进去后在 DVWA Security 里把难度调成 Low 。 二、burpsuite：抓包改包 Web 测试的核心工具。作用是 拦下浏览器和服务器之间的请求 ，让你随便改。 基本流程 ① 启动 burpsuite（菜单 03 Web Application Analysis） ② 浏览器设置代理 127.0.0.1:8080 ③ 打开 Proxy → Intercept is on ④ 在网页上随便点一下 → 请求被拦住 ⑤ 改参数（比如把 id=1 改成 id=2）→ Forward ::: tip 为什么它最重要 网页上看到什么，不代表服务器收到什么。 有了抓包，你才能看到隐藏字段、改价格、改 ID —— 这是\"手工测试\"的起点。 ::: 三、目录爆破：ffuf / gobuster 网站有隐藏路径（ /admin 、 /backup.zip ），你可以用字典去猜。 bash ffuf w "
+ },
+ {
+  "t": "第 6 篇：漏洞利用",
+  "s": "Kali 与渗透测试 · searchsploit / metasploit",
+  "u": "pages/kali05-exploit.html",
+  "k": " 第 6 篇：漏洞利用（searchsploit 与 metasploit） 从\"知道有洞\"到\"证明能打通\"，中间隔着一整套流程。 一、先划清界限 ::: danger 只在靶机上练 Metasploitable2 ：专门设计成有漏洞的虚拟机 DVWA ：Web 靶场 VulnHub / TryHackMe ：合法的练习平台 对任何 真实系统 做这一步，都可能构成犯罪。 ::: 二、searchsploit：先查有没有现成的 bash searchsploit apache 2.4 输出： Apache 2.4.x Denial of Service linux/dos/12345.py bash searchsploit w apache 2.4 给网页链接 searchsploit m 12345 拷脚本到当前目录 先读脚本再跑 —— 看看它需要什么参数、会做什么。 三、metasploit：利用框架 bash sudo msfconsole 进到 msf6 提示符后，流程永远是这四步： search 模块名 → use 模块 → set 参数 → run 举例（对 Metasploitable2） bash msf6 search vsftpd msf6 use exploit/unix/ftp/vsftpd_234_backdoor msf6 show options ms"
+ },
+ {
+  "t": "第 7 篇：密码与哈希",
+  "s": "Kali 与渗透测试 · hashcat / john / hydra",
+  "u": "pages/kali06-password.html",
+  "k": " 第 7 篇：密码与哈希 学这个不是为了\"盗号\"，是为了 理解密码为什么会被破 。 一、先分清两个东西 概念 是什么 能不能反推 加密 可逆，有密钥 有密钥就能 哈希 单向，固定长度 理论上不能，只能\"猜\" 网站存密码存的是 哈希 （比如 5f4dcc3b5aa765d61d8327deb882cf99 就是 password 的 MD5）。 所谓\"破解哈希\"，其实是 拿字典里的词一个个算，比对结果 。 二、hashcat：离线破解 bash 先认哈希类型 hashid '5f4dcc3b5aa765d61d8327deb882cf99' 字典攻击（ m 0 = MD5， a 0 = 字典模式） hashcat m 0 a 0 hash.txt /usr/share/wordlists/rockyou.txt 参数 意思 m 0 MD5（还有 1000=SHA1、1800=sha512crypt…） a 0 字典模式 a 3 掩码（暴力） show 看已破解结果 ::: tip 破解速度取决于三件事 1. 哈希算法 （MD5 比 bcrypt 快几百万倍） 2. 密码复杂度 （8 位纯数字几分钟，12 位混合要好几年） 3. 字典质量 ::: 三、john：另一种选择 bash john wordlist=/usr/share/wordlists/rockyou.txt hash."
+ },
+ {
+  "t": "第 8 篇：无线测试",
+  "s": "Kali 与渗透测试 · aircrack-ng 与虚拟机限制",
+  "u": "pages/kali07-wireless.html",
+  "k": " 第 8 篇：无线测试 这一篇先说结论： 虚拟机基本做不了 ，要用真机 + 外置网卡。 一、为什么虚拟机不行 无线测试需要网卡进入 监听模式（monitor mode） ，能抓到所有空口数据包。 条件 虚拟机 网卡能切监听模式 ❌ 虚拟机看到的是\"虚拟网卡\"，没有这个能力 能抓到管理帧 ❌ 能注入数据包 ❌ 必须：真实网卡 + 支持监听模式（常见芯片：Atheros AR9271、RTL8812AU） 。 二、aircrack ng 套件在干什么 工具 作用 airmon ng 把网卡切成监听模式 airodump ng 抓包，看周围有哪些 AP、哪些客户端 aireplay ng 注入包（强制客户端重连，抓握手包） aircrack ng 用握手包 + 字典离线破解 三、流程（概念，别在别人网络上跑） bash 1. 切监听模式 sudo airmon ng start wlan0 2. 扫描周围 AP sudo airodump ng wlan0mon 3. 锁定目标，抓握手包 sudo airodump ng c 6 bssid AA:BB:CC:DD:EE:FF w cap wlan0mon 4. 抓包到手后离线破解（这步在自己机器上做） aircrack ng w rockyou.txt cap 01.cap 四、法律边界（这里最严） ::: danger 三条铁律 1."
+ },
+ {
+  "t": "第 9 篇：数字取证",
+  "s": "Kali 与渗透测试 · autopsy / volatility / binwalk",
+  "u": "pages/kali08-forensics.html",
+  "k": " 第 9 篇：数字取证入门 渗透是\"找门进去\"，取证是\"从废墟里还原发生了什么\"。 一、取证的铁律：只读 ::: danger 第一原则 永远不要修改原始证据。 拿到磁盘镜像、内存文件、日志，第一件事是做 副本 ，所有分析都在副本上做。 改一个字节，证据就失去法律效力。 ::: 二、三个层次 层次 对象 工具 磁盘取证 硬盘镜像 dd / dcfldd / autopsy 内存取证 内存转储 volatility / volatility3 文件取证 单个文件 binwalk / foremost / exiftool 三、制作镜像 bash dd：最基础（慢，但到处都有） sudo dd if=/dev/sdb of=/evidence/disk.img bs=4M status=progress dcfldd：带进度和哈希校验，更专业 sudo dcfldd if=/dev/sdb of=/evidence/disk.img hash=sha256 hashlog=/evidence/hash.txt 哈希值就是\"证据完整性\"的证明 —— 之后每次分析前后都算一次比对。 四、binwalk：从固件里挖东西 bash binwalk firmware.bin 看里面嵌了什么 binwalk e firmware.bin 提取 做 IoT 安全时常用：拆固件找密码、找后门。 五、a"
+ },
+ {
+  "t": "工具大全：588 个",
+  "s": "Kali 与渗透测试 · 37 个分类，按功能查工具",
+  "u": "pages/kali09-tools.html",
+  "k": " 工具大全：588 个 Kali 工具速查 下面是 Kali 官方工具页的 完整分类清单 （数据抓自 kali.org/tools）。 常用工具加了中文一句话说明；没标注的去官网看详细用法。 共 588 个工具 · 37 个分类 ::: tip 怎么用这一页 按「我要做什么」找分类，别按名字找。 不知道自己该用哪个？先看 [第 4 篇：信息收集](kali03 info.html)。 ::: Host Information（3） 工具 说明 spiderfoot 自动化 OSINT 其它： metagoofil · spiderfoot cli Identity Information（7） 工具 说明 sherlock 按用户名查社交账号 其它： email2phonenumber · emailharvester · instaloader · linkedin2username · photon · tookie osint Network Information（8） 工具 说明 amass 子域名枚举 nmap 端口与服务扫描，入门第一工具 zenmap nmap 的图形界面 theHarvester 收集邮箱、子域名 其它： autorecon · dmitry · legion · unicornscan Network Information: DNS（6） 工具"
+ },
+ {
   "t": "计算机是怎么组成的",
   "s": "系统与底层 · CPU、内存、硬盘、显卡各干什么",
   "u": "pages/33-computer.html",
