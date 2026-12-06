@@ -1,7 +1,6 @@
 @echo off
 setlocal
-chcp 936 >nul
-cd /d "%~dp0½Å±¾"
+cd /d "%~dp0scripts"
 
 echo ==========================================
 echo   Rebuild the site
@@ -16,24 +15,28 @@ if not defined PY set "PY=C:\Users\cs549\.dsh\dsh-runtimes\dsh-primary-runtime\d
 echo [python] %PY%
 echo.
 
-echo [1/4] pages ...
+echo [1/5] pages ...
 %PY% build_site.py
 if errorlevel 1 goto fail
 
 echo.
-echo [2/4] nav ...
+echo [2/5] nav ...
 %PY% gen_nav.py
 if errorlevel 1 goto fail
 
 echo.
-echo [3/4] mobile ...
+echo [3/5] mobile ...
 %PY% build_mobile.py
 if errorlevel 1 goto fail
 
 echo.
-echo [4/4] link check ...
+echo [4/5] link check ...
 %PY% check_links.py
 if errorlevel 1 goto fail
+
+echo.
+echo [5/5] sync check ...
+%PY% sync_check.py
 
 echo.
 echo ==========================================
