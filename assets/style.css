@@ -10,9 +10,9 @@
   --text-soft: #4b5563;
   --muted: #8b95a5;
   --line: #e5e9f0;
-  --accent: #4f46e5;
-  --accent-soft: #eef0ff;
-  --accent-2: #0ea5a4;
+  --accent: #37ab77;
+  --accent-soft: #e7f7ef;
+  --accent-2: #2f9e83;
   --green: #059669;
   --green-soft: #ecfdf5;
   --amber: #b45309;
@@ -307,7 +307,7 @@ html[data-theme="dark"] .tip-pop { background: #2a3446; color: #e5e9f2; }
 
 /* 首页 */
 .hero {
-  background: linear-gradient(135deg, #4f46e5 0%, #0ea5a4 100%);
+  background: linear-gradient(135deg, #37ab77 0%, #2f9e83 100%);
   color: #fff; border-radius: 20px; padding: 44px 40px;
   margin: 8px 0 34px; position: relative; overflow: hidden;
   box-shadow: var(--shadow);

@@ -79,7 +79,7 @@ html = f"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>分类导航 · 我的学习站</title>
+<title>分类导航 · 拾页知识库</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
@@ -89,7 +89,7 @@ html = f"""<!DOCTYPE html>
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="index.html">
       <span class="logo">学</span>
-      <span class="brand-txt"><span class="t">我的学习站</span><span class="s">计算机应用技术</span></span>
+      <span class="brand-txt"><span class="t">拾页知识库</span><span class="s">计算机 · 生活 · 随手查</span></span>
     </a>
     <a class="nav-link nav-cat" href="nav.html">🗂 分类导航</a>
     {bs.build_nav("", "")}
@@ -150,12 +150,12 @@ if ".cat-tile" not in c:
 .cat-tile {
   display: flex; flex-direction: column; gap: 4px;
   padding: 16px; border-radius: 16px;
-  background: linear-gradient(180deg, #fff, #fff8f1);
+  background: linear-gradient(180deg, #fff, #f4fcf8);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   color: var(--text); transition: .18s;
 }
-html[data-theme="dark"] .cat-tile { background: linear-gradient(180deg, #2a231b, #241e17); }
+html[data-theme="dark"] .cat-tile { background: linear-gradient(180deg, #1b2b25, #152420); }
 .cat-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); text-decoration: none; }
 .cat-tile .ci { font-size: 20px; }
 .cat-tile .cn { font-weight: 700; font-size: 14.5px; }
@@ -183,7 +183,7 @@ html[data-theme="dark"] .cat-tile { background: linear-gradient(180deg, #2a231b,
   background: var(--panel); color: var(--text);
   transition: .16s;
 }
-html[data-theme="dark"] .cat-link { background: #2a231b; }
+html[data-theme="dark"] .cat-link { background: #1b2b25; }
 .cat-link:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; transform: translateX(2px); }
 .cat-link b { display: block; font-size: 14.5px; }
 .cat-link span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }

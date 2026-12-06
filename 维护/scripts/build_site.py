@@ -670,11 +670,11 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#dd7a4e">
+<meta name="theme-color" content="#37ab77">
 <meta name="description" content="{summary}">
 <link rel="manifest" href="{depth}manifest.webmanifest">
 <link rel="icon" href="{depth}assets/img/icon.svg">
-<title>{title} · 我的知识站</title>
+<title>{title} · 拾页知识库</title>
 <link rel="stylesheet" href="{depth}assets/style.css">
 <link rel="stylesheet" href="{depth}assets/theme.css">
 </head>
@@ -686,7 +686,7 @@ TEMPLATE = """<!DOCTYPE html>
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="{depth}index.html">
       <span class="logo">学</span>
-      <span class="brand-txt"><span class="t">我的知识站</span><span class="s">计算机 + 生活</span></span>
+      <span class="brand-txt"><span class="t">拾页知识库</span><span class="s">计算机 · 生活 · 随手查</span></span>
     </a>
     <a class="nav-link nav-cat" href="{depth}nav.html">🗂 分类导航</a>
     {nav}
@@ -820,10 +820,10 @@ def build():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#dd7a4e">
+<meta name="theme-color" content="#37ab77">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/icon.svg">
-<title>我的学习站 · 计算机应用技术</title>
+<title>拾页知识库 · 计算机与生活</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
@@ -834,8 +834,8 @@ def build():
     <a class="brand" href="index.html" style="text-decoration:none">
       <span class="logo">学</span>
       <span>
-        <span class="t">我的学习站</span>
-        <span class="s">计算机应用技术</span>
+        <span class="t">拾页知识库</span>
+        <span class="s">计算机 · 生活 · 随手查</span>
       </span>
     </a>
     <a class="nav-link nav-cat" href="nav.html">🗂 分类导航</a>
@@ -860,8 +860,8 @@ def build():
       </div>
 
       <div class="hero">
-        <h1>从零开始的计算机学习站</h1>
-        <p>左边是计算机，右边是生活——急救、看病、心理、理财、居家，一个能随手查的知识库。</p>
+        <h1>计算机与生活，随手可查</h1>
+        <p>321 个知识点，分「计算机」和「生活」两大部分——急救、看病、心理、理财、居家，遇到问题先来这里翻一翻。</p>
         <div class="meta">
           <span class="pill">{len(PAGES)} 个知识点</span>
           <span class="pill">面向零基础</span>

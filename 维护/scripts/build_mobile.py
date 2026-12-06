@@ -95,26 +95,26 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#dd7a4e">
+<meta name="theme-color" content="#37ab77">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="知识站">
-<title>我的知识站 · 手机版</title>
+<title>拾页知识库 · 手机版</title>
 <style>
 :root{
-  --bg:#fdfaf5;--panel:#fff;--line:#efe3d3;--text:#3f362c;--muted:#8d8172;
-  --accent:#dd7a4e;--accent2:#c95f4a;--accent-soft:#fdf0e8;
-  --tip-bg:#f3f6fd;--tip-line:#dbe3f5;--warn-bg:#fdf7e8;--warn-line:#f0e0bb;
+  --bg:#f5fbf7;--panel:#fff;--line:#e6f4ec;--text:#3f362c;--muted:#8d8172;
+  --accent:#37ab77;--accent2:#1f8a5e;--accent-soft:#eafaf3;
+  --tip-bg:#f1faf6;--tip-line:#d8ece2;--warn-bg:#fdf7e8;--warn-line:#e9f7ef;
   --danger-bg:#fdeeee;--danger-line:#f2d0cd;--next-bg:#f0f7f1;--next-line:#d5e8d8;
-  --code-bg:#3a3126;--code-fg:#f5ece0;
+  --code-bg:#3a3126;--code-fg:#edf8f2;
   --shadow:0 8px 24px rgba(120,90,50,.10);
 }
 html[data-theme="dark"]{
-  --bg:#1c1814;--panel:#26211a;--line:#3a3128;--text:#ece2d4;--muted:#a3958a;
-  --accent:#f0a273;--accent2:#e08a63;--accent-soft:#332619;
+  --bg:#1c1814;--panel:#26211a;--line:#3a3128;--text:#e6f4ec;--muted:#a3958a;
+  --accent:#5fd0a0;--accent2:#41b586;--accent-soft:#332619;
   --tip-bg:#22283a;--tip-line:#333c55;--warn-bg:#2e2718;--warn-line:#463a22;
   --danger-bg:#2f2020;--danger-line:#483030;--next-bg:#1e2a22;--next-line:#2e4436;
-  --code-bg:#12100d;--code-fg:#f0e6d8;
+  --code-bg:#0f1a15;--code-fg:#f0e6d8;
   --shadow:0 8px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -194,7 +194,7 @@ nav.crumb{font-size:13px;color:var(--muted);margin:2px 0 10px}
 <body>
 <header>
   <button id="back" style="display:none">‹ 返回</button>
-  <div class="ttl" id="ttl">我的知识站</div>
+  <div class="ttl" id="ttl">拾页知识库</div>
   <button id="theme">🌙</button>
 </header>
 <div class="wrap" id="app"></div>
@@ -211,7 +211,7 @@ var G = {}; GROUPS.forEach(function(g){ G[g.id] = g; });
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
 function home(){
-  var html = '<h1>我的知识站</h1><p style="color:var(--muted);font-size:14px">' + Object.keys(PAGES).length + ' 篇 · 计算机 + 生活 · 离线可用</p>';
+  var html = '<h1>拾页知识库</h1><p style="color:var(--muted);font-size:14px">' + Object.keys(PAGES).length + ' 篇 · 计算机 · 生活 · 随手查 · 离线可用</p>';
   var last = localStorage.getItem('lastPage');
   if (last && PAGES[last]) html += '<a class="card" href="#p/'+last+'"><b>继续阅读：' + esc(PAGES[last].t) + '</b><span>' + esc(G[PAGES[last].g].n) + '</span></a>';
   html += '<div class="callout"><span class="ct">📱 怎么用</span>'
@@ -229,7 +229,7 @@ function home(){
     });
   });
   app.innerHTML = html;
-  ttlEl.textContent = '我的知识站';
+  ttlEl.textContent = '拾页知识库';
   backBtn.style.display = 'none';
   var q = document.getElementById('q'), res = document.getElementById('res');
   q.addEventListener('input', function(){

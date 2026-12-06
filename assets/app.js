@@ -341,7 +341,8 @@
     if (!btn) return;
     btn.addEventListener('click', function (e) {
       e.preventDefault();
-      var list = window.SEARCH_INDEX || [];
+      var idxData = window.SEARCH_INDEX || {};
+        var list = Array.isArray(idxData) ? idxData : (idxData.pages || []);
       if (!list.length) return;
       var item = list[Math.floor(Math.random() * list.length)];
       location.href = item.u;
