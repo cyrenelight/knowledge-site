@@ -95,7 +95,7 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#37ab77">
+<meta name="theme-color" content="#57ab8b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="知识站">
@@ -103,7 +103,7 @@ HTML = """<!DOCTYPE html>
 <style>
 :root{
   --bg:#f5fbf7;--panel:#fff;--line:#e6f4ec;--text:#3f362c;--muted:#8d8172;
-  --accent:#37ab77;--accent2:#1f8a5e;--accent-soft:#eafaf3;
+  --accent:#57ab8b;--accent2:#1f8a5e;--accent-soft:#eafaf3;
   --tip-bg:#f1faf6;--tip-line:#d8ece2;--warn-bg:#fdf7e8;--warn-line:#e9f7ef;
   --danger-bg:#fdeeee;--danger-line:#f2d0cd;--next-bg:#f0f7f1;--next-line:#d5e8d8;
   --code-bg:#3a3126;--code-fg:#edf8f2;

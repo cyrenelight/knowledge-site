@@ -4,18 +4,21 @@
    ========================================================== */
 
 :root {
-  --bg: #f5fbf7;
+  --bg: #f8fbf9;
   --panel: #ffffff;
-  --panel-2: #f0f9f4;
-  --text: #1f2e27;
-  --text-soft: #44604f;
-  --muted: #7f9c8d;
-  --line: #d9ece1;
-  --accent: #37ab77;
-  --accent-soft: #e7f7ef;
-  --accent-2: #2f9e83;
-  --green: #3f9e6b;
-  --green-soft: #ebf8f1;
+  --panel-2: #f3f9f6;
+  --text: #22302a;
+  --text-soft: #4d6357;
+  --muted: #8ba396;
+  --line: #e3efe8;
+  --accent: #57ab8b;
+  --accent-soft: #eef8f3;
+  --accent-2: #cf8ea6;
+  --pink: #d998ae;
+  --pink-soft: #fdf1f5;
+  --pink-line: #f4dbe4;
+  --green: #6bb192;
+  --green-soft: #f0f8f4;
   --amber: #c07a1e;
   --amber-soft: #fdf6e8;
   --rose: #c0504d;
@@ -23,22 +26,25 @@
   --blue-soft: #eef5fb;
   --blue: #3d7ea6;
   --radius: 18px;
-  --shadow-sm: 0 1px 2px rgba(40, 80, 60, .06);
-  --shadow: 0 10px 30px rgba(45, 95, 70, .09);
-  --shadow-lg: 0 20px 50px rgba(45, 95, 70, .14);
+  --shadow-sm: 0 1px 2px rgba(40, 80, 60, .05);
+  --shadow: 0 10px 30px rgba(45, 95, 70, .07);
+  --shadow-lg: 0 20px 50px rgba(45, 95, 70, .11);
 }
 
 html[data-theme="dark"] {
-  --bg: #101a15;
-  --panel: #172420;
-  --panel-2: #1d2d27;
-  --text: #e8f5ee;
-  --text-soft: #b7cfc3;
-  --muted: #7f9c8d;
-  --line: #2a3d35;
-  --accent: #5fd0a0;
-  --accent-soft: #1b3129;
-  --accent-2: #4fc2a6;
+  --bg: #111a16;
+  --panel: #182420;
+  --panel-2: #1e2d27;
+  --text: #e9f4ee;
+  --text-soft: #b9cec4;
+  --muted: #86a294;
+  --line: #2c3f37;
+  --accent: #6fc4a2;
+  --accent-soft: #1c3129;
+  --accent-2: #e3a6bb;
+  --pink: #e3a6bb;
+  --pink-soft: #33232b;
+  --pink-line: #452f3a;
   --green: #6fc98a;
   --green-soft: #1b2f25;
   --amber: #e2b25c;
@@ -54,9 +60,9 @@ html[data-theme="dark"] {
 /* ---------- 背景：柔和光晕 + 细点纹 ---------- */
 body {
   background:
-    radial-gradient(900px 500px at 8% -8%, rgba(90, 210, 160, .14), transparent 60%),
-    radial-gradient(800px 480px at 100% 0%, rgba(80, 200, 170, .13), transparent 62%),
-    radial-gradient(700px 400px at 50% 110%, rgba(120, 220, 175, .12), transparent 65%),
+    radial-gradient(900px 500px at 8% -8%, rgba(120, 210, 175, .10), transparent 60%),
+    radial-gradient(800px 480px at 100% 0%, rgba(150, 210, 185, .09), transparent 62%),
+    radial-gradient(700px 400px at 50% 110%, rgba(235, 170, 195, .10), transparent 65%),
     var(--bg);
   background-attachment: fixed;
 }
@@ -82,9 +88,9 @@ html[data-theme="dark"] .sidebar {
 
 .brand { padding-bottom: 16px; }
 .brand .logo {
-  background: linear-gradient(140deg, #6fd6ab, #37ab77 55%, #1f8a5e);
+  background: linear-gradient(140deg, #7fcfb2, #57ab8b 55%, #cf8ea6);
   border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(55, 171, 119, .30);
+  box-shadow: 0 6px 16px rgba(120, 170, 150, .28);
   font-size: 16px;
 }
 .brand .t { font-size: 15.5px; letter-spacing: .3px; }
@@ -92,7 +98,7 @@ html[data-theme="dark"] .sidebar {
 
 .g-title .dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #8adcb5);
+  background: linear-gradient(135deg, #4fae8b, #6cc3a2 55%, #cf8ea6);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
@@ -146,11 +152,12 @@ html[data-theme="dark"] .icon-btn { background: rgba(45,38,30,.9); }
 /* ---------- 首页 Hero ---------- */
 .hero {
   background:
-    radial-gradient(600px 300px at 85% 10%, rgba(255,255,255,.28), transparent 60%),
-    linear-gradient(135deg, #63c79b 0%, #37ab77 42%, #1f8a5e 100%);
+    radial-gradient(600px 300px at 84% 6%, rgba(255,255,255,.26), transparent 62%),
+      radial-gradient(600px 400px at 98% 100%, rgba(242, 180, 204, .60), transparent 66%),
+    linear-gradient(135deg, #7fcfb2 0%, #57ab8b 46%, #4a9c80 100%);
   border-radius: 26px;
   padding: 52px 46px;
-  box-shadow: 0 24px 60px rgba(31, 138, 94, .26);
+  box-shadow: 0 24px 60px rgba(70, 130, 105, .22);
   position: relative;
   overflow: hidden;
 }
@@ -164,7 +171,7 @@ html[data-theme="dark"] .icon-btn { background: rgba(45,38,30,.9); }
   content: "";
   position: absolute; right: 40px; bottom: -70px;
   width: 200px; height: 200px; border-radius: 50%;
-  background: rgba(200, 255, 230, .18);
+  background: rgba(250, 205, 220, .38);
   filter: blur(2px);
 }
 .hero h1 { font-size: 36px; letter-spacing: -.6px; text-shadow: 0 2px 12px rgba(20,80,55,.22); }
@@ -206,7 +213,7 @@ html[data-theme="dark"] .card { background: linear-gradient(180deg, #1b2b25, #15
 .section-title::after {
   content: "";
   flex: 1; height: 1px;
-  background: linear-gradient(90deg, var(--line), transparent);
+  background: linear-gradient(90deg, var(--pink-line), var(--line) 40%, transparent);
   margin-left: 10px;
 }
 
@@ -483,7 +490,7 @@ html[data-theme="dark"] .calc-row select { background: #2f2620; }
 .cat-tile {
   display: flex; flex-direction: column; gap: 4px;
   padding: 16px; border-radius: 16px;
-  background: linear-gradient(180deg, #fff, #f4fcf8);
+  background: linear-gradient(180deg, #fff, #f8f4f6 55%, #f3faf7);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   color: var(--text); transition: .18s;
@@ -673,9 +680,9 @@ html[data-theme="dark"] .g-tag {
 }
 .cat-tile .kind { position: absolute; top: 12px; right: 12px; margin: 0; }
 .cat-tile { position: relative; }
-.cat-tile.is-course .kind { color: #45685a; background: #fdf1de; border: 1px solid #d9efe3; }
+.cat-tile.is-course .kind { color: #b9708c; background: var(--pink-soft); border: 1px solid var(--pink-line); }
 .cat-tile.is-kb .kind { color: #6b7d6f; background: #eef4ef; border: 1px solid #d6e4da; }
-.cat-head .kind { color: #45685a; background: #fdf1de; border: 1px solid #d9efe3; }
+.cat-head .kind { color: #b9708c; background: var(--pink-soft); border: 1px solid var(--pink-line); }
 html[data-theme="dark"] .cat-tile.is-course .kind,
 html[data-theme="dark"] .cat-head .kind { color: #e2b25c; background: #2b2418; border-color: #4a3b2a; }
 html[data-theme="dark"] .cat-tile.is-kb .kind { color: #9fc3a9; background: #1e2a22; border-color: #2e4436; }
@@ -841,3 +848,27 @@ h3.flash {
 }
 .results .item b { display: block; line-height: 1.5; }
 .results .item span { display: block; }
+/* ===== 深色模式下 hero 与胶囊按钮的补偿 ===== */
+html[data-theme="dark"] .hero {
+  background:
+    radial-gradient(600px 300px at 84% 6%, rgba(255,255,255,.10), transparent 62%),
+    radial-gradient(620px 420px at 98% 100%, rgba(198, 138, 163, .34), transparent 66%),
+    linear-gradient(135deg, #2f6f5c 0%, #255a4b 48%, #1f4a3f 100%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] .hero h1 {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"] .hero .pill,
+html[data-theme="dark"] .pill-random {
+  background: rgba(255, 255, 255, .16);
+  border-color: rgba(255, 255, 255, .26);
+  color: #f2fbf7;
+}
+html[data-theme="dark"] .hero .pill:hover,
+html[data-theme="dark"] .pill-random:hover {
+  background: rgba(255, 255, 255, .26);
+}
+html[data-theme="dark"] .cat-tile {
+  background: linear-gradient(180deg, #1e2d27, #1a2723);
+}
