@@ -202,6 +202,7 @@
 
 ## 相关
 
+- [乱码是怎么来的](ref04-garbled.html)：UTF-8 / GBK / BOM / CRLF
 - [文件后缀大全](ref02-ext.html)
 - [文件格式转换](ref03-convert.html)
 - [常见报错速查](29-trouble.html)
