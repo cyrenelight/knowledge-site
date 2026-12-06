@@ -1842,20 +1842,32 @@ window.SEARCH_INDEX = [
   "k": " 高效学习法 同样的时间， 方法不同差好几倍。 一、四个认知误区 误区 真相 看懂了 = 学会了 能讲出来 + 能动手才算 学习时间越长越好 专注 1 小时 摸鱼 3 小时 收藏了 = 掌握了 收藏夹不会自己进脑子 从头学到尾 按需学更快 二、费曼技巧 1. 选一个概念 2. 用最简单的语言讲给外行听 3. 卡住的地方 = 没懂的地方 4. 回去补，再讲一遍 检验标准：能不能给完全不懂的人讲明白。 三、间隔重复 第 1 天：学 第 1 天晚：复习 第 3 天：复习 第 7 天：复习 第 15 天：复习 遗忘曲线不是敌人，是规律。 工具：Anki、Obsidian 插件。 四、主动回忆 ❌ 反复看笔记 ✅ 合上笔记，默写要点 回忆时的\"卡住感\"，才是真的在记。 五、实践优先 看教程 30% + 动手 70% 每学一个概念，立刻写点东西。 ::: tip 一个小目标 看完一篇文章， 改一处自己的代码，或者写三行总结。 比看完十篇有用。 ::: 六、项目驱动 我要做一个课程表 App → 需要 Vue → 学 Vue → 需要存储 → 学 localStorage → 需要部署 → 学 GitHub Pages 有目标的学习，记得牢、有成就感。 七、提问时怎么学得快 1. 先把报错读一遍 2. 搜一遍（5 分钟） 3. 试一次最小复现 4. 再问，并带上试过什么 自己排查过的问题，记住的"
  },
  {
-  "t": "术语表",
-  "s": "参考 · 所有看不懂的词都在这",
+  "t": "计算机术语大全",
+  "s": "术语与资料 · 硬件到安全，一百多个词",
   "u": "pages/28-glossary.html",
-  "k": " 术语表 所有看不懂的词，都在这。 按拼音顺序排。 A–F 术语 解释 ACL 访问控制列表，规定「谁能访问谁」 API / 接口 程序之间说话的方式，通常是一个网址，返回数据 CSS 管网页「长什么样」的语言 DHCP 自动给设备分配 IP 地址的服务 Docker 容器工具，把程序和环境打包在一起 emit Vue 里子组件通知父组件的机制 G–L 术语 解释 GNOME 一种桌面环境，Ubuntu 默认 HTML 管网页「有什么」的语言 IP 地址 一台设备在网络里的门牌号 JavaScript 管网页「能干什么」的语言 JSON 一种数据格式，前后端传数据常用 Linux 一个开源的操作系统内核，衍生出很多发行版 LTS Long Term Support，长期支持版 M–S 术语 解释 MAC 地址 网卡的物理地址，出厂固定 MySQL 最常用的关系型数据库 NAT 网络地址转换，内网多台电脑共用一个公网 IP OSI 把网络分成七层的参考模型 props Vue 里父组件给子组件传值的机制 ref Vue 里定义响应式变量的方法 root Linux 的最高权限用户 RIP 一种距离矢量动态路由协议 router 路由器 / Vue 的路由 shell 终端里解释你命令的程序 slot Vue 的插槽，让组件能装内容 SQL 操作数据库的语言 SSH 远程登录服务器的协"
+  "k": " 计算机术语大全 看文档、报错、教程时卡住的词，基本都在这里。 ::: tip 怎么用 按主题找，别按字母找。 全站凡是带虚线的词，鼠标放上去也能看解释。 ::: 一、硬件 术语 意思 CPU 中央处理器，负责运算和控制 GPU 图形处理器，负责并行计算（游戏、AI） 内存 / RAM 临时工作区，断电就清空，越大能同时开的程序越多 硬盘 / 存储 长期保存数据；机械盘（HDD）慢但便宜，固态（SSD）快 主板 所有部件的连接板，决定接口和扩展能力 显卡 输出画面，独立显卡性能强、核显省电 电源（PSU） 供电，功率不足会导致关机、重启 散热器 压住 CPU 温度，硅脂是导热介质 BIOS / UEFI 开机最先运行的固件，管启动顺序、硬件设置 PCIe 主板上的高速插槽，插显卡、固态硬盘 SATA 老式硬盘接口，速度上限约 600MB/s NVMe 走 PCIe 的固态协议，比 SATA 快好几倍 USB C / Type C 接口形状，支持充电、数据、视频（看协议） Thunderbolt 雷电接口，高速数据 + 视频，常与 Type C 同形 TDP 散热设计功耗，粗略反映发热量 超频 / 降频 超过额定频率运行 / 因过热自动降速 缓存（Cache） 比内存更快的临时存储，分 L1/L2/L3 二、软件与系统 术语 意思 操作系统（OS） 管理硬件、运行程序的平台：Wind"
+ },
+ {
+  "t": "文件后缀大全",
+  "s": "术语与资料 · 看到陌生后缀先查这里",
+  "u": "pages/ref02-ext.html",
+  "k": " 文件后缀大全 看到陌生后缀，先来这里查它是什么、用什么打开。 一、文档 后缀 是什么 用什么开 .txt 纯文本 记事本 / 任意编辑器 .md Markdown 标记文档 VS Code / Typora / Obsidian .doc / .docx Word 文档 Word / WPS / LibreOffice .xls / .xlsx Excel 表格 Excel / WPS .csv 逗号分隔表格（纯文本） Excel / 记事本 / pandas .tsv 制表符分隔 Excel .ppt / .pptx 演示文稿 PowerPoint / WPS .pdf 版式固定的文档 浏览器 / SumatraPDF / Acrobat .rtf 富文本（跨软件） Word .odt / .ods / .odp LibreOffice 格式 LibreOffice .epub 电子书（可重排） 微信读书 / Calibre .mobi / .azw3 Kindle 电子书 Kindle / Calibre .djvu 扫描书格式 DjVu Reader .caj 知网论文格式 CAJViewer .tex LaTeX 源文件 TeX 编辑器 二、图片 后缀 特点 场景 .jpg / .jpeg 有损压缩，体积小 照片、网页 .png 无损，支持透明 截图、图标、UI .gif"
+ },
+ {
+  "t": "文件格式转换",
+  "s": "术语与资料 · 图片/音频/视频/文档怎么转",
+  "u": "pages/ref03-convert.html",
+  "k": " 文件格式转换 图片、音频、视频、文档 —— 换格式不是改后缀，要重新编码。 ::: danger 先说最常见的一个错 把 照片.png 重命名成 照片.jpg —— 它还是 PNG ，只是名字变了。 真正的转换要用工具 重新编码 。下面每类都给工具和命令。 ::: 一、图片格式转换 什么时候转成什么 需求 转成 理由 网页加载快 WebP 比 JPG 小 25%~35% 要透明背景 PNG 或 WebP JPG 不支持透明 交作业/打印 JPG （高质量） 通用、体积可控 图标/logo SVG 矢量，放大不糊 iPhone 照片给 Windows 用 JPG Windows 默认不认 HEIC 网站 favicon ICO 浏览器图标规范 工具 工具 平台 特点 XnConvert Win/Mac 免费， 支持批量 ，最推荐 画图 / 照片 Windows 自带 单张够用 预览（Preview） macOS 自带 导出时选格式 ImageMagick 命令行 批量、脚本化 Squoosh 网页（Google） 压缩对比直观 TinyPNG 网页 只压 PNG/JPG 命令行（ImageMagick） bash 单张转换 magick input.png output.jpg 批量：目录下所有 png 转 webp magick mogrify format webp .png "
  },
  {
   "t": "常见报错速查",
-  "s": "参考 · 红了先查这里",
+  "s": "报错与指南 · 红了先查这里",
   "u": "pages/29-trouble.html",
   "k": " 常见报错速查 红了先查这里。 按场景分。 终端 / Linux 现象 原因 怎么办 command not found 没这个程序 拼错了，或没装 Permission denied 没权限 加 sudo ，或 chmod +x No such file or directory 路径不对 ls 看看在不在 Ctrl+V 打出 ^V 终端里 Ctrl+V 不是粘贴 用 Ctrl+Shift+V 命令执行完没输出 沉默即成功 正常，用 echo $? 确认 虚拟机 / 远程桌面 现象 原因 怎么办 无法连接到远程计算机 WSL 睡了 / 服务没起 双击「打开小蓝桌面」唤醒 会话已结束 连接断了，服务还在 重连即可，会话会接回来 User does not exist, or could not be authenticated 用户名或密码错 检查大小写、确认是哪台的密码 Cannot lock the hard disk 有残留锁文件 删 .lck 界面是英文 语言没生效 改 /etc/default/locale 后重登 黑屏只有鼠标 桌面环境没画出来 强制 X11（本项目已修好） Docker 现象 原因 怎么办 提到 registry 1.docker.io 且 refused Docker Hub 连不上 配镜像加速器 port is already allocated "
  },
  {
   "t": "使用指南与总索引",
-  "s": "参考 · 按目的找、怎么加内容",
+  "s": "报错与指南 · 按目的找、怎么加内容",
   "u": "pages/200-guide.html",
   "k": " 使用指南与总索引 200 篇， 怎么用才不迷路。 一、三种入口 入口 适合 分类导航 （侧栏橙色按钮） 按大类浏览 搜索框 （按 / 聚焦） 知道关键词 上一篇/下一篇 顺序阅读 二、按目的找 我要考试 网络与路由交换 → 网络基础 → 子网划分 → STP → OSPF → ACL/NAT/DHCP → Packet Tracer 综合实验 Vue → 网页三件套 → Vue 是什么 → 模板 → 事件 → 组件 → 路由 我要修电脑 生活与硬件 → Windows 系统维护 → 电脑维修基础 → 磁盘与文件系统 我要做网站 网页与前端 → HTML/CSS → JavaScript → Vue → 工程化 → 部署实战 后端与数据 → API 设计 → 后端入门 → 数据库设计 我要找工作 求职与成长 → 简历 → 面试 → 沟通 编程世界 → 调试 → 代码规范 → 测试 我要生活更顺 生活与硬件 → 数字生活 → 文件管理 → 租房 → 家电 → 健康 三、学习路径建议 ::: tip 不是唯一路线 下面只是参考，按需跳读。 本站是知识库，不是课程。 ::: 阶段 内容 打基础 计算机基础 + 终端 + 网络基础 能写代码 网页三件套 + Vue + Git 能上项目 工程化 + 后端 + 数据库 + 部署 能上班 调试 + 测试 + 文档 + 协作 生活质量 办公 + "
  }
