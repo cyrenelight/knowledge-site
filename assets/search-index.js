@@ -1209,7 +1209,7 @@ window.SEARCH_INDEX = [
   "t": "编程语言地图",
   "s": "编程世界 · 每种语言被造出来解决什么",
   "u": "pages/38-languages.html",
-  "k": " 编程语言地图 语言不是越多越好。 知道每种语言\"被造出来是为了解决什么\"，比会写更重要。 一张表看懂 语言 诞生 主要用途 特点 C 1972 操作系统、嵌入式 快、底层、要自己管内存 C++ 1985 游戏引擎、桌面软件 C + 面向对象，复杂 Java 1995 企业后端、安卓 跨平台、生态巨大 Python 1991 数据分析、AI、脚本 语法简单，慢但够用 JavaScript 1995 网页（唯一选择） 浏览器里只能用它 TypeScript 2012 大型前端 JS + 类型检查 Go 2009 云原生、后端服务 简单、并发强 Rust 2010 系统、高性能 内存安全，学习曲线陡 SQL 1974 数据库查询 不是通用语言，但必学 HTML/CSS — 网页结构/样式 不算编程语言，但前端必会 怎么选 你的目标决定语言 想做什么 学什么 网页 / 前端 HTML → CSS → JavaScript → Vue/React 数据分析 / AI Python 后端服务 Java / Go / Python / Node.js 游戏 C （Unity）/ C++（Unreal） 安卓 App Kotlin / Java 苹果 App Swift 系统 / 驱动 C / Rust 脚本 / 自动化 Python / Shell / PowerShell ::: tip 别"
+  "k": " 编程语言地图 语言不是越多越好。 知道每种语言\"被造出来是为了解决什么\"，比会写更重要。 一张表看懂 语言 诞生 主要用途 特点 C 1972 操作系统、嵌入式 快、底层、要自己管内存 C++ 1985 游戏引擎、桌面软件 C + 面向对象，复杂 Java 1995 企业后端、安卓 跨平台、生态巨大 Python 1991 数据分析、AI、脚本 语法简单，慢但够用 JavaScript 1995 网页 浏览器唯一能直接执行的语言 TypeScript 2012 大型前端 JS + 类型检查（编译成 JS 才能跑） Go 2009 云原生、后端服务 简单、并发强 Rust 2010 系统、高性能 内存安全，学习曲线陡 SQL 1974 数据库查询 不是通用语言，但必学 HTML/CSS — 网页结构/样式 不算编程语言，但前端必会 ::: tip 为什么说 JavaScript 是「唯一」 浏览器只认 JavaScript。 不管你写什么，最后都得变成 JS 才能跑。 Vue / React / Angular = 建立在 JS 之上的 框架 ，不是替代品 （ .vue 文件经过构建，产出的就是 .js ） TypeScript = JS + 类型，编译后还是 JS WebAssembly 能让 C/C++/Rust 跑在浏览器里，但通常还要 JS 去调用它 一句话： JS 是浏览"
  },
  {
   "t": "算法与数据结构",
