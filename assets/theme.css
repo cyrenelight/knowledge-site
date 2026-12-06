@@ -60,17 +60,17 @@ html[data-theme="dark"] {
 /* ---------- 背景：柔和光晕 + 细点纹 ---------- */
 body {
   background:
-    radial-gradient(900px 500px at 8% -8%, rgba(120, 210, 175, .10), transparent 60%),
-    radial-gradient(800px 480px at 100% 0%, rgba(150, 210, 185, .09), transparent 62%),
-    radial-gradient(700px 400px at 50% 110%, rgba(235, 170, 195, .10), transparent 65%),
-    var(--bg);
+    radial-gradient(1100px 680px at -5% -10%, rgba(246, 196, 214, .55), transparent 62%),
+      radial-gradient(980px 620px at 105% 0%, rgba(176, 224, 205, .48), transparent 64%),
+      radial-gradient(900px 560px at 50% 112%, rgba(240, 205, 220, .42), transparent 66%),
+      linear-gradient(150deg, #fdf6f9 0%, #f7fbf8 52%, #fdf4f8 100%);
   background-attachment: fixed;
 }
 
 body::before {
   content: "";
   position: fixed; inset: 0; pointer-events: none; z-index: -1;
-  background-image: radial-gradient(rgba(120, 190, 155, .16) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(196, 150, 170, .14) 1px, transparent 1px);
   background-size: 22px 22px;
   opacity: .55;
   mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
@@ -88,7 +88,7 @@ html[data-theme="dark"] .sidebar {
 
 .brand { padding-bottom: 16px; }
 .brand .logo {
-  background: linear-gradient(140deg, #7fcfb2, #57ab8b 55%, #cf8ea6);
+  background: linear-gradient(135deg, #4fa886 0%, #6cc3a2 52%, #e0a3b8 100%);
   border-radius: 12px;
   box-shadow: 0 6px 16px rgba(120, 170, 150, .28);
   font-size: 16px;
@@ -98,7 +98,7 @@ html[data-theme="dark"] .sidebar {
 
 .g-title .dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: linear-gradient(135deg, #4fae8b, #6cc3a2 55%, #cf8ea6);
+  background: linear-gradient(135deg, #46a181 0%, #63bd9c 58%, #e3a5ba 100%);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
@@ -113,7 +113,7 @@ html[data-theme="dark"] .sidebar {
   transform: translateX(2px);
 }
 .nav-link.active {
-  background: linear-gradient(90deg, var(--accent-soft), rgba(231, 247, 239, .45));
+  background: linear-gradient(90deg, rgba(253, 241, 245, .95), rgba(238, 248, 243, .55));
   color: var(--accent);
   font-weight: 700;
   border-left: 3px solid var(--accent);
@@ -152,9 +152,9 @@ html[data-theme="dark"] .icon-btn { background: rgba(45,38,30,.9); }
 /* ---------- 首页 Hero ---------- */
 .hero {
   background:
-    radial-gradient(600px 300px at 84% 6%, rgba(255,255,255,.26), transparent 62%),
-      radial-gradient(600px 400px at 98% 100%, rgba(242, 180, 204, .60), transparent 66%),
-    linear-gradient(135deg, #7fcfb2 0%, #57ab8b 46%, #4a9c80 100%);
+    radial-gradient(520px 260px at 82% 4%, rgba(255,255,255,.28), transparent 64%),
+      radial-gradient(620px 420px at 100% 104%, rgba(240, 176, 200, .62), transparent 68%),
+      linear-gradient(118deg, #57ab8b 0%, #63bd9c 46%, #a9c9b4 74%, #e3a5ba 100%);
   border-radius: 26px;
   padding: 52px 46px;
   box-shadow: 0 24px 60px rgba(70, 130, 105, .22);
@@ -490,7 +490,7 @@ html[data-theme="dark"] .calc-row select { background: #2f2620; }
 .cat-tile {
   display: flex; flex-direction: column; gap: 4px;
   padding: 16px; border-radius: 16px;
-  background: linear-gradient(180deg, #fff, #f8f4f6 55%, #f3faf7);
+  background: linear-gradient(165deg, #ffffff 0%, #fdf5f8 48%, #f4fbf7 100%);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
   color: var(--text); transition: .18s;
@@ -680,9 +680,9 @@ html[data-theme="dark"] .g-tag {
 }
 .cat-tile .kind { position: absolute; top: 12px; right: 12px; margin: 0; }
 .cat-tile { position: relative; }
-.cat-tile.is-course .kind { color: #b9708c; background: var(--pink-soft); border: 1px solid var(--pink-line); }
+.cat-tile.is-course .kind { color: #b9708c; background: linear-gradient(120deg, #fdf2f6, #f0faf4); border: 1px solid #ecd3dd; }
 .cat-tile.is-kb .kind { color: #6b7d6f; background: #eef4ef; border: 1px solid #d6e4da; }
-.cat-head .kind { color: #b9708c; background: var(--pink-soft); border: 1px solid var(--pink-line); }
+.cat-head .kind { color: #b9708c; background: linear-gradient(120deg, #fdf2f6, #f0faf4); border: 1px solid #ecd3dd; }
 html[data-theme="dark"] .cat-tile.is-course .kind,
 html[data-theme="dark"] .cat-head .kind { color: #e2b25c; background: #2b2418; border-color: #4a3b2a; }
 html[data-theme="dark"] .cat-tile.is-kb .kind { color: #9fc3a9; background: #1e2a22; border-color: #2e4436; }
@@ -851,9 +851,9 @@ h3.flash {
 /* ===== 深色模式下 hero 与胶囊按钮的补偿 ===== */
 html[data-theme="dark"] .hero {
   background:
-    radial-gradient(600px 300px at 84% 6%, rgba(255,255,255,.10), transparent 62%),
-    radial-gradient(620px 420px at 98% 100%, rgba(198, 138, 163, .34), transparent 66%),
-    linear-gradient(135deg, #2f6f5c 0%, #255a4b 48%, #1f4a3f 100%);
+    radial-gradient(600px 300px at 84% 6%, rgba(255,255,255,.09), transparent 62%),
+    radial-gradient(640px 440px at 100% 104%, rgba(186, 128, 152, .38), transparent 68%),
+    linear-gradient(118deg, #2b6656 0%, #23564a 50%, #4a3a46 78%, #6b4a58 100%);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
 }
 html[data-theme="dark"] .hero h1 {
@@ -870,5 +870,13 @@ html[data-theme="dark"] .pill-random:hover {
   background: rgba(255, 255, 255, .26);
 }
 html[data-theme="dark"] .cat-tile {
-  background: linear-gradient(180deg, #1e2d27, #1a2723);
+  background: linear-gradient(165deg, #1e2d27, #241f26 55%, #1a2723);
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(1100px 680px at -5% -10%, rgba(120, 70, 92, .38), transparent 62%),
+    radial-gradient(980px 620px at 105% 0%, rgba(60, 120, 100, .40), transparent 64%),
+    radial-gradient(900px 560px at 50% 112%, rgba(110, 70, 90, .34), transparent 66%),
+    linear-gradient(150deg, #171418 0%, #121a17 55%, #1a1418 100%);
 }
