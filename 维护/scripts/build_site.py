@@ -135,6 +135,8 @@ PAGES = [
     ("pcq08-hardware", "pcq", "笔记本与硬件", "电池、充电、进水、异响、装机"),
     ("pcq09-office", "pcq", "办公与校园场景", "投影、打印、校园网、网课"),
     ("pcq10-thinking", "pcq", "二十个「为什么」", "重装还卡、换了 SSD 没快"),
+    ("pcq11-reinstall-pc", "pcq", "真机重装系统", "U 盘 + PE 全流程，13 个步骤"),
+    ("pcq12-reinstall-vm", "pcq", "虚拟机装系统", "VirtualBox 全流程，不用 U 盘"),
     ("lifeq00-track", "lifeq", "生活问题总目录", "100 条生活突发状况"),
     ("lifeq01-emergency", "lifeq", "身体突发状况", "发烧、腹痛、割伤、烫伤、中暑"),
     ("lifeq02-minor", "lifeq", "居家小病与用药", "感冒、咳嗽、腹泻、失眠、头痛"),

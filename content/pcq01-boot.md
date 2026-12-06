@@ -186,6 +186,8 @@
 
 ## 相关
 
+- [真机重装系统（U 盘 + PE）](pcq11-reinstall-pc.html)：修不好就重装，13 步走完
+- [虚拟机装系统](pcq12-reinstall-vm.html)：先在这里练，不怕搞坏
 - [计算机问题总目录](pcq00-track.html)
 - [计算机基础](33-computer.html)
 - [电脑维修基础](92-repair.html)
