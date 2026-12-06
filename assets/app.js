@@ -165,6 +165,36 @@
     });
   }
 
+
+  /* ---------- 图标卡：去掉浏览器左下角的链接预览 ---------- */
+  function initNoHoverUrl() {
+    // 只处理"图标型"链接，文字型（侧栏、正文）保留原生行为
+    var sel = '.card, .cat-tile, .quick a, .cat-link, .item';
+    var list = document.querySelectorAll(sel);
+    Array.prototype.forEach.call(list, function (el) {
+      var href = el.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;
+      el.setAttribute('data-href', href);
+      el.removeAttribute('href');
+      el.setAttribute('role', 'link');
+      el.setAttribute('tabindex', '0');
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey) {
+          window.open(href, '_blank');
+        } else {
+          location.href = href;
+        }
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          location.href = href;
+        }
+      });
+    });
+  }
+
   /* ---------- 从搜索跳进来时：定位到条目并闪一下 ---------- */
   function initHashJump() {
     function go() {
@@ -272,6 +302,7 @@
     initTerms();
     initSearch();
     initHashJump();
+    initNoHoverUrl();
     initTOC();
     initProgress();
     initToTop();
