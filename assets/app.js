@@ -77,31 +77,81 @@
     var input = document.getElementById('searchInput');
     var box = document.getElementById('searchResults');
     if (!input || !box) return;
-    var index = window.SEARCH_INDEX || [];
+
+    var data = window.SEARCH_INDEX || {};
+    var pages = Array.isArray(data) ? data : (data.pages || []);
+    var entries = (!Array.isArray(data) && data.entries) || [];
+    var syn = (!Array.isArray(data) && data.syn) || {};
+
+    // 同义词扩展：说「开不了机」也能搜到「按电源没反应」
+    function expand(q) {
+      var out = [q];
+      Object.keys(syn).forEach(function (k) {
+        if (q.indexOf(k) >= 0) {
+          syn[k].forEach(function (v) { if (out.indexOf(v) < 0) out.push(v); });
+        }
+      });
+      return out;
+    }
+
+    function hit(hay, terms, base) {
+      for (var i = 0; i < terms.length; i++) {
+        var p = hay.indexOf(terms[i]);
+        if (p >= 0) return base + p;
+      }
+      return -1;
+    }
+
+    function search(q0) {
+      var q = q0.trim().toLowerCase();
+      if (!q) { box.classList.remove('show'); return; }
+      var terms = expand(q).map(function (x) { return x.toLowerCase(); });
+      var list = [];
+
+      entries.forEach(function (it) {
+        var s = hit((it.t || '').toLowerCase(), terms, 0);
+        if (s < 0) s = hit(((it.t + ' ' + (it.k || '')) || '').toLowerCase(), terms, 1000);
+        if (s >= 0) list.push({ s: s, kind: 'entry', it: it });
+      });
+
+      pages.forEach(function (it) {
+        var s = hit((it.t || '').toLowerCase(), terms, 2000);
+        if (s < 0) s = hit(((it.t + ' ' + (it.s || '') + ' ' + (it.k || '')) || '').toLowerCase(), terms, 3000);
+        if (s >= 0) list.push({ s: s, kind: 'page', it: it });
+      });
+
+      list.sort(function (a, b) { return a.s - b.s; });
+      render(list, q0);
+    }
 
     function render(list, q) {
       if (!list.length) {
-        box.innerHTML = '<div class="empty">没有找到「' + q + '」，换个词试试（比如 vlan、ref、快照）</div>';
+        box.innerHTML = '<div class="empty">没找到「' + q + '」<br>' +
+          '<span style="font-size:12px;opacity:.75">试试更短的词：u盘 / 蓝屏 / 转格式 / 漏水</span></div>';
         box.classList.add('show');
         return;
       }
-      box.innerHTML = list.slice(0, 8).map(function (it) {
-        return '<a class="item" href="' + it.u + '"><b>' + it.t + '</b><span>' + it.s + '</span></a>';
-      }).join('');
+      var ent = list.filter(function (x) { return x.kind === 'entry'; }).slice(0, 12);
+      var pg = list.filter(function (x) { return x.kind === 'page'; }).slice(0, 6);
+      var html = '';
+      if (ent.length) {
+        html += '<div class="res-head">条目 · 直接跳到那一条（' + ent.length + '）</div>';
+        html += ent.map(function (x) {
+          var it = x.it;
+          return '<a class="item" href="' + it.u + '">' +
+                 '<b><span class="badge">' + it.s + ' ' + it.n + '</span>' + it.t + '</b>' +
+                 '<span>' + it.pg + '</span></a>';
+        }).join('');
+      }
+      if (pg.length) {
+        html += '<div class="res-head">页面（' + pg.length + '）</div>';
+        html += pg.map(function (x) {
+          var it = x.it;
+          return '<a class="item page" href="' + it.u + '"><b>' + it.t + '</b><span>' + it.s + '</span></a>';
+        }).join('');
+      }
+      box.innerHTML = html;
       box.classList.add('show');
-    }
-
-    function search(q) {
-      q = q.trim().toLowerCase();
-      if (!q) { box.classList.remove('show'); return; }
-      var hits = [];
-      index.forEach(function (it) {
-        var hay = (it.t + ' ' + it.s + ' ' + (it.k || '')).toLowerCase();
-        var pos = hay.indexOf(q);
-        if (pos >= 0) hits.push({ it: it, score: pos });
-      });
-      hits.sort(function (a, b) { return a.score - b.score; });
-      render(hits.map(function (h) { return h.it; }), q);
     }
 
     input.addEventListener('input', function () { search(input.value); });
@@ -113,6 +163,22 @@
       if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
       if (e.key === 'Escape') { box.classList.remove('show'); input.blur(); }
     });
+  }
+
+  /* ---------- 从搜索跳进来时：定位到条目并闪一下 ---------- */
+  function initHashJump() {
+    function go() {
+      var h = location.hash;
+      if (!/^#q-\d+$/.test(h)) return;
+      var el = document.getElementById(h.slice(1));
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 96;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      el.classList.add('flash');
+      setTimeout(function () { el.classList.remove('flash'); }, 1800);
+    }
+    window.addEventListener('hashchange', go);
+    setTimeout(go, 120);
   }
 
   /* ---------- 动态目录（右侧） ---------- */
@@ -205,6 +271,7 @@
     initCopy();
     initTerms();
     initSearch();
+    initHashJump();
     initTOC();
     initProgress();
     initToTop();
