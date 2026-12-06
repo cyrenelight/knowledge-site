@@ -1,0 +1,12 @@
+{
+  "name": "我的知识站",
+  "short_name": "知识站",
+  "description": "计算机与生活双线知识库，离线可查",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfaf5",
+  "theme_color": "#dd7a4e",
+  "icons": [
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

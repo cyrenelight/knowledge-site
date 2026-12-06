@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8a6a4c" stop-opacity="0.18"/>
+    <stop offset="1" stop-color="#d8bfa2" stop-opacity="0.34"/>
+  </linearGradient></defs>
+  <rect x="1" y="1" width="518" height="238" rx="24" fill="url(#g)" stroke="#d8bfa2" stroke-opacity="0.5"/>
+  <circle cx="452" cy="52" r="62" fill="#d8bfa2" opacity="0.28"/>
+  <circle cx="70" cy="204" r="46" fill="#8a6a4c" opacity="0.16"/>
+  <circle cx="486" cy="210" r="18" fill="#8a6a4c" opacity="0.22"/>
+  <text x="74" y="146" font-size="86" text-anchor="middle">🛠</text>
+  <text x="150" y="112" font-size="24" font-weight="700" fill="#8a6a4c">快捷键练熟，效率翻倍</text>
+  <text x="150" y="146" font-size="14" fill="#8a6a4c" opacity="0.75">知识库 · 工具与环境</text>
+  <path d="M150 168 h220" stroke="#d8bfa2" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <path d="M150 182 h150" stroke="#d8bfa2" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+</svg>
