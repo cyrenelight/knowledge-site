@@ -294,6 +294,8 @@ PAGES = [
     ("176-web-security", "security", "Web 安全攻防", "XSS、CSRF、注入、越权"),
     ("177-compliance", "security", "等保与合规入门", "等级保护、PIPL、数据分级"),
     ("178-privacy", "security", "数据隐私与脱敏", "最小必要、掩码、日志红线"),
+    ("sec-upload", "security", "文件上传漏洞", "前端绕过、黑白名单、DVWA 三关"),
+    ("sec-webshell", "security", "WebShell 与后渗透", "原理、形态、检测与清除"),
     ("38-languages", "coding", "编程语言地图", "每种语言被造出来解决什么"),
     ("39-algorithm", "coding", "算法与数据结构", "复杂度、栈队列、哈希、二分"),
     ("py00-track", "pycourse", "Python 学习路线", "从零到能写东西：八课地图"),

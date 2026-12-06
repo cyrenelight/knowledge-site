@@ -174,4 +174,6 @@ add_header Strict-Transport-Security "max-age=31536000";
 
 ## 相关
 
+- [文件上传漏洞](sec-upload.html)：前端校验等于没有，黑白名单差在哪
+- [WebShell 与后渗透](sec-webshell.html)：上传成功后会发生什么
 - [文件格式转换](ref03-convert.html)：上传功能常见绕过与格式限制
