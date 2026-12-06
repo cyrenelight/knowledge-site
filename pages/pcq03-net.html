@@ -163,6 +163,34 @@
 <li>MAC 地址被绑定 → 找网管登记</li>
 </ol>
 <div class="callout warn"><span class="ct">注意</span><p>别用 VPN 绕过校园网认证，可能违规。</p></div>
+<h3 id="q-107">107 · 为什么装了加速器，打不开的网站就能打开</h3>
+<p><strong>症状</strong>：同一个网络，某个网站（GitHub、Steam 之类）平时打不开，开了加速器就正常；关掉又打不开。</p>
+<p><strong>原理：不是变快，是换一条能走通的路</strong></p>
+<p>正常访问要经过：你 → 运营商 → 国际出口 → 目标。其中某一段被阻断、丢包或 DNS 被污染，就打不开。加速器把流量先送到它自己的服务器，由它替你去访问，再把结果传回来。</p>
+<p><strong>两种加速器不一样</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>例子</th><th>解决什么</th><th>手法</th></tr></thead><tbody><tr><td>网络加速器 / 代理</td><td>Steam++、Watt Toolkit</td><td>打不开</td><td>改 hosts/DNS + 本地转发</td></tr><tr><td>游戏加速器</td><td>UU、迅游</td><td>延迟高、丢包</td><td>专线 + 就近节点 + 路由优化</td></tr></tbody></table></div>
+<p><strong>为什么关掉加速器反而打不开</strong></p>
+<ol>
+<li>加速器会把域名写进 hosts，指向 <code>127.0.0.1</code></li>
+<li>它在本机监听 443，假装自己是那个网站</li>
+<li>抓到的请求再转发出去</li>
+<li>关掉它 → hosts 还指着 127.0.0.1，但没人接 → 打不开</li>
+</ol>
+<p><strong>自己验证的三个命令</strong></p>
+<ol>
+<li><code>Resolve-DnsName github.com</code> —— 看域名被指到哪</li>
+<li><code>Resolve-DnsName github.com -Server 223.5.5.5</code> —— 绕过 hosts 看真实地址</li>
+<li><code>tracert -h 3 github.com</code> —— 看第一跳是不是 127.0.0.1</li>
+</ol>
+<p><strong>代价</strong></p>
+<ol>
+<li>所有流量经过第三方服务器 —— 隐私问题</li>
+<li>装了它的根证书后，理论上能解密你的 HTTPS</li>
+<li>来路不明的加速器可能劫持、插广告</li>
+<li>跨境访问有法律边界，别用于违规用途</li>
+</ol>
+<div class="callout tip"><span class="ct">排错心法</span><p>网站打不开，按「<strong>解析 → 路由 → 服务</strong>」的顺序查：</p>
+<p>域名解析对不对 → 路通不通 → 最后才怀疑对方服务器挂了。</p></div>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="pcq00-track.html">计算机问题总目录</a></li>

@@ -160,6 +160,26 @@
 <li>重装系统前先排除硬件（硬盘/内存）</li>
 </ol>
 <div class="callout warn"><span class="ct">注意</span><p>硬件有问题时重装系统也解决不了。</p></div>
+<h3 id="q-103">103 · 什么都没干，风扇突然狂转一会儿又好</h3>
+<p><strong>症状</strong>：空闲状态（没开游戏、没装东西）风扇突然拉满几十秒，然后自己降下来；过一阵又来一次。</p>
+<p><strong>常见原因（按概率）</strong></p>
+<ol>
+<li><strong>电源计划是「高性能」</strong>：CPU 一直保持高频，风扇起转阈值低</li>
+<li>后台有突发负载：Windows 更新、Defender 扫描、网盘同步、浏览器标签</li>
+<li>散热变差（积灰、硅脂老化），同样温度下风扇更积极</li>
+<li>机箱 / 笔记本进风口被挡（床上、沙发、靠墙）</li>
+</ol>
+<p><strong>步骤</strong></p>
+<ol>
+<li>打开「任务管理器 → 性能」，盯着 CPU 曲线，看它是不是间歇冲到 40%~70%</li>
+<li>用监控脚本记录 2 分钟，抓出到底哪个进程在吃 CPU（站点配套脚本可让懂行的人写一个 bat）</li>
+<li>电源计划改「平衡」：<code>powercfg /setactive a1841308-3541-4fab-bc81-f71556f20b4a</code></li>
+<li>任务管理器 → 启动 → 禁用不用的后台（音乐、短视频客户端常驻很吃 CPU）</li>
+<li>用多久没清灰了？超过一年就清一次 + 换硅脂</li>
+<li>垫高机器、出风口离墙 10cm 以上</li>
+</ol>
+<div class="callout tip"><span class="ct">判断标准</span><p><strong>狂转一会儿就停 + 温度正常 = 正常调节。</strong></p>
+<p>狂转 + 温度 95℃ 以上 + 明显变卡 = 散热真的不行了。</p></div>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="pcq00-track.html">计算机问题总目录</a></li>

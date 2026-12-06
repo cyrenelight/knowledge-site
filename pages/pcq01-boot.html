@@ -162,6 +162,25 @@
 <li>进系统后立刻设置新密码 + 密码提示</li>
 </ol>
 <div class="callout warn"><span class="ct">注意</span><p>公司/学校电脑别自行破解，先找管理员。</p></div>
+<h3 id="q-102">102 · 登录界面要输两遍才进桌面</h3>
+<p><strong>症状</strong>：输完 PIN / 密码，屏幕黑一下又回到登录界面；第二次输同样的密码就能进。多见于「关机再开机」，重启则不出现。</p>
+<p><strong>先判断</strong></p>
+<ol>
+<li>重启一次 → 如果重启后正常，只有关机再开机才复发 = <strong>快速启动的问题</strong></li>
+<li>每次都复发 → 往驱动 / 第三方安全软件方向查</li>
+<li>输错密码也会退回 → 先确认不是输错（注意大小写、小键盘）</li>
+</ol>
+<p><strong>步骤</strong></p>
+<ol>
+<li>关闭快速启动：控制面板 → 电源选项 → 选择电源按钮的功能 → 更改当前不可用的设置 → 取消「启用快速启动」</li>
+<li>或命令行：<code>powercfg /h off</code>（同时关掉休眠，能省几个 G 的 C 盘）</li>
+<li>更新显卡驱动（登录界面是显卡第一次接管画面的地方）</li>
+<li>检查杀毒 / 安全卫士里的「登录保护」「安全登录」类功能，不需要就关掉</li>
+<li>干净启动排查：<code>msconfig</code> → 服务 → 隐藏所有 Microsoft 服务 → 全部禁用 → 重启测试</li>
+<li>查日志：<code>eventvwr.msc</code> → Windows 日志 → 系统 → 筛选 Winlogon / Kernel-Power，看有没有 6008（意外关机）或 41</li>
+</ol>
+<div class="callout warn"><span class="ct">注意</span><p>不要连续狂输密码——多次失败会触发账户锁定。</p>
+<p>这一现象的本质是「<strong>凭据验证通过了，但用户会话没建起来</strong>」，不是密码错。</p></div>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="pcq11-reinstall-pc.html">真机重装系统（U 盘 + PE）</a>：修不好就重装，13 步走完</li>

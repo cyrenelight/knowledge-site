@@ -155,6 +155,38 @@
 <li><strong>密钥/恢复码单独保存</strong>，丢了数据就永远打不开</li>
 </ol>
 <div class="callout warn"><span class="ct">注意</span><p>加密密钥丢了 = 数据永久丢失，务必另存。</p></div>
+<h3 id="q-106">106 · 电脑没装杀毒软件，怀疑中毒了怎么办</h3>
+<p><strong>症状</strong>：没有杀毒软件，但电脑出现弹窗、变慢、文件异常，怀疑中毒。</p>
+<p><strong>先做一件事：断网</strong></p>
+<ol>
+<li>拔网线 / 关 Wi-Fi —— 阻止勒索病毒加密网络盘、阻止数据外传</li>
+<li>拿另一台干净设备（手机就行）查资料、改密码</li>
+<li><strong>别在中毒的电脑上登录账号、改密码</strong></li>
+</ol>
+<p><strong>Windows 其实自带杀毒</strong></p>
+<ol>
+<li>设置 → 隐私和安全性 → Windows 安全中心 → 病毒和威胁防护</li>
+<li>如果被关了，点「启用」——这就是免费的杀毒软件</li>
+<li>命令行也能用：<code>Update-MpSignature</code> 更新库、<code>Start-MpScan -ScanType QuickScan</code> 扫描、<code>Get-MpThreat</code> 看查杀记录</li>
+</ol>
+<p><strong>没有可用工具时，手工查五个地方</strong></p>
+<ol>
+<li>启动项：任务管理器 → 启动</li>
+<li>计划任务：<code>taskschd.msc</code>（病毒最爱藏这里）</li>
+<li>服务：<code>services.msc</code>，找没有描述、路径奇怪的</li>
+<li>hosts：<code>C:\Windows\System32\drivers\etc\hosts</code> 有没有被改写</li>
+<li>最近安装的软件：设置 → 应用，按日期排序</li>
+</ol>
+<p><strong>绿色扫描器（不用安装）</strong></p>
+<ol>
+<li>Microsoft Safety Scanner（MSERT）：微软官方，下载即用</li>
+<li>急救盘：卡巴斯基 Rescue Disk 之类，做成 U 盘从系统外扫</li>
+<li>系统已经打不开时，只能靠急救盘</li>
+</ol>
+<p><strong>清还是重装</strong></p>
+<div class="table-wrap"><table><thead><tr><th>情况</th><th>建议</th></tr></thead><tbody><tr><td>只是弹窗 / 主页劫持</td><td>清理即可</td></tr><tr><td>一堆流氓软件</td><td>重装更快更彻底</td></tr><tr><td>勒索病毒（文件已加密）</td><td>重装 + 查 nomoreransom.org</td></tr><tr><td>被远程控制过</td><td>重装 + 换干净设备改所有密码</td></tr></tbody></table></div>
+<div class="callout warn"><span class="ct">备份时只备数据</span><p>可以备：文档、照片、视频、代码。</p>
+<p><strong>不要备</strong>：.exe、.dll、整个 Program Files、浏览器配置目录——病毒可能就藏在里面。</p></div>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="pcq00-track.html">计算机问题总目录</a></li>
