@@ -95,26 +95,26 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#57ab8b">
+<meta name="theme-color" content="#dd7a4e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="知识站">
 <title>拾页知识库 · 手机版</title>
 <style>
 :root{
-  --bg:#f5fbf7;--panel:#fff;--line:#e6f4ec;--text:#3f362c;--muted:#8d8172;
-  --accent:#57ab8b;--accent2:#1f8a5e;--accent-soft:#eafaf3;
-  --tip-bg:#f1faf6;--tip-line:#d8ece2;--warn-bg:#fdf7e8;--warn-line:#e9f7ef;
+  --bg:#fdfaf5;--panel:#fff;--line:#efe3d3;--text:#3f362c;--muted:#8d8172;
+  --accent:#dd7a4e;--accent2:#c95f4a;--accent-soft:#fdf0e8;
+  --tip-bg:#f3f6fd;--tip-line:#dbe3f5;--warn-bg:#fdf7e8;--warn-line:#f0e0bb;
   --danger-bg:#fdeeee;--danger-line:#f2d0cd;--next-bg:#f0f7f1;--next-line:#d5e8d8;
-  --code-bg:#3a3126;--code-fg:#edf8f2;
+  --code-bg:#3a3126;--code-fg:#f5ece0;
   --shadow:0 8px 24px rgba(120,90,50,.10);
 }
 html[data-theme="dark"]{
-  --bg:#1c1814;--panel:#26211a;--line:#3a3128;--text:#e6f4ec;--muted:#a3958a;
-  --accent:#5fd0a0;--accent2:#41b586;--accent-soft:#332619;
+  --bg:#1c1814;--panel:#26211a;--line:#3a3128;--text:#ece2d4;--muted:#a3958a;
+  --accent:#f0a273;--accent2:#e08a63;--accent-soft:#332619;
   --tip-bg:#22283a;--tip-line:#333c55;--warn-bg:#2e2718;--warn-line:#463a22;
   --danger-bg:#2f2020;--danger-line:#483030;--next-bg:#1e2a22;--next-line:#2e4436;
-  --code-bg:#0f1a15;--code-fg:#f0e6d8;
+  --code-bg:#12100d;--code-fg:#f0e6d8;
   --shadow:0 8px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

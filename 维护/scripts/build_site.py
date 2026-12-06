@@ -670,7 +670,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#57ab8b">
+<meta name="theme-color" content="#dd7a4e">
 <meta name="description" content="{summary}">
 <link rel="manifest" href="{depth}manifest.webmanifest">
 <link rel="icon" href="{depth}assets/img/icon.svg">
@@ -820,10 +820,10 @@ def build():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#57ab8b">
+<meta name="theme-color" content="#dd7a4e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/icon.svg">
-<title>拾页知识库 · 计算机与生活</title>
+<title>拾页知识库 · 计算机 · 生活 · 随手查</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
