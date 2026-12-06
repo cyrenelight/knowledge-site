@@ -163,6 +163,41 @@
 <li>仍不行 → 卸载驱动重装官网最新版</li>
 </ol>
 <div class="callout warn"><span class="ct">注意</span><p>打印队列卡死是最常见原因，清 spool 文件夹基本能解决。</p></div>
+<h3 id="q-21">21 · U 盘里的文件变成空白、名字是方框</h3>
+<p><strong>症状</strong>：原本的文件夹 / 图片 / 文档不见了，变成一堆 0 字节的空文件，文件名显示成「□」「□□□」或一串乱码；有时还会多出几个叫「新建文件夹」的快捷方式或 .exe</p>
+<p><strong>先判断是哪一类</strong></p>
+<ol>
+<li>打开「显示隐藏文件」看原文件是否还在（只是被隐藏了）</li>
+<li>看 U 盘根目录有没有 utorun.inf、.lnk、.vbs、.exe 这类可疑文件</li>
+<li>换一台<strong>干净的</strong>电脑再插一次，看现象是否一样</li>
+<li>用命令行看真实列表：dir /a X:\（/a 显示隐藏和系统文件）</li>
+</ol>
+<p><strong>如果是病毒（最常见）</strong></p>
+<ol>
+<li><strong>立刻停止在 U 盘上写任何东西</strong>，先不要格式化</li>
+<li>用杀毒软件（火绒 / Windows Defender）对 U 盘全盘查杀</li>
+<li>命令行恢复被隐藏的原文件：</li>
+</ol>
+<p>ttrib -h -r -s /s /d X:\*.*</p>
+<ol>
+<li>把恢复出来的文件<strong>先拷到电脑硬盘</strong>，再考虑清理 U 盘</li>
+<li>删掉 utorun.inf 和可疑 .lnk / .vbs / .exe</li>
+<li>清理干净后，格式化 U 盘（选 exFAT 或 FAT32）</li>
+</ol>
+<p><strong>如果是文件系统损坏（拔插不当 / 坏块）</strong></p>
+<ol>
+<li>先<strong>别修复</strong>，用 DiskGenius 或 Recuva 扫描，把重要文件恢复到电脑硬盘</li>
+<li>数据救出来后再修复：chkdsk X: /f</li>
+<li>提示「需要格式化」但数据重要 → 先做整盘镜像，再在镜像上恢复</li>
+<li>修复后仍反复损坏 → 闪存芯片老化，换新盘</li>
+</ol>
+<div class="callout warn"><span class="ct">三个绝对不要做</span><ul>
+<li><strong>不要</strong>点「格式化」（会覆盖文件表）</li>
+<li><strong>不要</strong>把新文件存回这块 U 盘（覆盖原数据）</li>
+<li><strong>不要</strong>用「一键修复工具」（很多是流氓软件，会二次破坏）</li>
+</ul></div>
+<div class="callout tip"><span class="ct">名字为什么是方框</span><p>文件名本身是按某种编码写进文件系统的。编码被写坏、或混进了不可打印的控制字符，系统就显示成方框。</p>
+<p><strong>方框本身不吓人，重要的是文件大小是不是 0</strong>——0 字节通常意味着内容已经不在了，只剩个空壳。</p></div>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="pcq00-track.html">计算机问题总目录</a></li>
