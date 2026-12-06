@@ -148,3 +148,6 @@ Word 的自动恢复有时会失败。
 
 看懂英文报错和文档：[计算机英语词汇](50-english.html)。
 
+## 相关
+
+- [文件格式转换](ref03-convert.html)：Word/Excel/PPT 转 PDF、扫描件转文字

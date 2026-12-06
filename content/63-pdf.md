@@ -115,6 +115,7 @@ Acrobat / pdf24 里可以"删除隐藏信息"。
 
 ## 相关
 
+- [文件格式转换](ref03-convert.html)：PDF 转 Word、电子书格式互转
 - [Office 实用技巧](49-office.html)
 - [Word 长文档排版](61-word.html)
 - [文件管理](57-files.html)

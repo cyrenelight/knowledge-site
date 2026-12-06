@@ -781,3 +781,30 @@ html[data-theme="dark"] .sb-top { background: rgba(45, 38, 30, .96); }
 .sb-top.on { opacity: 1; pointer-events: auto; }
 .sb-top:hover { background: var(--accent-soft); }
 .sb-top .ar { font-size: 14px; line-height: 1; }
+
+
+/* 首页常用入口 */
+.quick {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 18px 0 6px; padding: 14px 16px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.quick-label {
+  font-size: 12px; font-weight: 800; letter-spacing: .06em;
+  color: var(--muted); margin-right: 4px;
+}
+.quick a {
+  font-size: 13.5px; font-weight: 700; text-decoration: none;
+  padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg);
+  color: var(--accent);
+}
+.quick a:hover {
+  background: var(--accent-soft); border-color: var(--accent);
+  text-decoration: none;
+}
+@media (max-width: 720px) {
+  .quick { padding: 12px; gap: 6px; }
+  .quick a { font-size: 12.5px; padding: 5px 10px; }
+}
