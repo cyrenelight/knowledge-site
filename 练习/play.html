@@ -207,7 +207,7 @@ function renderQ(){
       '<button id="doneBtn">✓ 我做完了</button>' +
       '<button id="resetAll">🗑 重置本题</button></div>';
     html += '<div style="margin-top:14px"><div class="preview-box" id="pbox">' +
-            '<iframe id="prev" sandbox="allow-same-origin"></iframe></div>' +
+            '<iframe id="prev" sandbox="allow-scripts allow-same-origin"></iframe></div>' +
             '<div class="preview-tip">模拟宽度：<b id="vw">1100px</b>（媒体查询按这个算）</div></div>';
   } else if (it.type === 'choice'){
     html += '<div class="opts" id="opts">' + it.options.map(function(o, i){
