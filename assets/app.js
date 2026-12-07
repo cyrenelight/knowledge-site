@@ -167,6 +167,34 @@
 
 
 
+
+  /* ---------- 做题练练：弹出面板 ---------- */
+  function initPractice() {
+    var panel = document.getElementById('practicePanel');
+    var frame = document.getElementById('ppFrame');
+    if (!panel || !frame) return;
+    var close = document.getElementById('ppClose');
+
+    function open(src) {
+      frame.src = src;
+      panel.classList.add('show');
+      document.body.classList.add('pp-open');
+    }
+    function hide() {
+      panel.classList.remove('show');
+      document.body.classList.remove('pp-open');
+      frame.src = 'about:blank';
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.pc-btn'), function (btn) {
+      btn.addEventListener('click', function () { open(btn.getAttribute('data-ex')); });
+    });
+    close.addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('show')) hide();
+    });
+  }
+
   /* ---------- 问一问：站内调用本地 AI ---------- */
   function initAsk() {
     var btn = document.getElementById('askBtn');
@@ -375,6 +403,7 @@
     initHashJump();
     initNoHoverUrl();
     initAsk();
+    initPractice();
     initTOC();
     initProgress();
     initToTop();

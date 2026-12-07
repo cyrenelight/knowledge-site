@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习演示 · 让两张卡片并排</title>
+<style>
+  :root{
+    --bg:#fdfaf5; --panel:#fff; --panel2:#fbf6ef; --line:#f0e7db;
+    --text:#2f2a24; --soft:#5b5348; --muted:#a4947f;
+    --accent:#dd7a4e; --accent-soft:#fdf1e8;
+    --green:#4f9d63; --green-soft:#eff8f0;
+    --amber:#c07a1e; --amber-soft:#fdf6e8;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(120,90,50,.09);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+
+  /* 顶部 */
+  .crumb{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .crumb a{color:var(--accent);text-decoration:none}
+  h1{font-size:26px;margin:0 0 8px}
+  .tags{display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+  .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
+       background:var(--accent-soft);color:#a3623f;border:1px solid #f4d9c8}
+  .tag.lv{background:var(--green-soft);color:#3f7a4f;border-color:#d4e9db}
+  .tag.done{background:#e9f8f0;color:#2f7d52;border-color:#c9e8d8}
+
+  /* 两栏 */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:900px){ .cols{grid-template-columns:1fr} }
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:7px}
+  .card h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .req{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+  .req b{color:var(--accent)}
+
+  /* 编辑器 */
+  .editor{position:relative}
+  textarea{
+    width:100%; height:280px; resize:vertical; padding:14px;
+    border:1px solid var(--line); border-radius:12px; background:#2b2622; color:#f3ece2;
+    font:13px/1.7 Consolas,"Cascadia Mono",monospace; outline:none;
+  }
+  textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(221,122,78,.15)}
+
+  /* 按钮 */
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  button{
+    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    padding:9px 16px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);transition:.15s;
+  }
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:linear-gradient(135deg,#e2794f,#dd7a4e);border:0;color:#fff}
+  button.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(221,122,78,.3);color:#fff}
+  button.hint{background:var(--amber-soft);border-color:#f0e0bb;color:#8a5a12}
+  button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  /* 预览 */
+  iframe{width:100%;height:280px;border:1px solid var(--line);border-radius:12px;background:#fff}
+
+  /* 提示区 */
+  .hints{margin-top:14px}
+  .hint-item{
+    background:var(--amber-soft);border:1px solid #f0e0bb;border-left:4px solid #e2b25c;
+    border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:14px;
+    animation:pop .25s ease;
+  }
+  .hint-item .n{font-weight:800;color:#8a5a12;margin-right:6px}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .hint-empty{color:var(--muted);font-size:13px}
+
+  /* 自检 */
+  .checks{list-style:none;padding:0;margin:8px 0 0}
+  .checks li{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:7px;color:var(--soft)}
+  .checks input{margin-top:5px;accent-color:var(--accent)}
+
+  /* 参考答案 */
+  details{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+  details summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;color:var(--soft)}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  details pre{margin:0;padding:14px;overflow:auto;font:12.5px/1.7 Consolas,monospace;color:#4a4038}
+  .locked{color:var(--muted);font-size:13.5px;padding:11px 14px}
+
+  .foot{margin-top:20px;color:var(--muted);font-size:12.5px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="crumb"><a href="#">练习</a> / HTML 与 CSS / 第 3 题</div>
+  <h1>让两张卡片并排显示</h1>
+  <div class="tags">
+    <span class="tag lv">难度 2 / 5</span>
+    <span class="tag">练手题 · 不判分</span>
+    <span class="tag">HTML + CSS</span>
+    <span class="tag done" id="tagDone" style="display:none">✓ 已完成</span>
+  </div>
+
+  <div class="cols">
+    <!-- 左：题目 -->
+    <div>
+      <div class="card">
+        <h2><span class="dot"></span>题目要求</h2>
+        <div class="req">
+          页面上有 <b>两个卡片</b>（class 为 card），现在是上下堆叠的。<br>
+          请让它们<b>左右排列</b>，中间留 <b>12px</b> 间距，宽度各占一半。<br>
+          窗口变窄时（&lt; 900px），允许换行。
+        </div>
+        <h2 style="margin-top:16px"><span class="dot"></span>自检清单</h2>
+        <ul class="checks">
+          <li><input type="checkbox" data-k="c1"><span>两张卡片在同一行了吗？</span></li>
+          <li><input type="checkbox" data-k="c2"><span>间距是用 gap 还是 margin？两种都行，但要知道区别</span></li>
+          <li><input type="checkbox" data-k="c3"><span>窗口拖窄时会不会挤在一起？</span></li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h2><span class="dot"></span>提示（点一次开一层）</h2>
+        <div class="bar" style="margin-top:0">
+          <button class="hint" id="hintBtn">💡 提示 1 / 3</button>
+        </div>
+        <div class="hints" id="hintList">
+          <div class="hint-empty">先自己想想，卡住了再点。</div>
+        </div>
+        <div id="refWrap" style="margin-top:6px">
+          <div class="locked" id="refLocked">🔒 看完 3 层提示后，可以解锁参考答案</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：编辑器 + 预览 -->
+    <div class="card">
+      <h2><span class="dot"></span>在这里写</h2>
+      <div class="editor">
+        <textarea id="code" spellcheck="false"></textarea>
+      </div>
+      <div class="bar">
+        <button class="primary" id="runBtn">▶ 运行</button>
+        <button id="resetBtn">↺ 还原</button>
+        <button id="doneBtn">✓ 我做完了</button>
+      </div>
+
+      <h2 style="margin-top:18px"><span class="dot"></span>预览</h2>
+      <iframe id="preview" sandbox="allow-same-origin"></iframe>
+    </div>
+  </div>
+
+  <div class="foot">
+    · 这道题不判对错——能跑起来、能看懂，就算过<br>
+    · 提示分三层，一层比一层具体，但不会给你完整代码<br>
+    · 点过几次提示会记下来（以后可以统计哪道题太难）
+  </div>
+</div>
+
+<script>
+/* ============ 题目数据 ============ */
+var STARTER = `<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* 在这里写样式 */
+  .wrap {
+    padding: 16px;
+  }
+  .card {
+    background: #fdf1e8;
+    border: 1px solid #f4d9c8;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p  { margin: 0; color: #7a6a5a; font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h3>卡片一</h3>
+      <p>现在是上下排列的</p>
+    </div>
+    <div class="card">
+      <h3>卡片二</h3>
+      <p>让它们左右并排</p>
+    </div>
+  </div>
+</body>
+</html>`;
+
+var HINTS = [
+  '第 1 层 · 方向：这两个卡片默认是「块级元素」，块级元素会独占一行，所以叠在一起了。问题在于父容器没有要求它们排成一行。',
+  '第 2 层 · 方法：CSS 有一组专门做「排布」的属性。父元素只要说一句"里面横着排"，子元素就会自动并排，不需要改子元素。',
+  '第 3 层 · 关键：父元素试一下 <code>display: flex;</code>，间距用 <code>gap: 12px;</code>；想换行就加 <code>flex-wrap: wrap;</code>，每张卡 <code>flex: 1;</code> 让它占一半。'
+];
+
+var REFERENCE = `  .wrap {
+    padding: 16px;
+    display: flex;        /* 让子元素横着排 */
+    gap: 12px;            /* 卡片间距 */
+    flex-wrap: wrap;      /* 窄屏时换行 */
+  }
+  .card {
+    flex: 1 1 320px;      /* 平分空间，最小 320px */
+    background: #fdf1e8;
+    border: 1px solid #f4d9c8;
+    border-radius: 12px;
+    padding: 20px;
+  }`;
+
+/* ============ 状态 ============ */
+var codeEl   = document.getElementById('code');
+var preview  = document.getElementById('preview');
+var hintBtn  = document.getElementById('hintBtn');
+var hintList = document.getElementById('hintList');
+var refWrap  = document.getElementById('refWrap');
+var refLock  = document.getElementById('refLocked');
+var tagDone  = document.getElementById('tagDone');
+
+var KEY = 'demo-html-03';
+var state = JSON.parse(localStorage.getItem(KEY) || '{}');
+state.hints = state.hints || 0;
+state.checks = state.checks || {};
+state.done = !!state.done;
+
+/* ============ 初始化 ============ */
+codeEl.value = state.code || STARTER;
+Array.prototype.forEach.call(document.querySelectorAll('.checks input'), function (cb) {
+  cb.checked = !!state.checks[cb.dataset.k];
+  cb.addEventListener('change', function () {
+    state.checks[cb.dataset.k] = cb.checked;
+    save();
+  });
+});
+if (state.done) tagDone.style.display = '';
+
+/* 提示渲染 */
+function renderHints() {
+  hintList.innerHTML = '';
+  if (!state.hints) {
+    hintList.innerHTML = '<div class="hint-empty">先自己想想，卡住了再点。</div>';
+    hintBtn.textContent = '💡 提示 1 / 3';
+  } else {
+    for (var i = 0; i < state.hints; i++) {
+      var d = document.createElement('div');
+      d.className = 'hint-item';
+      d.innerHTML = '<span class="n">' + (i + 1) + '</span>' + HINTS[i];
+      hintList.appendChild(d);
+    }
+    if (state.hints < HINTS.length) {
+      hintBtn.textContent = '💡 再看一层（' + (state.hints + 1) + ' / 3）';
+    } else {
+      hintBtn.textContent = '💡 提示已全部展开';
+      hintBtn.disabled = true;
+    }
+  }
+  // 解锁参考
+  if (state.hints >= HINTS.length && !document.getElementById('refBox')) {
+    refLock.textContent = '⚠ 参考答案在这里。先试着自己改，再看会更有用。';
+    var det = document.createElement('details');
+    det.id = 'refBox';
+    det.innerHTML = '<summary>看参考答案</summary><pre>' + REFERENCE.replace(/</g, '&lt;') + '</pre>';
+    refWrap.appendChild(det);
+  }
+}
+renderHints();
+
+/* 事件 */
+hintBtn.addEventListener('click', function () {
+  if (state.hints >= HINTS.length) return;
+  state.hints++;
+  save();
+  renderHints();
+});
+
+function run() {
+  var html = codeEl.value;
+  preview.srcdoc = html;
+  state.code = html;
+  save();
+}
+document.getElementById('runBtn').addEventListener('click', run);
+document.getElementById('resetBtn').addEventListener('click', function () {
+  codeEl.value = STARTER;
+  run();
+});
+document.getElementById('doneBtn').addEventListener('click', function () {
+  state.done = true;
+  tagDone.style.display = '';
+  save();
+  document.getElementById('doneBtn').textContent = '✓ 已完成';
+  document.getElementById('doneBtn').disabled = true;
+});
+
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+/* 测试用：加 #hints 自动展开三层提示 */
+if (location.hash.indexOf('hints') >= 0) {
+  state.hints = 3;
+  save();
+  renderHints();
+}
+
+/* 首次自动运行一次 */
+run();
+</script>
+</body>
+</html>

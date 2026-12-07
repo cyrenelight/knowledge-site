@@ -921,3 +921,48 @@ h3.flash {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* ===== 做题练练：文末入口 + 弹出面板 ===== */
+.practice-cta {
+  display: flex; align-items: center; gap: 14px;
+  margin: 34px 0 10px; padding: 16px 18px;
+  background: linear-gradient(135deg, #fdf6ef, #fdf1e8);
+  border: 1px solid #f4dcc8; border-radius: 16px;
+}
+.pc-txt { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.pc-txt b { font-size: 15px; color: #a3623f; }
+.pc-txt span { font-size: 13px; color: var(--muted); }
+.pc-btn {
+  padding: 10px 20px; border: 0; border-radius: 10px; cursor: pointer;
+  background: linear-gradient(135deg, #e2794f, #dd7a4e); color: #fff;
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.pc-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(221,122,78,.3); }
+
+.practice-panel {
+  position: fixed; inset: 4vh 4vw; z-index: 90;
+  display: none; flex-direction: column;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; box-shadow: 0 30px 80px rgba(90, 60, 40, .28);
+  overflow: hidden;
+}
+.practice-panel.show { display: flex; }
+.pp-head {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  background: var(--panel-2); font-size: 13px;
+}
+.pp-head b { font-size: 14px; }
+.pp-head span { color: var(--muted); font-size: 12px; }
+.pp-head button {
+  margin-left: auto; border: 0; background: transparent;
+  font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer;
+}
+#ppFrame { flex: 1; width: 100%; border: 0; background: var(--bg); }
+body.pp-open { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .practice-panel { inset: 0; border-radius: 0; }
+  .practice-cta { flex-direction: column; align-items: stretch; }
+  .pc-btn { width: 100%; }
+}

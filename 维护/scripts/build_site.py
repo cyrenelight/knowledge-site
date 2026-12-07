@@ -742,6 +742,13 @@ TEMPLATE = """<!DOCTYPE html>
 """
 
 
+# 哪些知识页挂了练习：页面 id → (练习文件, 按钮文案)
+EXERCISES = {
+    "41-html-css": ("练习/html-03.html", "HTML：让两张卡片并排"),
+    "04-vm": ("练习/html-03.html", "占位示例：点开看看面板长什么样"),
+}
+
+
 def build():
     PAGES_DIR.mkdir(parents=True, exist_ok=True)
     search_items = []
@@ -767,6 +774,21 @@ def build():
         if next_p:
             pager += f'<a class="next" href="{next_p[0]}.html"><span class="dir">下一篇 →</span><span class="ttl">{next_p[2]}</span></a>'
         pager += "</div>"
+
+        # 有练习的页面：文末加「做题练练」按钮 + 弹出面板
+        if pid in EXERCISES:
+            ex_file, ex_label = EXERCISES[pid]
+            body += f'''
+<div class="practice-cta">
+  <div class="pc-txt"><b>✍️ 练一练</b><span>{ex_label}</span></div>
+  <button class="pc-btn" data-ex="../{ex_file}">开始做题 →</button>
+</div>
+<div id="practicePanel" class="practice-panel">
+  <div class="pp-head"><b>练一练</b><span>{ex_label}</span>
+    <button id="ppClose" title="关闭">×</button></div>
+  <iframe id="ppFrame" title="练习"></iframe>
+</div>
+'''
 
         html_out = TEMPLATE.format(
             title=title,
