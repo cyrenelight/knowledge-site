@@ -1,7 +1,7 @@
 window.EXERCISES = window.EXERCISES || {};
 window.EXERCISES['git'] = {
  "title": "Git 版本控制",
- "sub": "20 题 · 提交 / 分支 / 远程 / 回退",
+ "sub": "课程 24 题 + 20 题基础 + 1 道项目题",
  "items": [
   {
    "id": "git-01",
@@ -1280,6 +1280,1616 @@ window.EXERCISES['git'] = {
    "topic": "协作规范",
    "topicKey": "t-4",
    "group": "t-4"
+  },
+  {
+   "id": "git01-01",
+   "group": "git01",
+   "lv": 1,
+   "type": "fill",
+   "title": "建仓库的第一步",
+   "task": "新建一个空文件夹，把它变成 Git 仓库，命令是什么？",
+   "answer": [
+    "git init"
+   ],
+   "explain": "git init 会在当前目录生成 .git，从此被版本控制。",
+   "hintTip": "答案是 `git init`。",
+   "hints": [
+    {
+     "t": "一条命令",
+     "where": "git init",
+     "why": "init = initialize 初始化"
+    },
+    {
+     "t": "生成了什么",
+     "where": "一个隐藏的 .git 目录",
+     "why": "所有历史都在里面，删了等于删历史"
+    },
+    {
+     "t": "确认成功",
+     "where": "git status 看提示",
+     "why": "会显示「在 main 分支上」"
+    },
+    {
+     "t": "怎么自查",
+     "where": "ls -a 能看到 .git",
+     "why": "看不到说明初始化失败或路径不对"
+    },
+    {
+     "t": "常见坑",
+     "where": "在用户家目录 init",
+     "why": "会把整个用户目录纳入版本控制；一定先 cd 进项目文件夹"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "初始化",
+     "en": "git init",
+     "what": "建仓库。",
+     "use": "第一步"
+    },
+    {
+     "cn": "仓库",
+     "en": "repository",
+     "what": "被管理的目录。",
+     "use": "存历史"
+    },
+    {
+     "cn": ".git",
+     "en": "隐藏目录",
+     "what": "所有版本数据。",
+     "use": "别手动改"
+    }
+   ],
+   "topic": "基础操作",
+   "topicKey": "git01"
+  },
+  {
+   "id": "git01-02",
+   "group": "git01",
+   "lv": 2,
+   "type": "fill",
+   "title": "写 README 并提交",
+   "task": "建一个 README.md，写一行内容，然后提交（说明写「add readme」）。写出完整的两条命令。",
+   "answer": [
+    "git add README.md; git commit -m \"add readme\"",
+    "git add README.md\ngit commit -m \"add readme\"",
+    "git add . commit"
+   ],
+   "explain": "先 add 进暂存区，再 commit 生成版本。",
+   "hintTip": "答案：`git add README.md` 然后 `git commit -m \"add readme\"`。",
+   "hints": [
+    {
+     "t": "两步",
+     "where": "add 再 commit",
+     "why": "add 挑文件，commit 存档"
+    },
+    {
+     "t": "说明",
+     "where": "-m 后面跟文字",
+     "why": "一句话说清这次做了什么"
+    },
+    {
+     "t": "一次提交多个文件",
+     "where": "git add .",
+     "why": "点表示全部"
+    },
+    {
+     "t": "怎么自查",
+     "where": "git log 能看到这条提交",
+     "why": "说明文字要对"
+    },
+    {
+     "t": "常见坑",
+     "where": "忘了引号",
+     "why": "说明里有空格时，不加引号会被当参数"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "暂存",
+     "en": "git add",
+     "what": "把改动放进暂存区。",
+     "use": "提交前"
+    },
+    {
+     "cn": "提交",
+     "en": "git commit",
+     "what": "生成版本。",
+     "use": "存档"
+    },
+    {
+     "cn": "说明",
+     "en": "-m",
+     "what": "提交描述。",
+     "use": "写清楚"
+    }
+   ],
+   "topic": "基础操作",
+   "topicKey": "git01"
+  },
+  {
+   "id": "git01-03",
+   "group": "git01",
+   "lv": 2,
+   "type": "fill",
+   "title": "看提交历史",
+   "task": "再改一次并提交，然后用「一行一个提交」的形式查看历史，命令是什么？",
+   "answer": [
+    "git log --oneline"
+   ],
+   "explain": "--oneline 把每个提交压成一行，适合快速浏览。",
+   "hintTip": "答案是 `git log --oneline`。",
+   "hints": [
+    {
+     "t": "基础命令",
+     "where": "git log",
+     "why": "列出所有提交"
+    },
+    {
+     "t": "压缩显示",
+     "where": "--oneline",
+     "why": "一行一个，带短 commit id"
+    },
+    {
+     "t": "退出分页",
+     "where": "按 q",
+     "why": "log 用分页器显示"
+    },
+    {
+     "t": "怎么自查",
+     "where": "应看到两条记录",
+     "why": "少一条说明有一次没提交成功"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为 q 会删记录",
+     "why": "它只是退出查看"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "历史",
+     "en": "git log",
+     "what": "查看提交记录。",
+     "use": "回溯"
+    },
+    {
+     "cn": "单行模式",
+     "en": "--oneline",
+     "what": "每提交一行。",
+     "use": "快速看"
+    },
+    {
+     "cn": "提交号",
+     "en": "commit hash",
+     "what": "唯一 ID。",
+     "use": "回退时用"
+    }
+   ],
+   "topic": "基础操作",
+   "topicKey": "git01"
+  },
+  {
+   "id": "git01-04",
+   "group": "git01",
+   "lv": 2,
+   "type": "choice",
+   "title": "status 的三种输出",
+   "task": "下面哪种不属于 git status 的典型状态？",
+   "options": [
+    "already pushed（已推送）",
+    "untracked files（未跟踪）",
+    "Changes to be committed（已暂存）",
+    "Changes not staged for commit（已修改未暂存）"
+   ],
+   "correct": 0,
+   "explain": "status 只描述工作区和暂存区；「已推送」是在 log 和远程对比里看的。",
+   "hints": [
+    {
+     "t": "status 管什么",
+     "where": "工作区 + 暂存区",
+     "why": "不管远端"
+    },
+    {
+     "t": "三种典型",
+     "where": "未跟踪 / 已修改 / 已暂存",
+     "why": "颜色和措辞不同"
+    },
+    {
+     "t": "怎么制造",
+     "where": "新建文件→改文件→add 文件",
+     "why": "各看一次 status"
+    },
+    {
+     "t": "怎么自查",
+     "where": "每次 status 的输出文字都不同",
+     "why": "能对上三种状态"
+    },
+    {
+     "t": "常见坑",
+     "where": "把已推送当 status",
+     "why": "它不显示推送情况"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "状态",
+     "en": "git status",
+     "what": "看当前改动。",
+     "use": "提交前必看"
+    },
+    {
+     "cn": "未跟踪",
+     "en": "untracked",
+     "what": "新文件还没被记录。",
+     "use": "需要 add"
+    },
+    {
+     "cn": "暂存区",
+     "en": "staging",
+     "what": "准备提交的内容。",
+     "use": "add 进去"
+    }
+   ],
+   "topic": "基础操作",
+   "topicKey": "git01"
+  },
+  {
+   "id": "git01-05",
+   "group": "git01",
+   "lv": 2,
+   "type": "choice",
+   "title": "不 add 直接 commit 会怎样",
+   "task": "改了文件但没 git add，直接 git commit 会发生什么？",
+   "options": [
+    "提示没有要提交的内容（nothing to commit）",
+    "自动帮你 add 并提交",
+    "提交成功但内容为空",
+    "删除所有改动"
+   ],
+   "correct": 0,
+   "explain": "commit 只提交暂存区里的东西；没 add 就没有内容可提交。",
+   "hints": [
+    {
+     "t": "commit 从哪拿内容",
+     "where": "只从暂存区拿",
+     "why": "工作区的改动不算"
+    },
+    {
+     "t": "提示长什么样",
+     "where": "no changes added to commit",
+     "why": "英文提示很明确"
+    },
+    {
+     "t": "怎么补救",
+     "where": "git add 后再 commit",
+     "why": "或者 git commit -a（已跟踪文件）"
+    },
+    {
+     "t": "怎么自查",
+     "where": "status 里文件是红色",
+     "why": "红色就是没 add"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为 -a 对谁都有效",
+     "why": "新增文件仍需手动 add"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "提交范围",
+     "en": "暂存区",
+     "what": "commit 只提交这里。",
+     "use": "先 add"
+    },
+    {
+     "cn": "全加参数",
+     "en": "git commit -a",
+     "what": "自动 add 已跟踪文件。",
+     "use": "省事但漏新文件"
+    },
+    {
+     "cn": "提示信息",
+     "en": "nothing to commit",
+     "what": "没有可提交内容。",
+     "use": "先 add"
+    }
+   ],
+   "topic": "基础操作",
+   "topicKey": "git01"
+  },
+  {
+   "id": "git02-01",
+   "group": "git02",
+   "lv": 2,
+   "type": "fill",
+   "title": "连续三次提交",
+   "task": "连续提交三次后，用一行一个的形式查看，写出命令。",
+   "answer": [
+    "git log --oneline"
+   ],
+   "explain": "--oneline 显示三次提交的简写。",
+   "hintTip": "答案是 `git log --oneline`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "git log --oneline",
+     "why": "历史压缩成行"
+    },
+    {
+     "t": "看什么",
+     "where": "最新提交在最上面",
+     "why": "顺序是倒序"
+    },
+    {
+     "t": "数量",
+     "where": "应有 3 行",
+     "why": "少于 3 说明有提交失败"
+    },
+    {
+     "t": "怎么自查",
+     "where": "说明文字都对得上",
+     "why": "三条各不相同"
+    },
+    {
+     "t": "常见坑",
+     "where": "忘了保存文件",
+     "why": "没改动就提交不了"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "日志",
+     "en": "git log",
+     "what": "提交历史。",
+     "use": "查看"
+    },
+    {
+     "cn": "简写",
+     "en": "--oneline",
+     "what": "一行一条。",
+     "use": "快速看"
+    },
+    {
+     "cn": "顺序",
+     "en": "倒序",
+     "what": "新的在上。",
+     "use": "找最近"
+    }
+   ],
+   "topic": "历史与回退",
+   "topicKey": "git02"
+  },
+  {
+   "id": "git02-02",
+   "group": "git02",
+   "lv": 2,
+   "type": "fill",
+   "title": "看改了什么",
+   "task": "改一个文件但还没 add，想看具体改了哪几行，命令是什么？",
+   "answer": [
+    "git diff"
+   ],
+   "explain": "git diff 对比工作区和上次提交，显示具体行。",
+   "hintTip": "答案是 `git diff`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "git diff",
+     "why": "显示工作区差异"
+    },
+    {
+     "t": "看符号",
+     "where": "+ 新增，- 删除",
+     "why": "读懂这两类就够用"
+    },
+    {
+     "t": "只看某个文件",
+     "where": "git diff 文件名",
+     "why": "改了很多文件时更聚焦"
+    },
+    {
+     "t": "怎么自查",
+     "where": "能看到你刚改的那几行",
+     "why": "没有输出说明没改动"
+    },
+    {
+     "t": "常见坑",
+     "where": "add 之后 diff 变空",
+     "why": "已暂存的用 git diff --staged"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "差异",
+     "en": "git diff",
+     "what": "改动的具体行。",
+     "use": "提交前自查"
+    },
+    {
+     "cn": "加减号",
+     "en": "+ / -",
+     "what": "新增/删除。",
+     "use": "读 diff"
+    },
+    {
+     "cn": "已暂存",
+     "en": "--staged",
+     "what": "看暂存区差异。",
+     "use": "add 之后"
+    }
+   ],
+   "topic": "历史与回退",
+   "topicKey": "git02"
+  },
+  {
+   "id": "git02-03",
+   "group": "git02",
+   "lv": 2,
+   "type": "fill",
+   "title": "丢弃修改",
+   "task": "改乱了文件，想恢复到上次提交的样子（未提交的改动不要了），命令是什么？",
+   "answer": [
+    "git restore .",
+    "git restore 文件名",
+    "git checkout -- .",
+    "git checkout -- 文件名"
+   ],
+   "explain": "git restore 是新写法；它会丢弃工作区未提交的改动，不可撤销。",
+   "hintTip": "答案是 `git restore 文件名`（或 git restore .）。",
+   "hints": [
+    {
+     "t": "新写法",
+     "where": "git restore",
+     "why": "新版 Git 推荐"
+    },
+    {
+     "t": "旧写法",
+     "where": "git checkout -- 文件名",
+     "why": "老教程里常见"
+    },
+    {
+     "t": "危险",
+     "where": "会丢掉未提交改动",
+     "why": "先确认真的不要了"
+    },
+    {
+     "t": "怎么自查",
+     "where": "文件回到上次提交的样子",
+     "why": "diff 应该没输出了"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为能撤销",
+     "why": "这个操作不可恢复"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "撤销改动",
+     "en": "git restore",
+     "what": "丢弃工作区修改。",
+     "use": "改乱了"
+    },
+    {
+     "cn": "旧写法",
+     "en": "checkout --",
+     "what": "同样效果。",
+     "use": "旧教程"
+    },
+    {
+     "cn": "不可撤销",
+     "en": "危险",
+     "what": "恢复不了。",
+     "use": "想清楚再执行"
+    }
+   ],
+   "topic": "历史与回退",
+   "topicKey": "git02"
+  },
+  {
+   "id": "git02-04",
+   "group": "git02",
+   "lv": 3,
+   "type": "fill",
+   "title": "撤销最近一次提交",
+   "task": "想撤销最近一次提交但保留代码改动，命令是什么？",
+   "answer": [
+    "git reset --soft head~1",
+    "git reset --soft HEAD~1"
+   ],
+   "explain": "--soft 只移动 HEAD，改动回到暂存区，内容不丢。",
+   "hintTip": "答案是 `git reset --soft HEAD~1`。",
+   "hints": [
+    {
+     "t": "三种模式",
+     "where": "--soft / --mixed / --hard",
+     "why": "越往后丢得越多"
+    },
+    {
+     "t": "为什么 soft",
+     "where": "改动还在暂存区",
+     "why": "可以改完再提交"
+    },
+    {
+     "t": "HEAD~1",
+     "where": "上一个提交",
+     "why": "HEAD~2 是上两个"
+    },
+    {
+     "t": "怎么自查",
+     "where": "git status 显示已暂存改动",
+     "why": "内容没丢"
+    },
+    {
+     "t": "常见坑",
+     "where": "用了 --hard",
+     "why": "改动会一起消失"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "回退",
+     "en": "git reset",
+     "what": "移动 HEAD。",
+     "use": "撤销提交"
+    },
+    {
+     "cn": "软回退",
+     "en": "--soft",
+     "what": "保留改动。",
+     "use": "重写提交"
+    },
+    {
+     "cn": "相对提交",
+     "en": "HEAD~1",
+     "what": "上一个提交。",
+     "use": "指定回退点"
+    }
+   ],
+   "topic": "历史与回退",
+   "topicKey": "git02"
+  },
+  {
+   "id": "git02-05",
+   "group": "git02",
+   "lv": 3,
+   "type": "choice",
+   "title": "hard 之后怎么救",
+   "task": "误执行 git reset --hard 丢了提交，还能找回来吗？",
+   "options": [
+    "能，git reflog 里还有记录，可以 reset 回去",
+    "不能，永久丢失",
+    "要重装系统",
+    "只能重新写代码"
+   ],
+   "correct": 0,
+   "explain": "reflog 记录 HEAD 的每一次移动，即使分支指针回退了，也能找到原来的提交号。",
+   "hints": [
+    {
+     "t": "reflog 是什么",
+     "where": "HEAD 的移动日志",
+     "why": "每次提交/回退都记一笔"
+    },
+    {
+     "t": "怎么救",
+     "where": "git reflog 找到提交号，再 git reset --hard 那个号",
+     "why": "提交就回来了"
+    },
+    {
+     "t": "时限",
+     "where": "默认保留 90 天",
+     "why": "够你发现错误"
+    },
+    {
+     "t": "怎么自查",
+     "where": "reflog 里能看到 reset 前后的两条",
+     "why": "找回成功"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为丢了就没了",
+     "why": "先看 reflog 再慌"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "引用日志",
+     "en": "git reflog",
+     "what": "HEAD 移动记录。",
+     "use": "找回提交"
+    },
+    {
+     "cn": "硬回退",
+     "en": "--hard",
+     "what": "工作区也一起回退。",
+     "use": "危险"
+    },
+    {
+     "cn": "救命命令",
+     "en": "reset --hard <hash>",
+     "what": "回到指定提交。",
+     "use": "恢复"
+    }
+   ],
+   "topic": "历史与回退",
+   "topicKey": "git02"
+  },
+  {
+   "id": "git03-01",
+   "group": "git03",
+   "lv": 2,
+   "type": "fill",
+   "title": "建分支并提交",
+   "task": "新建 feature-a 分支、切过去、改文件后提交。写出「创建并切换」那一条命令。",
+   "answer": [
+    "git switch -c feature-a",
+    "git checkout -b feature-a"
+   ],
+   "explain": "switch -c 是新建并切换；checkout -b 是老写法。",
+   "hintTip": "答案是 `git switch -c feature-a`。",
+   "hints": [
+    {
+     "t": "创建+切换",
+     "where": "-c 表示 create",
+     "why": "一条命令两步"
+    },
+    {
+     "t": "新写法",
+     "where": "git switch -c",
+     "why": "语义清楚"
+    },
+    {
+     "t": "老写法",
+     "where": "git checkout -b",
+     "why": "旧教程常见"
+    },
+    {
+     "t": "怎么自查",
+     "where": "git branch 看当前分支带 *",
+     "why": "说明切过去了"
+    },
+    {
+     "t": "常见坑",
+     "where": "只建不切",
+     "why": "git branch 名字 只创建"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "切换",
+     "en": "git switch",
+     "what": "换分支。",
+     "use": "新写法"
+    },
+    {
+     "cn": "创建",
+     "en": "-c",
+     "what": "同时新建。",
+     "use": "分支起点"
+    },
+    {
+     "cn": "老写法",
+     "en": "checkout -b",
+     "what": "同样效果。",
+     "use": "旧教程"
+    }
+   ],
+   "topic": "分支",
+   "topicKey": "git03"
+  },
+  {
+   "id": "git03-02",
+   "group": "git03",
+   "lv": 3,
+   "type": "fill",
+   "title": "快进合并",
+   "task": "切回 main，把 feature-a 合并进来（这条线没有分叉），命令是什么？",
+   "answer": [
+    "git merge feature-a"
+   ],
+   "explain": "没有分叉时 merge 会快进，只是把 main 指针移到前面。",
+   "hintTip": "答案是 `git merge feature-a`。",
+   "hints": [
+    {
+     "t": "先切到接收方",
+     "where": "git switch main",
+     "why": "合并是「合进当前分支」"
+    },
+    {
+     "t": "再合并",
+     "where": "git merge feature-a",
+     "why": "参数是被合并的分支"
+    },
+    {
+     "t": "快进是什么",
+     "where": "main 指针直接前移",
+     "why": "不会产生 merge 提交"
+    },
+    {
+     "t": "怎么自查",
+     "where": "git log 里看到 feature-a 的提交",
+     "why": "文件内容也对"
+    },
+    {
+     "t": "常见坑",
+     "where": "在 feature-a 上 merge main",
+     "why": "方向反了"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "合并",
+     "en": "git merge",
+     "what": "把分支并进来。",
+     "use": "功能完成"
+    },
+    {
+     "cn": "快进",
+     "en": "fast-forward",
+     "what": "指针直接前移。",
+     "use": "无分叉时"
+    },
+    {
+     "cn": "当前分支",
+     "en": "HEAD",
+     "what": "你所在的分支。",
+     "use": "合并方向"
+    }
+   ],
+   "topic": "分支",
+   "topicKey": "git03"
+  },
+  {
+   "id": "git03-03",
+   "group": "git03",
+   "lv": 4,
+   "type": "choice",
+   "title": "怎么制造冲突",
+   "task": "下面哪种情况合并时会产生冲突？",
+   "options": [
+    "两个分支改了同一个文件的同一行",
+    "两个分支改了不同文件",
+    "一个分支新增文件",
+    "两个分支都提交了但没改同一行"
+   ],
+   "correct": 0,
+   "explain": "Git 能自动合并不同位置的改动；只有同一处被两边改成不同内容时才会冲突。",
+   "hints": [
+    {
+     "t": "冲突条件",
+     "where": "同一位置、两边都改",
+     "why": "Git 无法替你选"
+    },
+    {
+     "t": "不同文件呢",
+     "where": "自动合并",
+     "why": "不会冲突"
+    },
+    {
+     "t": "同一文件不同行",
+     "where": "也能自动合并",
+     "why": "除非改得太近"
+    },
+    {
+     "t": "怎么自查",
+     "where": "冲突时 status 会列 both modified",
+     "why": "文件里出现 <<<<<<<"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为同文件必冲突",
+     "why": "不同行没事"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "冲突",
+     "en": "conflict",
+     "what": "同一处被两边改。",
+     "use": "需手动解决"
+    },
+    {
+     "cn": "冲突标记",
+     "en": "<<<<<<<",
+     "what": "文件里的分隔标记。",
+     "use": "手动编辑"
+    },
+    {
+     "cn": "自动合并",
+     "en": "auto merge",
+     "what": "不同位置自动处理。",
+     "use": "多数情况"
+    }
+   ],
+   "topic": "分支",
+   "topicKey": "git03"
+  },
+  {
+   "id": "git03-04",
+   "group": "git03",
+   "lv": 4,
+   "type": "fill",
+   "title": "解决冲突后的收尾",
+   "task": "手动改完冲突文件（删掉 <<<<<<< 那些标记），接下来两条命令是什么？",
+   "answer": [
+    "git add .; git commit",
+    "git add 冲突文件; git commit -m \"merge\""
+   ],
+   "explain": "冲突解决后要 add 标记为已解决，再 commit 完成合并。",
+   "hintTip": "答案：`git add 冲突文件` 然后 `git commit`。",
+   "hints": [
+    {
+     "t": "先改文件",
+     "where": "把标记和多余内容删干净",
+     "why": "留下最终想要的版本"
+    },
+    {
+     "t": "再标记",
+     "where": "git add 文件",
+     "why": "告诉 Git 已解决"
+    },
+    {
+     "t": "最后提交",
+     "where": "git commit",
+     "why": "会自动带 merge 说明"
+    },
+    {
+     "t": "怎么自查",
+     "where": "status 里不再显示冲突",
+     "why": "log 里出现 merge 提交"
+    },
+    {
+     "t": "常见坑",
+     "where": "忘了删标记",
+     "why": "代码里残留 <<<<<<< 会报错"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "标记已解决",
+     "en": "git add",
+     "what": "把冲突文件加入暂存。",
+     "use": "解决后"
+    },
+    {
+     "cn": "完成合并",
+     "en": "git commit",
+     "what": "生成 merge 提交。",
+     "use": "收尾"
+    },
+    {
+     "cn": "冲突标记",
+     "en": "<<<<<<<",
+     "what": "必须删掉。",
+     "use": "手动清理"
+    }
+   ],
+   "topic": "分支",
+   "topicKey": "git03"
+  },
+  {
+   "id": "git03-05",
+   "group": "git03",
+   "lv": 3,
+   "type": "fill",
+   "title": "看分支图",
+   "task": "用一条命令查看所有分支的分叉图（一行一个提交），命令是什么？",
+   "answer": [
+    "git log --graph --oneline --all",
+    "git log --all --graph --oneline"
+   ],
+   "explain": "--graph 画线，--oneline 一行一条，--all 包含所有分支。",
+   "hintTip": "答案是 `git log --graph --oneline --all`。",
+   "hints": [
+    {
+     "t": "画图",
+     "where": "--graph",
+     "why": "用字符画出分叉"
+    },
+    {
+     "t": "单行",
+     "where": "--oneline",
+     "why": "紧凑"
+    },
+    {
+     "t": "所有分支",
+     "where": "--all",
+     "why": "不只当前分支"
+    },
+    {
+     "t": "怎么自查",
+     "where": "能看到 * 和 | 组成的分叉线",
+     "why": "两个分支合并处有汇合"
+    },
+    {
+     "t": "常见坑",
+     "where": "忘了 --all",
+     "why": "只能看到当前分支"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "图形",
+     "en": "--graph",
+     "what": "画提交线。",
+     "use": "看分叉"
+    },
+    {
+     "cn": "全部",
+     "en": "--all",
+     "what": "含所有分支。",
+     "use": "全局视图"
+    },
+    {
+     "cn": "单行",
+     "en": "--oneline",
+     "what": "紧凑显示。",
+     "use": "好读"
+    }
+   ],
+   "topic": "分支",
+   "topicKey": "git03"
+  },
+  {
+   "id": "git04-01",
+   "group": "git04",
+   "lv": 3,
+   "type": "fill",
+   "title": "推送到 GitHub",
+   "task": "本地仓库第一次推送到 origin 的 main 分支，并记住上游，命令怎么写？",
+   "answer": [
+    "git push -u origin main"
+   ],
+   "explain": "-u 记住上游，之后直接 git push 就行。",
+   "hintTip": "答案是 `git push -u origin main`。",
+   "hints": [
+    {
+     "t": "方向",
+     "where": "本地 → 远程",
+     "why": "push 是推送"
+    },
+    {
+     "t": "远程名",
+     "where": "origin",
+     "why": "默认别名"
+    },
+    {
+     "t": "-u 的作用",
+     "where": "记住上游分支",
+     "why": "之后可省略参数"
+    },
+    {
+     "t": "怎么自查",
+     "where": "网页上能看到你的文件",
+     "why": "再 push 无需参数"
+    },
+    {
+     "t": "常见坑",
+     "where": "没配 remote 就 push",
+     "why": "会提示 no such remote"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "推送",
+     "en": "git push",
+     "what": "上传提交。",
+     "use": "发布"
+    },
+    {
+     "cn": "上游",
+     "en": "-u",
+     "what": "记住默认远程。",
+     "use": "首次推送"
+    },
+    {
+     "cn": "远程别名",
+     "en": "origin",
+     "what": "仓库地址简称。",
+     "use": "push origin"
+    }
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "git04"
+  },
+  {
+   "id": "git04-02",
+   "group": "git04",
+   "lv": 3,
+   "type": "fill",
+   "title": "换成 SSH 地址",
+   "task": "把 origin 的地址改成 SSH 形式（git@github.com:用户名/仓库.git），命令是什么？",
+   "answer": [
+    "git remote set-url origin git@github.com:用户名/仓库.git"
+   ],
+   "explain": "set-url 直接改地址，不用删了重加。",
+   "hintTip": "答案是 `git remote set-url origin git@github.com:用户名/仓库.git`。",
+   "hints": [
+    {
+     "t": "先看现在的",
+     "where": "git remote -v",
+     "why": "确认当前地址"
+    },
+    {
+     "t": "改地址",
+     "where": "git remote set-url",
+     "why": "一条命令换掉"
+    },
+    {
+     "t": "SSH 的好处",
+     "where": "免密码，靠密钥",
+     "why": "push 更顺"
+    },
+    {
+     "t": "怎么自查",
+     "where": "remote -v 显示 git@github.com",
+     "why": "push 不再问密码"
+    },
+    {
+     "t": "常见坑",
+     "where": "SSH 端口被挡",
+     "why": "公司网络可能连不上 22"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "改远程",
+     "en": "remote set-url",
+     "what": "换仓库地址。",
+     "use": "https→ssh"
+    },
+    {
+     "cn": "查看远程",
+     "en": "remote -v",
+     "what": "列出地址。",
+     "use": "确认"
+    },
+    {
+     "cn": "SSH",
+     "en": "git@…",
+     "what": "基于密钥的认证。",
+     "use": "免密码"
+    }
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "git04"
+  },
+  {
+   "id": "git04-03",
+   "group": "git04",
+   "lv": 3,
+   "type": "fill",
+   "title": "拉取远程改动",
+   "task": "别人在网页上改了 README，本地怎么把这些改动拉下来？",
+   "answer": [
+    "git pull",
+    "git pull origin main"
+   ],
+   "explain": "pull = fetch + merge，直接把远程改动合到当前分支。",
+   "hintTip": "答案是 `git pull`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "git pull",
+     "why": "拉取并合并"
+    },
+    {
+     "t": "等价于",
+     "where": "fetch + merge",
+     "why": "两个动作"
+    },
+    {
+     "t": "更稳的做法",
+     "where": "先 fetch 看看再 merge",
+     "why": "避免意外"
+    },
+    {
+     "t": "怎么自查",
+     "where": "git log 能看到远程那条提交",
+     "why": "文件内容更新"
+    },
+    {
+     "t": "常见坑",
+     "where": "本地有未提交改动",
+     "why": "pull 会被拒绝或产生冲突"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "拉取",
+     "en": "git pull",
+     "what": "下载并合并。",
+     "use": "同步"
+    },
+    {
+     "cn": "只下载",
+     "en": "git fetch",
+     "what": "不合并。",
+     "use": "先看看"
+    },
+    {
+     "cn": "合并",
+     "en": "merge",
+     "what": "合到当前分支。",
+     "use": "pull 第二步"
+    }
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "git04"
+  },
+  {
+   "id": "git04-04",
+   "group": "git04",
+   "lv": 3,
+   "type": "fill",
+   "title": "克隆仓库",
+   "task": "把远程仓库克隆到本地，命令怎么写？（用占位地址即可）",
+   "answer": [
+    "git clone https://github.com/用户名/仓库.git",
+    "git clone git@github.com:用户名/仓库.git"
+   ],
+   "explain": "clone 会下载代码、完整历史和远程配置，并自动建好 origin。",
+   "hintTip": "答案是 `git clone 仓库地址`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "git clone 地址",
+     "why": "一步到位"
+    },
+    {
+     "t": "自动完成什么",
+     "where": "下载 + 建 origin",
+     "why": "不用再 remote add"
+    },
+    {
+     "t": "只要最新代码",
+     "where": "git clone --depth 1",
+     "why": "快很多"
+    },
+    {
+     "t": "怎么自查",
+     "where": "目录里文件齐全，git log 有历史",
+     "why": "remote -v 指向原仓库"
+    },
+    {
+     "t": "常见坑",
+     "where": "路径写错",
+     "why": "会在错误的地方建目录"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "克隆",
+     "en": "git clone",
+     "what": "下载整个仓库。",
+     "use": "获取项目"
+    },
+    {
+     "cn": "浅克隆",
+     "en": "--depth 1",
+     "what": "只拉最新提交。",
+     "use": "省时间"
+    },
+    {
+     "cn": "自动配置",
+     "en": "origin",
+     "what": "clone 自动建立。",
+     "use": "省一步"
+    }
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "git04"
+  },
+  {
+   "id": "git04-05",
+   "group": "git04",
+   "lv": 3,
+   "type": "choice",
+   "title": "误提交 node_modules 怎么清理",
+   "task": "不小心把 node_modules 提交了，之后加了 .gitignore，正确的清理方式是？",
+   "options": [
+    "git rm -r --cached node_modules，然后提交",
+    "直接删本地目录",
+    "只改 .gitignore 就行",
+    "重新克隆仓库"
+   ],
+   "correct": 0,
+   "explain": ".gitignore 只对未跟踪文件生效；已跟踪的要先 rm --cached 移出索引，再提交。",
+   "hints": [
+    {
+     "t": "为什么 ignore 没用",
+     "where": "文件已在版本库",
+     "why": "忽略规则不追溯"
+    },
+    {
+     "t": "移出索引",
+     "where": "git rm -r --cached node_modules",
+     "why": "保留本地文件"
+    },
+    {
+     "t": "再提交",
+     "where": "把这次删除记进历史",
+     "why": "仓库变小"
+    },
+    {
+     "t": "怎么自查",
+     "where": "git status 里不再出现 node_modules",
+     "why": "克隆下来没有该目录"
+    },
+    {
+     "t": "常见坑",
+     "where": "直接 rm 本地目录",
+     "why": "仓库里还在，别人照样下载"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "忽略规则",
+     "en": ".gitignore",
+     "what": "不进版本控制。",
+     "use": "只对新文件"
+    },
+    {
+     "cn": "移出索引",
+     "en": "rm --cached",
+     "what": "不删本地，只取消跟踪。",
+     "use": "清理"
+    },
+    {
+     "cn": "递归",
+     "en": "-r",
+     "what": "处理目录。",
+     "use": "node_modules"
+    }
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "git04"
+  },
+  {
+   "id": "git05-01",
+   "group": "git05",
+   "lv": 3,
+   "type": "choice",
+   "title": "分支保护是什么",
+   "task": "GitHub 上的「分支保护规则」主要用来做什么？",
+   "options": [
+    "禁止直接往主分支 push、要求通过 PR 和检查才能合并",
+    "自动写代码",
+    "加速下载",
+    "加密仓库"
+   ],
+   "correct": 0,
+   "explain": "分支保护让主分支只能通过 PR 和 CI 检查合并，避免有人直接覆盖。",
+   "hints": [
+    {
+     "t": "它防什么",
+     "where": "直接 push 主分支",
+     "why": "强制走 PR"
+    },
+    {
+     "t": "还能要求什么",
+     "where": "review 通过 + CI 通过",
+     "why": "合并前把关"
+    },
+    {
+     "t": "怎么验证",
+     "where": "直接 push main 会被拒",
+     "why": "说明规则生效"
+    },
+    {
+     "t": "怎么自查",
+     "where": "仓库设置里能看到规则",
+     "why": "规则对所有人有效"
+    },
+    {
+     "t": "常见坑",
+     "where": "规则只对普通成员",
+     "why": "管理员可能绕过"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "分支保护",
+     "en": "protected branch",
+     "what": "限制直接推送。",
+     "use": "保护 main"
+    },
+    {
+     "cn": "合并请求",
+     "en": "PR",
+     "what": "请求把分支合入。",
+     "use": "代码评审"
+    },
+    {
+     "cn": "检查",
+     "en": "CI checks",
+     "what": "自动测试。",
+     "use": "合并前必过"
+    }
+   ],
+   "topic": "协作规范",
+   "topicKey": "git05"
+  },
+  {
+   "id": "git05-02",
+   "group": "git05",
+   "lv": 3,
+   "type": "choice",
+   "title": "PR 里该做什么",
+   "task": "开一个 Pull Request 时，最该做的是什么？",
+   "options": [
+    "说明改了什么、为什么改，并自己先看一遍 diff",
+    "什么都不写直接合并",
+    "把不相关改动也塞进去",
+    "等别人帮你找问题"
+   ],
+   "correct": 0,
+   "explain": "PR 是给未来的自己和同事看的：说清背景、自己先 review，能省下大量沟通。",
+   "hints": [
+    {
+     "t": "写清背景",
+     "where": "改了什么、为什么",
+     "why": "别人不用猜"
+    },
+    {
+     "t": "自己先看",
+     "where": "Files changed 里过一遍",
+     "why": "低级错误自己先拦"
+    },
+    {
+     "t": "控制范围",
+     "where": "一个 PR 一件事",
+     "why": "review 更容易"
+    },
+    {
+     "t": "怎么自查",
+     "where": "别人只看描述就懂",
+     "why": "diff 里没有无关文件"
+    },
+    {
+     "t": "常见坑",
+     "where": "一个 PR 塞十个功能",
+     "why": "没人愿意看"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "合并请求",
+     "en": "PR",
+     "what": "请求合并代码。",
+     "use": "协作"
+    },
+    {
+     "cn": "代码评审",
+     "en": "review",
+     "what": "看别人改动。",
+     "use": "合并前"
+    },
+    {
+     "cn": "改动范围",
+     "en": "diff",
+     "what": "这个 PR 改了啥。",
+     "use": "控制粒度"
+    }
+   ],
+   "topic": "协作规范",
+   "topicKey": "git05"
+  },
+  {
+   "id": "git05-03",
+   "group": "git05",
+   "lv": 3,
+   "type": "fill",
+   "title": "查某一行的作者",
+   "task": "想知道 README 第 10 行是谁写的、哪次提交改的，用什么命令？",
+   "answer": [
+    "git blame readme.md",
+    "git blame README.md"
+   ],
+   "explain": "git blame 会逐行列出提交号、作者和时间。",
+   "hintTip": "答案是 `git blame README.md`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "git blame 文件",
+     "why": "逐行标注"
+    },
+    {
+     "t": "看什么",
+     "where": "左边的 commit 短号和作者",
+     "why": "能追到人"
+    },
+    {
+     "t": "配合 log",
+     "where": "拿到 commit 号再 git show",
+     "why": "看完整改动"
+    },
+    {
+     "t": "怎么自查",
+     "where": "第 10 行对得上你的目标行",
+     "why": "作者和时间合理"
+    },
+    {
+     "t": "常见坑",
+     "where": "文件改过名",
+     "why": "需要 --follow 或 blame 改名前的路径"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "逐行追责",
+     "en": "git blame",
+     "what": "每行是谁写的。",
+     "use": "查来源"
+    },
+    {
+     "cn": "提交号",
+     "en": "hash",
+     "what": "定位提交。",
+     "use": "再查详情"
+    },
+    {
+     "cn": "看提交",
+     "en": "git show",
+     "what": "某次提交的改动。",
+     "use": "深入"
+    }
+   ],
+   "topic": "协作规范",
+   "topicKey": "git05"
+  },
+  {
+   "id": "git05-04",
+   "group": "git05",
+   "lv": 4,
+   "type": "choice",
+   "title": "合并后发现问题的正确做法",
+   "task": "一次 PR 合并后才发现它引入 bug，最稳妥的撤销方式是？",
+   "options": [
+    "用 git revert 生成一个反向提交，保留历史",
+    "git reset --hard 回退并强推",
+    "直接在 main 上改代码删掉那一行",
+    "删库重建"
+   ],
+   "correct": 0,
+   "explain": "公共分支上不要改写历史；revert 生成反向提交，人人可同步，历史清晰。",
+   "hints": [
+    {
+     "t": "为什么不 reset",
+     "where": "公共分支已推送",
+     "why": "改写历史会让别人对不上"
+    },
+    {
+     "t": "revert 做什么",
+     "where": "生成一次反向改动",
+     "why": "效果是撤销，历史保留"
+    },
+    {
+     "t": "怎么用",
+     "where": "git revert <commit>",
+     "why": "会生成新提交"
+    },
+    {
+     "t": "怎么自查",
+     "where": "代码回到出问题前，log 多一条 revert",
+     "why": "别人 pull 不会出问题"
+    },
+    {
+     "t": "常见坑",
+     "where": "强推 main",
+     "why": "队友的分支全乱"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "反向提交",
+     "en": "git revert",
+     "what": "撤销某次提交且保留历史。",
+     "use": "公共分支"
+    },
+    {
+     "cn": "改写历史",
+     "en": "reset/rebase",
+     "what": "改变既有提交。",
+     "use": "公共分支禁用"
+    },
+    {
+     "cn": "强推",
+     "en": "--force",
+     "what": "覆盖远端。",
+     "use": "危险"
+    }
+   ],
+   "topic": "协作规范",
+   "topicKey": "git05"
+  },
+  {
+   "id": "git-proj",
+   "group": "git05",
+   "lv": 5,
+   "type": "choice",
+   "title": "项目题：给一个项目做完整版本管理",
+   "task": "假设你要和朋友一起做一个「个人主页」项目（已经有一份旧代码，没有版本管理）。下面哪个流程最接近真实做法？",
+   "options": [
+    "① git init 建仓库 ② 写 .gitignore ③ 首次提交旧代码 ④ 建 main/develop 两条线 ⑤ 每个功能开分支 ⑥ PR + review 后合并 ⑦ 每次发布打 tag",
+    "① 直接在 main 上改 ② 每天一条大提交 ③ 出问题就 reset --hard",
+    "① 先把代码发微信给朋友 ② 各自改 ③ 用 U 盘合并",
+    "① 建仓库 ② 所有改动都 push 到 main ③ 不写提交说明"
+   ],
+   "correct": 0,
+   "explain": "真实项目：先建仓库并排除不该提交的文件，然后按功能开分支、走评审合并、发布打 tag。这样每一步都能回溯，出问题也能定位到具体提交。",
+   "hints": [
+    {
+     "t": "第一步不是写代码",
+     "where": "建仓库 + .gitignore",
+     "why": "先把不该进版本库的排除掉"
+    },
+    {
+     "t": "分支策略",
+     "where": "main 保持可发布，功能走分支",
+     "why": "互不干扰"
+    },
+    {
+     "t": "合并方式",
+     "where": "PR 评审后合并",
+     "why": "至少自己 review 一遍"
+    },
+    {
+     "t": "发布",
+     "where": "打 tag 标记版本",
+     "why": "以后能回到某个版本"
+    },
+    {
+     "t": "怎么自查",
+     "where": "任意一次改动都能查到是谁、为什么",
+     "why": "这就是版本管理的意义"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "初始化",
+     "en": "git init",
+     "what": "建仓库。",
+     "use": "第一步"
+    },
+    {
+     "cn": "忽略文件",
+     "en": ".gitignore",
+     "what": "排除依赖和密钥。",
+     "use": "避免误提交"
+    },
+    {
+     "cn": "分支",
+     "en": "branch",
+     "what": "并行开发线。",
+     "use": "一个功能一条"
+    },
+    {
+     "cn": "合并请求",
+     "en": "PR",
+     "what": "评审后合并。",
+     "use": "保证质量"
+    },
+    {
+     "cn": "标签",
+     "en": "tag",
+     "what": "标记发布版本。",
+     "use": "回溯"
+    }
+   ],
+   "steps": [
+    "建仓库：git init，并写好 .gitignore（排除 node_modules、.env）",
+    "首次提交：把现有代码作为一个基线提交",
+    "建分支：main 保持稳定，功能开 feature/xxx",
+    "提交规范：一个逻辑单元一次提交，说明写清「为什么」",
+    "推送与 PR：推到远程，开 PR 并自己先 review",
+    "发布：合并后打 tag（如 v1.0.0）",
+    "回溯演练：用 git log / git blame 找到某次改动"
+   ],
+   "topic": "协作规范",
+   "topicKey": "git05"
   }
  ]
 };
