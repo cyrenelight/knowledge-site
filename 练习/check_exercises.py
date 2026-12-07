@@ -54,6 +54,11 @@ def check_banks():
                 probs.append(f"{it['id']} 提示不足 5 层")
             if len(it.get("terms", [])) < 3:
                 probs.append(f"{it['id']} 术语不足 3 个")
+            if it.get("type") in ("code", "py"):
+                _st = re.sub(r"\s+", "", it.get("starter", ""))
+                _rf = re.sub(r"\s+", "", it.get("reference", ""))
+                if len(_rf) > 20 and _rf in _st:
+                    probs.append(f"{it['id']} 初始代码里已经包含答案")
             if it.get("type") == "code" and not it.get("reference"):
                 probs.append(f"{it['id']} 缺参考答案")
             if it.get("type") == "code" and "<html>" not in it.get("starter", ""):

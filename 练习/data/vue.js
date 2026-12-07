@@ -2168,7 +2168,7 @@ window.EXERCISES['vue'] = {
    "type": "code",
    "title": "Vue 计数器 +2",
    "task": "用 Vue 写计数器：点按钮数字 +2。",
-   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<p>{{ count }}</p>\n<button @click=\"count += 2\">+2</button>\n</div>\n<script>\nVue.createApp({\n  data() { return { count: 0 }; }\n}).mount('#app');\n</script>\n</body>\n</html>",
+   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<p>{{ count }}</p>\n<button>+2</button>\n</div>\n<script>\nVue.createApp({\n  data() { return { count: 0 }; }\n}).mount('#app');\n</script>\n</body>\n</html>",
    "reference": "<p>{{ count }}</p>\n<button @click=\"count += 2\">+2</button>",
    "hints": [
     {
@@ -2404,7 +2404,7 @@ window.EXERCISES['vue'] = {
    "type": "code",
    "title": "全部清空",
    "task": "给待办清单加一个「全部清空」按钮。",
-   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<button @click=\"list = []\">全部清空</button>\n<ul><li v-for=\"t in list\" :key=\"t.text\">{{ t.text }}</li></ul>\n</div>\n<script>\nVue.createApp({\n  data() { return { list: ['读书', '跑步'] }; }\n}).mount('#app');\n</script>\n</body>\n</html>",
+   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<button>全部清空</button>\n<ul><li v-for=\"t in list\" :key=\"t\">{{ t }}</li></ul>\n</div>\n<script>\nVue.createApp({\n  data() { return { list: ['读书', '跑步'] }; }\n}).mount('#app');\n</script>\n</body>\n</html>",
    "reference": "<button @click=\"list = []\">全部清空</button>",
    "hints": [
     {
@@ -2581,7 +2581,7 @@ window.EXERCISES['vue'] = {
    "type": "code",
    "title": "v-if 和 v-show 各写一遍",
    "task": "做一个「切换显示」按钮，用 v-if 和 v-show 各写一遍，观察区别。",
-   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<button @click=\"show = !show\">切换</button>\n<p v-if=\"show\">v-if 的内容</p>\n<p v-show=\"show\">v-show 的内容</p>\n</div>\n<script>\nVue.createApp({ data() { return { show: true }; } }).mount('#app');\n</script>\n</body>\n</html>",
+   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<button @click=\"show = !show\">切换</button>\n<p>第一段内容</p>\n<p>第二段内容</p>\n</div>\n<script>\nVue.createApp({ data() { return { show: true }; } }).mount('#app');\n</script>\n</body>\n</html>",
    "reference": "<p v-if=\"show\">v-if 的内容</p>\n<p v-show=\"show\">v-show 的内容</p>",
    "hints": [
     {
@@ -2699,7 +2699,7 @@ window.EXERCISES['vue'] = {
    "type": "code",
    "title": "双击编辑待办",
    "task": "双击待办项变成输入框，回车保存。",
-   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<ul>\n  <li v-for=\"(t, i) in list\" :key=\"i\" @dblclick=\"editing = i\">\n    <input v-if=\"editing === i\" v-model=\"t.text\" @keyup.enter=\"editing = -1\">\n    <span v-else>{{ t.text }}</span>\n  </li>\n</ul>\n</div>\n<script>\nVue.createApp({\n  data() { return { editing: -1, list: [{ text: '读书' }] }; }\n}).mount('#app');\n</script>\n</body>\n</html>",
+   "starter": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\n  body { font-family: \"Microsoft YaHei\", sans-serif; padding: 16px; }\n  \n</style>\n<script src=\"lib/vue.global.prod.js\"></script>\n</head>\n<body>\n<div id=\"app\">\n<ul>\n  <li v-for=\"(t, i) in list\" :key=\"i\">{{ t.text }}</li>\n</ul>\n<!-- 加上：双击变输入框，回车保存 -->\n</div>\n<script>\nVue.createApp({\n  data() { return { editing: -1, list: [{ text: '读书' }] }; }\n}).mount('#app');\n</script>\n</body>\n</html>",
    "reference": "@dblclick=\"editing = i\"\n<input v-if=\"editing === i\" v-model=\"t.text\" @keyup.enter=\"editing = -1\">\n<span v-else>{{ t.text }}</span>",
    "hints": [
     {
