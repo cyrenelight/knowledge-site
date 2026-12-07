@@ -166,6 +166,77 @@
   }
 
 
+
+  /* ---------- 问一问：站内调用本地 AI ---------- */
+  function initAsk() {
+    var btn = document.getElementById('askBtn');
+    var panel = document.getElementById('askPanel');
+    if (!btn || !panel) return;
+    var log = document.getElementById('askLog');
+    var input = document.getElementById('askInput');
+    var send = document.getElementById('askSend');
+    var close = document.getElementById('askClose');
+    var busy = false;
+
+    function open() { panel.classList.add('show'); btn.classList.add('hide'); input.focus(); }
+    function hide() { panel.classList.remove('show'); btn.classList.remove('hide'); }
+    btn.addEventListener('click', open);
+    close.addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hide();
+    });
+
+    function bubble(cls, html) {
+      var d = document.createElement('div');
+      d.className = 'ap-msg ' + cls;
+      d.innerHTML = html;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    function ask() {
+      var q = input.value.trim();
+      if (!q || busy) return;
+      busy = true;
+      input.value = '';
+      bubble('me', q.replace(/[<>&]/g, function (c) {
+        return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c];
+      }));
+      var wait = bubble('ai', '<span class="ap-load">检索中…</span>');
+
+      fetch('http://127.0.0.1:8767/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ q: q })
+      }).then(function (r) { return r.json(); })
+        .then(function (d) {
+          var txt = (d.answer || '（没有回答）').replace(/[<>&]/g, function (c) {
+            return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c];
+          });
+          var html = txt.replace(/\n/g, '<br>');
+          if (d.sources && d.sources.length) {
+            html += '<div class="ap-src">来源：';
+            d.sources.forEach(function (x, i) {
+              if (i) html += ' · ';
+              html += '<a href="' + x.url + '">' + x.title + '</a>';
+            });
+            html += '</div>';
+          }
+          wait.innerHTML = html;
+          log.scrollTop = log.scrollHeight;
+        })
+        .catch(function () {
+          wait.innerHTML = '连不上本地服务。<br>' +
+            '请双击桌面的「问一问知识库」，等窗口出现后再试。';
+        })
+        .then(function () { busy = false; });
+    }
+
+    send.addEventListener('click', ask);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+  }
+
   /* ---------- 图标卡：去掉浏览器左下角的链接预览 ---------- */
   function initNoHoverUrl() {
     // 只处理"图标型"链接，文字型（侧栏、正文）保留原生行为
@@ -303,6 +374,7 @@
     initSearch();
     initHashJump();
     initNoHoverUrl();
+    initAsk();
     initTOC();
     initProgress();
     initToTop();

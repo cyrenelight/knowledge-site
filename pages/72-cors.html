@@ -110,6 +110,19 @@ Access-Control-Allow-Headers: Content-Type,Authorization</code></pre>
 </div>
 
 <div class="tip-pop" id="tipPop"></div>
+<button id="askBtn" title="问一问（本地 AI，离线）">🤖<span>问一问</span></button>
+<div id="askPanel">
+  <div class="ap-head"><b>问一问</b><span>本地模型 · 只答知识库内容</span>
+    <button id="askClose" title="关闭">×</button></div>
+  <div class="ap-log" id="askLog">
+    <div class="ap-hint">比如：U 盘插上没反应怎么办？<br>.exe 是什么？风扇很吵？</div>
+  </div>
+  <div class="ap-input">
+    <input id="askInput" placeholder="问点什么…" autocomplete="off">
+    <button id="askSend">问</button>
+  </div>
+</div>
+
 <script src="../assets/terms.js"></script>
 <script src="../assets/search-index.js"></script>
 <script src="../assets/app.js"></script>
