@@ -265,7 +265,8 @@ function renderQ(){
     '<div id="refWrap" style="margin-top:6px"></div></div>';
 
   /* AI */
-  var aiQ = encodeURIComponent(DATA.title + ' ' + it.title);
+  var plainTask = String(it.task || '').replace(/<[^>]+>/g, ' ') .replace(/\s+/g, ' ').trim().slice(0, 60);
+  var aiQ = encodeURIComponent(it.title + (plainTask ? ' ' + plainTask : ''));
   html += '<div class="ai-row"><a href="http://127.0.0.1:8767/?q=' + aiQ + '" target="_blank">' +
           '🤖 不会？问一问 AI（本地）</a></div>';
 
