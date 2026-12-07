@@ -15,3 +15,5 @@ _*.html
 node_modules/
 venv/
 __pycache__/
+# 体检脚本生成的报告
+tools/pc-health-check/体检报告/
