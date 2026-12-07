@@ -423,6 +423,7 @@ PAGES = [
     ("ref04-garbled", "refd", "乱码是怎么来的", "UTF-8/GBK/BOM/CRLF，一眼认出来"),
     ("ref05-wsl-pycharm", "ref", "PyCharm 弹出 WSL 更新提示", "跑 Python 卡在 wsl.exe，附两种修法"),
     ("ref06-pycharm-interpreter", "ref", "PyCharm 解释器怎么选", "venv/Conda/WSL 怎么挑，装错环境怎么修"),
+    ("ref10-troubleshoot", "ref", "电脑排错方法论", "症状分类、自启清单、五步排查，附体检脚本"),
     ("29-trouble", "ref", "常见报错速查", "红了先查这里"),
     ("200-guide", "ref", "使用指南与总索引", "按目的找、怎么加内容"),
 ]
