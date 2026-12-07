@@ -21,6 +21,57 @@ def extract(html: str, var: str):
     return m.group(1) if m else None
 
 
+
+
+# ============ 题库（data/*.js）检查 ============
+def check_banks():
+    import json
+    data_dir = PRACTICE / "data"
+    files = sorted(data_dir.glob("*.js"))
+    if not files:
+        return 0, 0
+    ok = fail = 0
+    print("\n" + "=" * 58)
+    print("  题库检查（data/*.js）")
+    print("=" * 58)
+    for f in files:
+        raw = f.read_text(encoding="utf-8")
+        key = f.stem
+        try:
+            payload = raw.split("window.EXERCISES['" + key + "'] = ", 1)[1].rstrip(";\n")
+            d = json.loads(payload)
+        except Exception as e:
+            print(f"\n  {f.name}\n    ✗ 解析失败：{e}")
+            fail += 1
+            continue
+        items = d.get("items", [])
+        print(f"\n  {f.name}（{len(items)} 题）")
+        probs = []
+        if len(items) < 20:
+            probs.append(f"题数 {len(items)} < 20")
+        for it in items:
+            if len(it.get("hints", [])) < 3:
+                probs.append(f"{it['id']} 提示不足 3 层")
+            if len(it.get("terms", [])) < 3:
+                probs.append(f"{it['id']} 术语不足 3 个")
+            if it.get("type") == "code" and not it.get("reference"):
+                probs.append(f"{it['id']} 缺参考答案")
+            if it.get("type") == "code" and "<html>" not in it.get("starter", ""):
+                probs.append(f"{it['id']} 初始代码不是完整页面")
+            if it.get("type") == "choice" and not it.get("options"):
+                probs.append(f"{it['id']} 缺选项")
+        lv = [it.get("lv", 1) for it in items]
+        print(f"    难度范围：{min(lv)} ~ {max(lv)}")
+        if probs:
+            for p_ in probs[:8]:
+                print(f"    ✗ {p_}")
+            fail += 1
+        else:
+            print("    ✓ 结构完整")
+            ok += 1
+    return ok, fail
+
+
 def main():
     files = sorted(PRACTICE.glob("*.html"))
     if not files:
@@ -95,6 +146,10 @@ def main():
             print(f"    {'✓' if ok else '✗'} 判定答案：{item}")
             total_ok += ok
             total_fail += (not ok)
+
+    b_ok, b_fail = check_banks()
+    total_ok += b_ok
+    total_fail += b_fail
 
     print("\n" + "=" * 58)
     if total_fail:

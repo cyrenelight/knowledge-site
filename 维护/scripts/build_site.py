@@ -746,6 +746,7 @@ TEMPLATE = """<!DOCTYPE html>
 EXERCISES = {
     "41-html-css": ("练习/play.html?subject=html", "HTML 与 CSS：20 道题，由易到难"),
     "11-web-basic": ("练习/play.html?subject=html", "HTML 与 CSS：20 道题，由易到难"),
+    "42-js": ("练习/play.html?subject=js", "JavaScript：20 道题，由易到难"),
     "04-vm": ("练习/vm-01.html", "虚拟机：用命令查出开放的端口"),
 }
 
