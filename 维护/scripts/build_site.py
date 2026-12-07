@@ -519,6 +519,25 @@ def md_to_html(text: str) -> str:
         line = lines[i]
         stripped = line.strip()
 
+        # 科目卡片块：::: subjects 下面每行 - [标题](链接) 说明
+        if stripped.startswith("::: subjects"):
+            close_list()
+            i += 1
+            cards = []
+            while i < n and lines[i].strip() != ":::":
+                m = re.match(r"\s*-\s*\[([^\]]+)\]\(([^)]+)\)\s*(.*)", lines[i])
+                if m:
+                    title, url, desc = m.group(1), m.group(2), m.group(3).strip()
+                    cards.append(
+                        f'<a class="subj-card" href="{url}">'
+                        f'<span class="sc-title">{html.escape(title)}</span>'
+                        f'<span class="sc-desc">{html.escape(desc)}</span>'
+                        f'<span class="sc-go">开始 →</span></a>')
+                i += 1
+            i += 1
+            out.append('<div class="subj-grid">' + "".join(cards) + "</div>")
+            continue
+
         # 入口卡片块：::: quick 下面每行 - [标题](链接) 说明
         if stripped.startswith("::: quick"):
             close_list()
