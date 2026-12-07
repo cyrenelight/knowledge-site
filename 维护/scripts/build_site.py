@@ -769,7 +769,7 @@ EXERCISES = {
     "11-web-basic": ("练习/play.html?subject=html", "HTML 与 CSS：20 道题，由易到难"),
     "42-js": ("练习/play.html?subject=js", "JavaScript：20 道题，由易到难"),
     "12-vue": ("练习/play.html?subject=vue", "Vue 3：20 道题，由易到难"),
-    "vue04-vue": ("练习/play.html?subject=vue", "Vue 3：20 道题，由易到难"),
+    "vue04-vue": ("练习/play.html?subject=vue&group=vue04", "本课课后练习"),
     "py02-types": ("练习/play.html?subject=py&group=py02", "本课课后练习：py02"),
     "py03-flow": ("练习/play.html?subject=py&group=py03", "本课课后练习：py03"),
     "py04-function": ("练习/play.html?subject=py&group=py04", "本课课后练习：py04"),
