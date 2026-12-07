@@ -145,6 +145,12 @@ window.EXERCISES['linux'] = {
      "en": "/home/kali",
      "what": "从根目录写起的完整路径。",
      "use": "不会搞错位置"
+    },
+    {
+     "cn": "工作目录",
+     "en": "working directory",
+     "what": "你当前所在的目录，相对路径以它为基准。",
+     "use": "pwd 打印的就是它"
     }
    ]
   },
