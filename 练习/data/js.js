@@ -57,7 +57,14 @@ window.EXERCISES['js'] = {
      "use": "写入「你好，JavaScript」"
     }
    ],
-   "reference": "document.getElementById('out').textContent = '你好，JavaScript';"
+   "reference": "document.getElementById('out').textContent = '你好，JavaScript';  // 找到 #out 这个元素",
+   "lineMap": [
+    {
+     "where": "// 在这里写代码",
+     "line": "第 16 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "js-02",
@@ -119,7 +126,19 @@ window.EXERCISES['js'] = {
      "use": "把片段拼成句子"
     }
    ],
-   "reference": "var name = '小明';\nvar age = 12;\ndocument.getElementById('out').textContent = `我叫${name}，今年${age}岁`;"
+   "reference": "var name = '小明';  // 定义名字\nvar age = 12;  // 定义年龄\ndocument.getElementById('out').textContent = `我叫${name}，今年${age}岁`;  // 用模板字符串拼整句",
+   "lineMap": [
+    {
+     "where": "// 定义变量",
+     "line": "第 16 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 17 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-03",
@@ -175,7 +194,19 @@ window.EXERCISES['js'] = {
      "use": "拼「总价：23 元」"
     }
    ],
-   "reference": "var total = applePrice * appleCount + bananaPrice * bananaCount;\ndocument.getElementById('out').textContent = '总价：' + total + ' 元';"
+   "reference": "var total = applePrice * appleCount + bananaPrice * bananaCount;  // 先算总价\ndocument.getElementById('out').textContent = '总价：' + total + ' 元';  // 先算总价",
+   "lineMap": [
+    {
+     "where": "// 算总价，显示到 #out",
+     "line": "第 19 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-04",
@@ -231,7 +262,19 @@ window.EXERCISES['js'] = {
      "use": "if 括号里最终得到它"
     }
    ],
-   "reference": "var age = 16;\nvar out = document.getElementById('out');\nif (age >= 18) {\n  out.textContent = '可以进入';\n} else {\n  out.textContent = '未成年，不能进入';\n}"
+   "reference": "var age = 16;\nvar out = document.getElementById('out');\nif (age >= 18) {  // 条件：是否成年\n  out.textContent = '可以进入';  // 两个分支各自赋值\n} else {  // 否则走这个分支\n  out.textContent = '未成年，不能进入';  // 两个分支各自赋值\n}",
+   "lineMap": [
+    {
+     "where": "// 用 if / else 判断",
+     "line": "第 19 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-05",
@@ -287,7 +330,19 @@ window.EXERCISES['js'] = {
      "use": "算最后一个的下标"
     }
    ],
-   "reference": "var fruits = ['苹果', '香蕉', '橘子', '西瓜'];\ndocument.getElementById('out').textContent =\n  '第一个：' + fruits[0] + '，最后一个：' + fruits[fruits.length - 1];"
+   "reference": "var fruits = ['苹果', '香蕉', '橘子', '西瓜'];\ndocument.getElementById('out').textContent =\n  '第一个：' + fruits[0] + '，最后一个：' + fruits[fruits.length - 1];  // 下标 0 是第一个",
+   "lineMap": [
+    {
+     "where": "// 输出第一个和最后一个",
+     "line": "第 19 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-06",
@@ -349,7 +404,19 @@ window.EXERCISES['js'] = {
      "use": "每个科目占一行"
     }
    ],
-   "reference": "var text = '';\nfor (var i = 0; i < subs.length; i++) {\n  text += subs[i] + '\\n';\n}\nout.textContent = text;"
+   "reference": "var text = '';\nfor (var i = 0; i < subs.length; i++) {  // 遍历每个元素\n  text += subs[i] + '\\n';  // 累加，不能覆盖\n}\nout.textContent = text;  // 最后一次性显示",
+   "lineMap": [
+    {
+     "where": "// 用 for 循环，每次往 text 里加一行",
+     "line": "第 20 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-07",
@@ -405,7 +472,19 @@ window.EXERCISES['js'] = {
      "use": "交回问候语"
     }
    ],
-   "reference": "function greet(name) {\n  return '你好，' + name + '！';\n}\nout.textContent = greet('小明') + '\\n' + greet('小红') + '\\n' + greet('老师');"
+   "reference": "function greet(name) {  // 定义函数，参数是名字\n  return '你好，' + name + '！';  // 交回结果，不写就是 undefined\n}\nout.textContent = greet('小明') + '\\n' + greet('小红') + '\\n' + greet('老师');",
+   "lineMap": [
+    {
+     "where": "// 定义函数 greet(name)，返回拼接好的问候语",
+     "line": "第 18 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-08",
@@ -461,7 +540,19 @@ window.EXERCISES['js'] = {
      "use": "别写错"
     }
    ],
-   "reference": "var stu = { name: '小明', age: 12, className: '三年二班' };\ndocument.getElementById('out').textContent =\n  `${stu.name}，${stu.age} 岁，来自 ${stu.className}`;"
+   "reference": "var stu = { name: '小明', age: 12, className: '三年二班' };  // 对象：名字-值 的集合\ndocument.getElementById('out').textContent =  // 用 ${} 插入属性\n  `${stu.name}，${stu.age} 岁，来自 ${stu.className}`;",
+   "lineMap": [
+    {
+     "where": "// 读取属性并拼成一句话",
+     "line": "第 19 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-09",
@@ -517,7 +608,19 @@ window.EXERCISES['js'] = {
      "use": "输出成一行"
     }
    ],
-   "reference": "var prices = [100, 200, 50];\nvar discounted = prices.map(p => p * 0.8);\ndocument.getElementById('out').textContent = discounted.join('，');"
+   "reference": "var prices = [100, 200, 50];\nvar discounted = prices.map(p => p * 0.8);  // 每个元素乘 0.8，返回新数组\ndocument.getElementById('out').textContent = discounted.join('，');  // 拼成一行显示",
+   "lineMap": [
+    {
+     "where": "// 用 map 生成新数组，再用 join 拼成字符串",
+     "line": "第 19 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-10",
@@ -573,7 +676,19 @@ window.EXERCISES['js'] = {
      "use": "原数据保留"
     }
    ],
-   "reference": "var scores = [45, 78, 92, 60, 33];\nvar pass = scores.filter(s => s >= 60);\ndocument.getElementById('out').textContent = pass.join('，');"
+   "reference": "var scores = [45, 78, 92, 60, 33];\nvar pass = scores.filter(s => s >= 60);  // 只留下 ≥60 的\ndocument.getElementById('out').textContent = pass.join('，');  // 连接输出",
+   "lineMap": [
+    {
+     "where": "// 用 filter 筛选",
+     "line": "第 19 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-11",
@@ -629,7 +744,14 @@ window.EXERCISES['js'] = {
      "use": "记录点击次数"
     }
    ],
-   "reference": "var count = 0;\nbtn.addEventListener('click', function () {\n  count++;\n  out.textContent = '你点了我 ' + count + ' 次';\n});"
+   "reference": "var count = 0;\nbtn.addEventListener('click', function () {  // 监听点击\n  count++;  // 每次加一\n  out.textContent = '你点了我 ' + count + ' 次';  // 显示次数\n});",
+   "lineMap": [
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-12",
@@ -685,7 +807,19 @@ window.EXERCISES['js'] = {
      "use": "橙色状态"
     }
    ],
-   "reference": "CSS 里已有：\n.box { background:#eee; }\n.box.red { background:#dd7a4e; color:#fff; }\n\nJS:\nbtn.addEventListener('click', function () {\n  box.classList.toggle('red');\n});"
+   "reference": "CSS 里已有：\n.box { background:#eee; }\n.box.red { background:#dd7a4e; color:#fff; }\n\nJS:\nbtn.addEventListener('click', function () {  // 点击时切换\n  box.classList.toggle('red');  // 有就删、没有就加\n});",
+   "lineMap": [
+    {
+     "where": "// 给按钮绑定点击事件，切换 box 的 red 类",
+     "line": "第 24 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 21 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-13",
@@ -741,7 +875,19 @@ window.EXERCISES['js'] = {
      "use": "这题是固定文案，安全"
     }
    ],
-   "reference": "for (var i = 0; i < arr.length; i++) {\n  html += '<li>' + arr[i] + '</li>';\n}\nlist.innerHTML = html;"
+   "reference": "for (var i = 0; i < arr.length; i++) {  // 遍历数组\n  html += '<li>' + arr[i] + '</li>';  // 拼 HTML 片段\n}\nlist.innerHTML = html;  // 一次塞进页面",
+   "lineMap": [
+    {
+     "where": "// 用循环拼 HTML 字符串，最后一次赋给 list.inner",
+     "line": "第 20 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-14",
@@ -797,7 +943,14 @@ window.EXERCISES['js'] = {
      "use": "判断是否为空"
     }
    ],
-   "reference": "btn.addEventListener('click', function () {\n  var name = input.value.trim();\n  if (!name) {\n    out.textContent = '请先输入名字';\n  } else {\n    out.textContent = '你好，' + name;\n  }\n});"
+   "reference": "btn.addEventListener('click', function () {\n  var name = input.value.trim();  // 读输入框内容\n  if (!name) {  // 空值单独处理\n    out.textContent = '请先输入名字';  // 两个分支都给反馈\n  } else {\n    out.textContent = '你好，' + name;  // 两个分支都给反馈\n  }\n});",
+   "lineMap": [
+    {
+     "where": "var ",
+     "line": "第 17 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-15",
@@ -853,7 +1006,19 @@ window.EXERCISES['js'] = {
      "use": "reduce 第二个参数"
     }
    ],
-   "reference": "var total = nums.reduce((s, n) => s + n, 0);\nout.textContent = '总和：' + total;"
+   "reference": "var total = nums.reduce((s, n) => s + n, 0);  // 把数组收成一个数\nout.textContent = '总和：' + total;  // 显示总和",
+   "lineMap": [
+    {
+     "where": "// 用 reduce 求和",
+     "line": "第 19 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-16",
@@ -971,7 +1136,14 @@ window.EXERCISES['js'] = {
      "use": "setTimeout 第一个参数"
     }
    ],
-   "reference": "btn.addEventListener('click', function () {\n  out.textContent = '等待中…';\n  setTimeout(function () {\n    out.textContent = '2 秒到了';\n  }, 2000);\n});"
+   "reference": "btn.addEventListener('click', function () {  // 点击才开始计时\n  out.textContent = '等待中…';\n  setTimeout(function () {  // 延迟执行的函数\n    out.textContent = '2 秒到了';\n  }, 2000);  // 2000 毫秒 = 2 秒\n});",
+   "lineMap": [
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-18",
@@ -1038,7 +1210,19 @@ window.EXERCISES['js'] = {
      "use": "第一次访问"
     }
    ],
-   "reference": "var saved = localStorage.getItem('nick');\nif (saved) {\n  out.textContent = '上次保存的昵称：' + saved;\n  input.value = saved;\n}\nbtn.addEventListener('click', function () {\n  var v = input.value.trim();\n  if (!v) return;\n  localStorage.setItem('nick', v);\n  out.textContent = '已保存：' + v;\n});"
+   "reference": "var saved = localStorage.getItem('nick');  // 打开页面先读上次的值\nif (saved) {  // 没有值就别显示 null\n  out.textContent = '上次保存的昵称：' + saved;\n  input.value = saved;\n}\nbtn.addEventListener('click', function () {\n  var v = input.value.trim();\n  if (!v) return;\n  localStorage.setItem('nick', v);  // 点击时存进去\n  out.textContent = '已保存：' + v;\n});",
+   "lineMap": [
+    {
+     "where": "// ① 页面打开时读 localStorage 显示",
+     "line": "第 21 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 17 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   },
   {
    "id": "js-19",
@@ -1178,7 +1362,19 @@ window.EXERCISES['js'] = {
      "use": "添加后继续输入"
     }
    ],
-   "reference": "btn.addEventListener('click', function () {\n  var v = input.value.trim();\n  if (!v) return;\n  var li = document.createElement('li');\n  li.textContent = v;\n  li.addEventListener('click', function () {\n    li.classList.toggle('done');\n  });\n  list.appendChild(li);\n  input.value = '';\n  input.focus();\n});"
+   "reference": "btn.addEventListener('click', function () {  // 每项单独绑点击\n  var v = input.value.trim();\n  if (!v) return;\n  var li = document.createElement('li');  // 造一个 li\n  li.textContent = v;  // 设置文字（防注入）\n  li.addEventListener('click', function () {  // 每项单独绑点击\n    li.classList.toggle('done');\n  });\n  list.appendChild(li);  // 挂到列表上\n  input.value = '';  // 清空方便继续输入\n  input.focus();\n});",
+   "lineMap": [
+    {
+     "where": "// 添加思路：",
+     "line": "第 22 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "var ",
+     "line": "第 18 行",
+     "what": "数据定义在这一行"
+    }
+   ]
   }
  ]
 };

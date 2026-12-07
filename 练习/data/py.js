@@ -57,7 +57,14 @@ window.EXERCISES['py'] = {
      "use": "print(...)"
     }
    ],
-   "reference": "print('你好，Python')"
+   "reference": "print('你好，Python')  # 输出到屏幕",
+   "lineMap": [
+    {
+     "where": "# 在这里写",
+     "line": "第 1 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-02",
@@ -113,7 +120,14 @@ window.EXERCISES['py'] = {
      "use": "拼整句"
     }
    ],
-   "reference": "name = '小明'\nage = 12\nprint(f'我叫{name}，今年{age}岁')"
+   "reference": "name = '小明'  # 定义名字\nage = 12  # 定义年龄\nprint(f'我叫{name}，今年{age}岁')  # f-string 直接插变量",
+   "lineMap": [
+    {
+     "where": "# 打印整句",
+     "line": "第 4 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-03",
@@ -169,7 +183,14 @@ window.EXERCISES['py'] = {
      "use": "拼接输出"
     }
    ],
-   "reference": "total = apple_price * apple_count + banana_price * banana_count\nprint('总价：', total)"
+   "reference": "total = apple_price * apple_count + banana_price * banana_count  # 先把总价算出来\nprint('总价：', total)  # 先把总价算出来",
+   "lineMap": [
+    {
+     "where": "# 算总价并打印",
+     "line": "第 6 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-04",
@@ -231,7 +252,14 @@ window.EXERCISES['py'] = {
      "use": "别漏"
     }
    ],
-   "reference": "if age >= 18:\n    print('成年')\nelse:\n    print('未成年')"
+   "reference": "if age >= 18:  # 条件成立走这里\n    print('成年')\nelse:  # 否则走这里\n    print('未成年')",
+   "lineMap": [
+    {
+     "where": "# if 判断",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-05",
@@ -287,7 +315,14 @@ window.EXERCISES['py'] = {
      "use": "取最后一个"
     }
    ],
-   "reference": "print(fruits[0], fruits[-1])"
+   "reference": "print(fruits[0], fruits[-1])  # 第一个下标是 0",
+   "lineMap": [
+    {
+     "where": "# 打印第一个和最后一个",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-06",
@@ -343,7 +378,14 @@ window.EXERCISES['py'] = {
      "use": "想带序号时用"
     }
    ],
-   "reference": "for s in subs:\n    print(s)"
+   "reference": "for s in subs:  # 遍历每个科目\n    print(s)  # 缩进表示在循环里",
+   "lineMap": [
+    {
+     "where": "# for 循环打印",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-07",
@@ -399,7 +441,14 @@ window.EXERCISES['py'] = {
      "use": "要写到 101"
     }
    ],
-   "reference": "total = 0\nfor i in range(1, 101):\n    total += i\nprint(total)"
+   "reference": "total = 0  # 累加器先归零\nfor i in range(1, 101):  # 1 到 100（含头不含尾）\n    total += i  # 每轮加上当前数\nprint(total)",
+   "lineMap": [
+    {
+     "where": "# 用 range 循环累加",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-08",
@@ -455,7 +504,14 @@ window.EXERCISES['py'] = {
      "use": "交回问候语"
     }
    ],
-   "reference": "def greet(name):\n    return '你好，' + name + '！'\n\nprint(greet('小明'))\nprint(greet('小红'))\nprint(greet('老师'))"
+   "reference": "def greet(name):  # 定义函数\n    return '你好，' + name + '！'  # 交回结果\n\nprint(greet('小明'))  # 调用三次\nprint(greet('小红'))  # 调用三次\nprint(greet('老师'))  # 调用三次",
+   "lineMap": [
+    {
+     "where": "# 定义 greet 函数",
+     "line": "第 1 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-09",
@@ -511,7 +567,14 @@ window.EXERCISES['py'] = {
      "use": "原列表不变"
     }
    ],
-   "reference": "squares = [n * n for n in nums]\nprint(squares)"
+   "reference": "squares = [n * n for n in nums]  # 列表推导式：一行生成新列表\nprint(squares)  # 列表推导式：一行生成新列表",
+   "lineMap": [
+    {
+     "where": "# 用列表推导式生成平方列表",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-10",
@@ -567,7 +630,14 @@ window.EXERCISES['py'] = {
      "use": "防报错"
     }
    ],
-   "reference": "print(f\"{stu['name']}今年{stu['age']}岁\")"
+   "reference": "print(f\"{stu['name']}今年{stu['age']}岁\")  # 取键拼句子",
+   "lineMap": [
+    {
+     "where": "# 读字典并打印",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-11",
@@ -623,7 +693,14 @@ window.EXERCISES['py'] = {
      "use": "统计每一项"
     }
    ],
-   "reference": "count = {}\nfor x in items:\n    count[x] = count.get(x, 0) + 1\nprint(count)"
+   "reference": "count = {}  # 空字典存次数\nfor x in items:  # 逐个统计\n    count[x] = count.get(x, 0) + 1  # 取不到就给 0\nprint(count)",
+   "lineMap": [
+    {
+     "where": "# 用字典统计",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-12",
@@ -679,7 +756,14 @@ window.EXERCISES['py'] = {
      "use": "要重新赋值"
     }
    ],
-   "reference": "clean = text.strip()\nprint(clean)\nprint(len(clean))"
+   "reference": "clean = text.strip()  # 去掉首尾空白\nprint(clean)\nprint(len(clean))  # 数字符个数",
+   "lineMap": [
+    {
+     "where": "# 去空格并打印长度",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-13",
@@ -735,7 +819,14 @@ window.EXERCISES['py'] = {
      "use": "遍历比较"
     }
    ],
-   "reference": "big = nums[0]\nfor n in nums:\n    if n > big:\n        big = n\nprint(big)"
+   "reference": "big = nums[0]  # 先假设第一个最大\nfor n in nums:\n    if n > big:  # 更大就替换\n        big = n  # 先假设第一个最大\nprint(big)  # 输出最大值",
+   "lineMap": [
+    {
+     "where": "# 用循环找最大值",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-14",
@@ -791,7 +882,14 @@ window.EXERCISES['py'] = {
      "use": "打印原因"
     }
    ],
-   "reference": "try:\n    n = int(text)\n    print('转换成功：', n)\nexcept ValueError:\n    print('转换失败')"
+   "reference": "try:  # 可能出错的代码放这里\n    n = int(text)  # 这行会抛 ValueError\n    print('转换成功：', n)\nexcept ValueError:  # 出错时的补救\n    print('转换失败')",
+   "lineMap": [
+    {
+     "where": "# 用 try/except 捕获异常",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-15",
@@ -853,7 +951,14 @@ window.EXERCISES['py'] = {
      "use": "访问自己的属性"
     }
    ],
-   "reference": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def bark(self):\n        return '汪汪，我是' + self.name\n\nd = Dog('旺财')\nprint(d.bark())"
+   "reference": "class Dog:  # 定义类\n    def __init__(self, name):  # 构造方法，创建对象时执行\n        self.name = name  # 把自己的名字存起来\n\n    def bark(self):  # 实例方法\n        return '汪汪，我是' + self.name  # 把自己的名字存起来\n\nd = Dog('旺财')\nprint(d.bark())",
+   "lineMap": [
+    {
+     "where": "# 定义 Dog 类",
+     "line": "第 1 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-16",
@@ -971,7 +1076,14 @@ window.EXERCISES['py'] = {
      "use": "简化写法"
     }
    ],
-   "reference": "items = text.split(',')\nprint(' / '.join(items))"
+   "reference": "items = text.split(',')  # 按逗号切成列表\nprint(' / '.join(items))  # 用斜杠连起来",
+   "lineMap": [
+    {
+     "where": "# 先 split，再 join",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-18",
@@ -1033,7 +1145,14 @@ window.EXERCISES['py'] = {
      "use": "平均分"
     }
    ],
-   "reference": "avg = sum(scores) / len(scores)\nprint('平均分：', round(avg, 1))\nprint('最高分：', max(scores))"
+   "reference": "avg = sum(scores) / len(scores)  # 总分\nprint('平均分：', round(avg, 1))  # 保留一位小数\nprint('最高分：', max(scores))  # 最高分",
+   "lineMap": [
+    {
+     "where": "# 算平均分和最高分",
+     "line": "第 3 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-19",
@@ -1100,7 +1219,14 @@ window.EXERCISES['py'] = {
      "use": "排版"
     }
    ],
-   "reference": "total = 0\nfor s in students:\n    print(f\"{s['name']}：{s['score']} 分\")\n    total += s['score']\navg = total / len(students)\nprint('平均分：', round(avg, 1))"
+   "reference": "total = 0\nfor s in students:  # 逐个学生\n    print(f\"{s['name']}：{s['score']} 分\")  # 格式化输出一行\n    total += s['score']  # 累加分数\navg = total / len(students)  # 平均分\nprint('平均分：', round(avg, 1))  # 格式化输出一行",
+   "lineMap": [
+    {
+     "where": "# 遍历打印 + 算平均",
+     "line": "第 7 行",
+     "what": "从这行附近开始补代码"
+    }
+   ]
   },
   {
    "id": "py-20",
@@ -1167,7 +1293,19 @@ window.EXERCISES['py'] = {
      "use": "比较 type"
     }
    ],
-   "reference": "income = 0\nexpense = 0\nfor r in records:\n    if r['type'] == 'in':\n        income += r['amount']\n    else:\n        expense += r['amount']\n\nbalance = income - expense\nprint('总收入：', income)\nprint('总支出：', expense)\nprint('余额：', balance)\nif balance >= 0:\n    print('有结余')\nelse:\n    print('超支')"
+   "reference": "income = 0  # 两个累加器\nexpense = 0\nfor r in records:\n    if r['type'] == 'in':  # 按类型分流\n        income += r['amount']\n    else:\n        expense += r['amount']\n\nbalance = income - expense  # 余额 = 收入 - 支出\nprint('总收入：', income)\nprint('总支出：', expense)\nprint('余额：', balance)  # 余额 = 收入 - 支出\nif balance >= 0:  # 余额 = 收入 - 支出\n    print('有结余')\nelse:\n    print('超支')",
+   "lineMap": [
+    {
+     "where": "# 分别累加收入/支出，算余额，判断",
+     "line": "第 8 行",
+     "what": "从这行附近开始补代码"
+    },
+    {
+     "where": "mount",
+     "line": "第 2 行",
+     "what": "挂载到页面"
+    }
+   ]
   }
  ]
 };

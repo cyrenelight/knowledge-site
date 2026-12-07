@@ -57,7 +57,7 @@ window.EXERCISES['html'] = {
      "use": "别只改开始标签"
     }
    ],
-   "reference": "<h1>你好，世界</h1>",
+   "reference": "<h1>你好，世界</h1>\n<!-- h1 是一级标题：字更大更粗，一个页面通常只用一次 -->",
    "lineMap": [
     {
      "where": "&lt;p>",
@@ -120,7 +120,7 @@ window.EXERCISES['html'] = {
      "use": "初始代码就是这种情况"
     }
    ],
-   "reference": "<p>你好，我是第一段。</p>\n<p>你好，我是第二段。</p>",
+   "reference": "<p>你好，我是第一段。</p>\n<p>你好，我是第二段。</p>\n<!-- 两个独立的 p，浏览器会自动在段落之间留空行 -->",
    "lineMap": [
     {
      "where": "你好，我是第一段",
@@ -315,7 +315,7 @@ window.EXERCISES['html'] = {
      "use": "下一题会用到"
     }
    ],
-   "reference": "<ul>\n  <li>苹果</li>\n  <li>香蕉</li>\n  <li>牛奶</li>\n</ul>",
+   "reference": "<ul>\n  <li>苹果</li>\n  <li>香蕉</li>\n  <li>牛奶</li>\n</ul>\n<!-- ul 里放 li；圆点是 ul 自带的，不用手写符号 -->",
    "lineMap": [
     {
      "where": "&lt;p>",
@@ -378,7 +378,7 @@ window.EXERCISES['html'] = {
      "use": "「关上冰箱」属于第二步"
     }
    ],
-   "reference": "<ol>\n  <li>打开冰箱</li>\n  <li>拿出牛奶\n    <ul><li>关上冰箱</li></ul>\n  </li>\n</ol>",
+   "reference": "<ol>\n  <li>打开冰箱</li>\n  <li>拿出牛奶\n    <ul><li>关上冰箱</li></ul>\n  </li>\n</ol>\n<!-- ol 自动编号；子列表写在父 li 的内部，先闭合子列表再闭合父 li -->",
    "lineMap": [
     {
      "where": "&lt;p>",
@@ -447,7 +447,7 @@ window.EXERCISES['html'] = {
      "use": "姓名 / 年龄"
     }
    ],
-   "reference": "<table border=\"1\">\n  <tr><th>姓名</th><th>年龄</th></tr>\n  <tr><td>小明</td><td>12</td></tr>\n  <tr><td>小红</td><td>11</td></tr>\n</table>",
+   "reference": "<table border=\"1\">\n  <tr><th>姓名</th><th>年龄</th></tr>\n  <tr><td>小明</td><td>12</td></tr>\n  <tr><td>小红</td><td>11</td></tr>\n</table>\n<!-- table 包 tr，tr 包 td；第一行用 th 做表头 -->",
    "lineMap": [
     {
      "where": "&lt;p>",
@@ -510,7 +510,7 @@ window.EXERCISES['html'] = {
      "use": "名字输入框"
     }
    ],
-   "reference": "<label>你的名字：<input type=\"text\"></label>",
+   "reference": "<label>你的名字：<input type=\"text\"></label>\n<!-- input 放进 label 里，点文字就能聚焦输入框 -->",
    "lineMap": [
     {
      "where": "&lt;p>",
@@ -573,7 +573,7 @@ window.EXERCISES['html'] = {
      "use": "加在「红色」上"
     }
    ],
-   "reference": "<select>\n  <option selected>红色</option>\n  <option>绿色</option>\n  <option>蓝色</option>\n</select>",
+   "reference": "<select>\n  <option selected>红色</option>\n  <option>绿色</option>\n  <option>蓝色</option>\n</select>\n<!-- select 包 option；selected 表示默认选中这一项 -->",
    "lineMap": [
     {
      "where": "&lt;p>",
@@ -698,7 +698,7 @@ window.EXERCISES['html'] = {
      "use": "color: red"
     }
    ],
-   "reference": "<p class=\"red\">我是红色的</p>\n<p>我是普通颜色</p>\n\nCSS:\n.red { color: red; }",
+   "reference": "<p class=\"red\">我是红色的</p>\n<p>我是普通颜色</p>\n\nCSS:\n.red { color: red; }\n<!-- .red 只匹配 class=\"red\" 的元素，所以第二段不受影响 -->",
    "lineMap": [
     {
      "where": ".red {",
@@ -1272,7 +1272,7 @@ window.EXERCISES['html'] = {
      "use": "媒体查询写在后面"
     }
    ],
-   "reference": ".title { font-size: 32px; }\n\n@media (max-width: 600px) {\n  .title {\n    font-size: 20px;\n    color: blue;\n  }\n}",
+   "reference": ".title { font-size: 32px; }\n\n@media (max-width: 600px) {\n  .title {\n    font-size: 20px;\n    color: blue;\n  }\n}\n<!-- 基础规则写外面，媒体查询写后面：同权重时后写的生效 -->",
    "lineMap": [
     {
      "where": ".title {",

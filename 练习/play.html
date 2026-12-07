@@ -257,7 +257,12 @@ function renderQ(){
 
   /* 行号对照（可选）：必须在 innerHTML 赋值前拼进 html */
   if (it.lineMap && it.lineMap.length){
-    var rows = it.lineMap.map(function(m){
+    var lm = it.lineMap.slice().sort(function(a,b){
+      var na = parseInt(String(a.line).replace(/[^0-9]/g,''),10) || 0;
+      var nb = parseInt(String(b.line).replace(/[^0-9]/g,''),10) || 0;
+      return na - nb;
+    });
+    var rows = lm.map(function(m){
       return '<tr><td><code>' + m.where + '</code></td><td>' + m.line + '</td><td>' + m.what + '</td></tr>';
     }).join('');
     var mapHtml = '<div class="card"><h3><span class="dot"></span>改在哪一行</h3>' +
@@ -278,7 +283,8 @@ function renderQ(){
       hintBtn.textContent = '💡 提示 1 / ' + H.length; }
     else {
       hintList.innerHTML = H.slice(0, st.hints).map(function(h, i){
-        return '<div class="hint-item"><span class="n">' + (i+1) + '</span>' + h.t +
+        var title = String(h.t).replace(/^第\s*\d+\s*层\s*·\s*/, '');
+        return '<div class="hint-item"><span class="n">' + (i+1) + '</span>' + title +
           (h.where ? '<span class="where">📍 写在哪：' + h.where + '</span>' : '') +
           (h.why ? '<span class="why">💡 为什么：' + h.why + '</span>' : '') + '</div>';
       }).join('');

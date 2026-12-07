@@ -57,7 +57,19 @@ window.EXERCISES['vue'] = {
      "use": "绑到 #app"
     }
    ],
-   "reference": "<p>{{ message }}</p>"
+   "reference": "<p>{{ message }}</p>  // 插值：把变量显示出来",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 17 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 20 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-02",
@@ -113,7 +125,19 @@ window.EXERCISES['vue'] = {
      "use": "别混用"
     }
    ],
-   "reference": "<img :src=\"imgUrl\" alt=\"图\">"
+   "reference": "<img :src=\"imgUrl\" alt=\"图\">  // 冒号是 v-bind 简写",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 17 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 20 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-03",
@@ -169,7 +193,19 @@ window.EXERCISES['vue'] = {
      "use": "切换状态"
     }
    ],
-   "reference": "<p v-if=\"isLogin\">欢迎回来</p>\n<p v-else>请先登录</p>"
+   "reference": "<p v-if=\"isLogin\">欢迎回来</p>  // 条件为真才渲染\n<p v-else>请先登录</p>  // 否则渲染这个",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 17 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 20 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-04",
@@ -287,7 +323,19 @@ window.EXERCISES['vue'] = {
      "use": "列表必须加"
     }
    ],
-   "reference": "<ul>\n  <li v-for=\"fruit in fruits\" :key=\"fruit\">{{ fruit }}</li>\n</ul>"
+   "reference": "<ul>\n  <li v-for=\"fruit in fruits\" :key=\"fruit\">{{ fruit }}</li>  // 按数组长度生成元素\n</ul>",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 19 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 22 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-06",
@@ -343,7 +391,19 @@ window.EXERCISES['vue'] = {
      "use": "本例用 name 更好"
     }
    ],
-   "reference": "<ul>\n  <li v-for=\"(fruit, index) in fruits\" :key=\"fruit\">\n    {{ index + 1 }}. {{ fruit }}\n  </li>\n</ul>"
+   "reference": "<ul>\n  <li v-for=\"(fruit, index) in fruits\" :key=\"fruit\">  // 第二个参数是下标\n    {{ index + 1 }}. {{ fruit }}  // 下标从 0 开始，显示要加一\n  </li>\n</ul>",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 19 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 22 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-07",
@@ -399,7 +459,19 @@ window.EXERCISES['vue'] = {
      "use": "复杂逻辑放这里"
     }
    ],
-   "reference": "<button @click=\"count++\">点我 +1</button>"
+   "reference": "<button @click=\"count++\">点我 +1</button>  // 点击时执行表达式",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 18 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 21 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-08",
@@ -455,7 +527,19 @@ window.EXERCISES['vue'] = {
      "use": "不用手动改 DOM"
     }
    ],
-   "reference": "<input v-model=\"name\" placeholder=\"输入名字\">\n<p>你好，{{ name }}</p>"
+   "reference": "<input v-model=\"name\" placeholder=\"输入名字\">  // 双向绑定\n<p>你好，{{ name }}</p>  // 变量一变自动更新",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 18 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 21 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-09",
@@ -511,7 +595,19 @@ window.EXERCISES['vue'] = {
      "use": "显示总价"
     }
    ],
-   "reference": "<p>总价：{{ total }} 元</p>\n\ncomputed: {\n  total() {\n    return this.price * this.count;\n  }\n}"
+   "reference": "<p>总价：{{ total }} 元</p>\n\ncomputed: {\n  total() {  // computed 是属性，不加括号\n    return this.price * this.count;  // 依赖的数据变了会自动重算\n  }\n}",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 18 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 21 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-10",
@@ -629,7 +725,24 @@ window.EXERCISES['vue'] = {
      "use": "读写数据"
     }
    ],
-   "reference": "<button @click=\"add\">添加</button>\n\nmethods: {\n  add() {\n    var v = this.text.trim();\n    if (!v) return;\n    this.list.push(v);\n    this.text = '';\n  }\n}"
+   "reference": "<button @click=\"add\">添加</button>\n\nmethods: {\n  add() {\n    var v = this.text.trim();  // 去掉首尾空格\n    if (!v) return;\n    this.list.push(v);  // 加到数组末尾\n    this.text = '';  // 清空输入框\n  }\n}",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 19 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "methods",
+     "line": "第 22 行",
+     "what": "方法写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 25 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-12",
@@ -685,7 +798,19 @@ window.EXERCISES['vue'] = {
      "use": "box 一直保留"
     }
    ],
-   "reference": "<div class=\"box\" :class=\"{ active: isActive }\">盒子</div>"
+   "reference": "<div class=\"box\" :class=\"{ active: isActive }\">盒子</div>  // 动态类名",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 18 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 21 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-13",
@@ -741,7 +866,19 @@ window.EXERCISES['vue'] = {
      "use": "临时覆盖"
     }
    ],
-   "reference": "<p :style=\"{ color: color }\">我的颜色是变量控制的</p>"
+   "reference": "<p :style=\"{ color: color }\">我的颜色是变量控制的</p>  // 动态样式",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 17 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 20 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-14",
@@ -797,7 +934,19 @@ window.EXERCISES['vue'] = {
      "use": "加删除线"
     }
    ],
-   "reference": "<li v-for=\"t in list\" :key=\"t.text\"\n    :class=\"{ done: t.done }\"\n    @click=\"t.done = !t.done\">\n  {{ t.text }}\n</li>"
+   "reference": "<li v-for=\"t in list\" :key=\"t.text\"\n    :class=\"{ done: t.done }\"  // 按状态加类\n    @click=\"t.done = !t.done\">  // 点击切换完成状态\n  {{ t.text }}\n</li>",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 21 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 24 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-15",
@@ -853,7 +1002,24 @@ window.EXERCISES['vue'] = {
      "use": "只留匹配项"
     }
    ],
-   "reference": "<li v-for=\"t in filtered\" :key=\"t\">{{ t }}</li>\n\ncomputed: {\n  filtered() {\n    var k = this.kw.trim();\n    if (!k) return this.list;\n    return this.list.filter(function (t) { return t.includes(k); });\n  }\n}"
+   "reference": "<li v-for=\"t in filtered\" :key=\"t\">{{ t }}</li>  // 用 computed 过滤\n\ncomputed: {\n  filtered() {  // 用 computed 过滤\n    var k = this.kw.trim();\n    if (!k) return this.list;\n    return this.list.filter(function (t) { return t.includes(k); });  // 只留匹配项\n  }\n}",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 18 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "computed",
+     "line": "第 21 行",
+     "what": "计算属性写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 24 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-16",
@@ -909,7 +1075,19 @@ window.EXERCISES['vue'] = {
      "use": "标签名"
     }
    ],
-   "reference": "app.component('user-card', {\n  template: '<div>我是组件</div>'\n});\napp.mount('#app');"
+   "reference": "app.component('user-card', {  // 注册组件\n  template: '<div>我是组件</div>'  // 组件长什么样\n});\napp.mount('#app');",
+   "lineMap": [
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    },
+    {
+     "where": "mount",
+     "line": "第 20 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-17",
@@ -965,7 +1143,19 @@ window.EXERCISES['vue'] = {
      "use": "子组件别改 props"
     }
    ],
-   "reference": "app.component('user-card', {\n  props: ['name'],\n  template: '<div>你好，{{ name }}</div>'\n});"
+   "reference": "app.component('user-card', {\n  props: ['name'],  // 声明接收的属性\n  template: '<div>你好，{{ name }}</div>'  // 模板里直接用\n});",
+   "lineMap": [
+    {
+     "where": "var ",
+     "line": "第 16 行",
+     "what": "数据定义在这一行"
+    },
+    {
+     "where": "mount",
+     "line": "第 23 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-18",
@@ -1021,7 +1211,24 @@ window.EXERCISES['vue'] = {
      "use": "更新文字"
     }
    ],
-   "reference": "app.component('child-btn', {\n  emits: ['ping'],\n  template: '<button @click=\"$emit(\\'ping\\')\">通知父组件</button>'\n});"
+   "reference": "app.component('child-btn', {\n  emits: ['ping'],  // 声明会抛出的事件\n  template: '<button @click=\"$emit(\\'ping\\')\">通知父组件</button>'  // 通知父组件\n});",
+   "lineMap": [
+    {
+     "where": "var ",
+     "line": "第 17 行",
+     "what": "数据定义在这一行"
+    },
+    {
+     "where": "data()",
+     "line": "第 18 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "mount",
+     "line": "第 26 行",
+     "what": "挂载到页面"
+    }
+   ]
   },
   {
    "id": "vue-19",
@@ -1161,7 +1368,24 @@ window.EXERCISES['vue'] = {
      "use": "删除后刷新视图"
     }
    ],
-   "reference": "methods: {\n  add() {\n    var v = this.text.trim();\n    if (!v) return;\n    this.list.push({ text: v, done: false });\n    this.text = '';\n  },\n  clearDone() {\n    this.list = this.list.filter(function (t) { return !t.done; });\n  }\n},\ncomputed: {\n  left() {\n    return this.list.filter(function (t) { return !t.done; }).length;\n  }\n}\n\n模板里清除按钮：<button @click=\"clearDone\">清除已完成</button>"
+   "reference": "methods: {\n  add() {\n    var v = this.text.trim();\n    if (!v) return;\n    this.list.push({ text: v, done: false });  // 新增时一起给 done\n    this.text = '';\n  },\n  clearDone() {\n    this.list = this.list.filter(function (t) { return !t.done; });  // 清除已完成\n  }\n},\ncomputed: {\n  left() {  // computed 自动更新\n    return this.list.filter(function (t) { return !t.done; }).length;  // 清除已完成\n  }\n}\n\n模板里清除按钮：<button @click=\"clearDone\">清除已完成</button>",
+   "lineMap": [
+    {
+     "where": "data()",
+     "line": "第 28 行",
+     "what": "数据写在这里"
+    },
+    {
+     "where": "methods",
+     "line": "第 34 行",
+     "what": "方法写在这里"
+    },
+    {
+     "where": "computed",
+     "line": "第 31 行",
+     "what": "计算属性写在这里"
+    }
+   ]
   }
  ]
 };
