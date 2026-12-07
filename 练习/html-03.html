@@ -3,282 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>练习演示 · 让两张卡片并排</title>
+<title>练习 · 让两张卡片并排</title>
 <style>
   :root{
-    --bg:#fdfaf5; --panel:#fff; --panel2:#fbf6ef; --line:#f0e7db;
-    --text:#2f2a24; --soft:#5b5348; --muted:#a4947f;
-    --accent:#dd7a4e; --accent-soft:#fdf1e8;
-    --green:#4f9d63; --green-soft:#eff8f0;
-    --amber:#c07a1e; --amber-soft:#fdf6e8;
-    --radius:16px;
-    --shadow:0 10px 30px rgba(120,90,50,.09);
+    --bg:#fdfaf5;--panel:#fff;--panel2:#fbf6ef;--line:#f0e7db;
+    --text:#2f2a24;--soft:#5b5348;--muted:#a4947f;
+    --accent:#dd7a4e;--accent-soft:#fdf1e8;
+    --green:#4f9d63;--green-soft:#eff8f0;--amber:#c07a1e;--amber-soft:#fdf6e8;
   }
   *{box-sizing:border-box}
-  body{
-    margin:0; background:var(--bg); color:var(--text);
-    font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
-  }
-  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
-
-  /* 顶部 */
-  .crumb{color:var(--muted);font-size:13px;margin-bottom:10px}
-  .crumb a{color:var(--accent);text-decoration:none}
-  h1{font-size:26px;margin:0 0 8px}
-  .tags{display:flex;gap:8px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 18px 70px}
+  .crumb{color:var(--muted);font-size:13px;margin-bottom:8px}
+  h1{font-size:25px;margin:0 0 8px}
+  .tags{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
   .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
        background:var(--accent-soft);color:#a3623f;border:1px solid #f4d9c8}
   .tag.lv{background:var(--green-soft);color:#3f7a4f;border-color:#d4e9db}
-  .tag.done{background:#e9f8f0;color:#2f7d52;border-color:#c9e8d8}
-
-  /* 两栏 */
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cols > *{min-width:0}
   @media (max-width:900px){ .cols{grid-template-columns:1fr} }
-
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-  .card h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:7px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+        padding:18px;box-shadow:0 10px 30px rgba(120,90,50,.08);margin-bottom:16px;min-width:0}
+  .card h2{font-size:15px;margin:0 0 10px;display:flex;gap:7px;align-items:center}
   .card h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-  .req{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+  .req{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
   .req b{color:var(--accent)}
-
-  /* 编辑器 */
-  .editor{position:relative}
-  textarea{
-    width:100%; height:280px; resize:vertical; padding:14px;
-    border:1px solid var(--line); border-radius:12px; background:#2b2622; color:#f3ece2;
-    font:13px/1.7 Consolas,"Cascadia Mono",monospace; outline:none;
-  }
-  textarea:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(221,122,78,.15)}
-
-  /* 按钮 */
+  textarea{width:100%;height:300px;resize:vertical;padding:14px;border:1px solid var(--line);
+           border-radius:12px;background:#2b2622;color:#f3ece2;
+           font:13px/1.7 Consolas,"Cascadia Mono",monospace;outline:none}
+  textarea:focus{border-color:var(--accent)}
   .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  button{
-    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-    padding:9px 16px;border-radius:10px;border:1px solid var(--line);
-    background:var(--panel);color:var(--text);transition:.15s;
-  }
+  button{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:9px 15px;
+         border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
   button:hover{border-color:var(--accent);color:var(--accent)}
   button.primary{background:linear-gradient(135deg,#e2794f,#dd7a4e);border:0;color:#fff}
-  button.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(221,122,78,.3);color:#fff}
   button.hint{background:var(--amber-soft);border-color:#f0e0bb;color:#8a5a12}
-  button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  button:disabled{opacity:.55;cursor:not-allowed}
 
-  /* 预览 */
-  iframe{width:100%;height:280px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .preview-box{width:100%;max-width:100%;height:300px;overflow:hidden;position:relative;
+               border:1px solid var(--line);border-radius:12px;background:#fff}
+  .preview-box iframe{width:1100px;height:660px;border:0;transform-origin:top left}
+  .preview-tip{margin-top:6px;font-size:12.5px;color:var(--muted)}
 
-  /* 提示区 */
-  .hints{margin-top:14px}
-  .hint-item{
-    background:var(--amber-soft);border:1px solid #f0e0bb;border-left:4px solid #e2b25c;
-    border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:14px;
-    animation:pop .25s ease;
-  }
+  .hint-item{background:var(--amber-soft);border:1px solid #f0e0bb;border-left:4px solid #e2b25c;
+             border-radius:10px;padding:11px 13px;margin-bottom:9px;font-size:14px;animation:pop .25s}
   .hint-item .n{font-weight:800;color:#8a5a12;margin-right:6px}
+  .hint-item .where{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #e8d5ae;
+                    font-size:13px;color:#8a6a3c}
+  .hint-item .why{display:block;margin-top:4px;font-size:13px;color:#7a6a52}
   @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   .hint-empty{color:var(--muted);font-size:13px}
 
-  /* 自检 */
-  .checks{list-style:none;padding:0;margin:8px 0 0}
-  .checks li{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:7px;color:var(--soft)}
-  .checks input{margin-top:5px;accent-color:var(--accent)}
+  table.map{width:100%;border-collapse:collapse;font-size:13.5px}
+  table.map th,table.map td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  table.map th{background:var(--panel2);font-weight:700}
+  table.map code{font:12.5px/1 Consolas,monospace;background:#fdf1e8;color:#a3623f;
+                 padding:2px 6px;border-radius:4px}
 
-  /* 参考答案 */
-  details{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+  .principle{background:var(--green-soft);border:1px solid #d4e9db;border-radius:12px;padding:13px 15px;font-size:14px}
+  .principle b{color:#2f7d52}
+  .principle p{margin:6px 0}
+
+  details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
   details summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;color:var(--soft)}
-  details[open] summary{border-bottom:1px solid var(--line)}
-  details pre{margin:0;padding:14px;overflow:auto;font:12.5px/1.7 Consolas,monospace;color:#4a4038}
+  details pre{margin:0;padding:14px;overflow:auto;font:12.5px/1.75 Consolas,monospace;color:#3d3630}
   .locked{color:var(--muted);font-size:13.5px;padding:11px 14px}
 
-  .foot{margin-top:20px;color:var(--muted);font-size:12.5px;line-height:1.9}
-
-  /* ===== 术语卡 ===== */
-  .term-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .term-search {
-    flex:1; min-width:140px; padding:7px 11px; border:1px solid var(--line);
-    border-radius:9px; background:var(--bg); font-size:13px; outline:none;
-  }
-  .term-search:focus { border-color:var(--accent); }
-  .terms { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
-  @media (max-width:760px){ .terms{ grid-template-columns:1fr; } }
-  .term {
-    background:var(--panel2); border:1px solid var(--line); border-radius:12px;
-    padding:12px 13px;
-  }
-  .term .th { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
-  .term .th b { font-size:14px; }
-  .term .th code {
-    font:12px/1 Consolas,monospace; background:#fdf1e8; color:#a3623f;
-    padding:3px 7px; border-radius:5px; border:1px solid #f4dcc8;
-  }
-  .term p { margin:0 0 6px; font-size:13.5px; color:var(--soft); line-height:1.65; }
-  .term .use { font-size:12.5px; color:var(--accent); }
-  .term .use::before { content:"这题里："; color:var(--muted); }
-
-  /* 预览：用虚拟宽度模拟桌面，避免媒体查询被窄框误触发 */
-  .cols > * { min-width: 0; }
-  .card { min-width: 0; }
-  .preview-box {
-    width: 100%; max-width: 100%; height: 300px; overflow: hidden; position: relative;
-    border: 1px solid var(--line); border-radius: 12px; background: #fff;
-  }
-  .preview-box iframe {
-    width: 1100px; height: 640px; border: 0;
-    transform-origin: top left;
-  }
-  .preview-tip { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .term-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .term-search{flex:1;min-width:140px;padding:7px 11px;border:1px solid var(--line);
+               border-radius:9px;background:var(--bg);font-size:13px;outline:none}
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media (max-width:760px){ .terms{grid-template-columns:1fr} }
+  .term{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .term .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+  .term .th b{font-size:13.5px}
+  .term .th code{font:12px/1 Consolas,monospace;background:#fdf1e8;color:#a3623f;
+                 padding:3px 7px;border-radius:5px;border:1px solid #f4dcc8}
+  .term p{margin:0 0 5px;font-size:13px;color:var(--soft);line-height:1.6}
+  .term .use{font-size:12px;color:var(--accent)}
+  .term .use::before{content:"这题里：";color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
-
-  <div class="crumb"><a href="#">练习</a> / HTML 与 CSS / 第 3 题</div>
+  <div class="crumb">练习 / HTML 与 CSS / 第 1 题</div>
   <h1>让两张卡片并排显示</h1>
   <div class="tags">
     <span class="tag lv">难度 2 / 5</span>
     <span class="tag">练手题 · 不判分</span>
     <span class="tag">HTML + CSS</span>
-    <span class="tag done" id="tagDone" style="display:none">✓ 已完成</span>
+    <span class="tag" id="tagDone" style="display:none;background:#e9f8f0;color:#2f7d52">✓ 已完成</span>
   </div>
-
-  <div class="cols">
-    <!-- 左：题目 -->
-    <div>
-      <div class="card">
-        <h2><span class="dot"></span>题目要求</h2>
-        <div class="req">
-          页面上有 <b>两个卡片</b>（class 为 card），现在是上下堆叠的。<br>
-          请让它们<b>左右排列</b>，中间留 <b>12px</b> 间距，宽度各占一半。<br>
-          窗口变窄时（&lt; 900px），允许换行。
-        </div>
-        <h2 style="margin-top:16px"><span class="dot"></span>自检清单</h2>
-        <ul class="checks">
-          <li><input type="checkbox" data-k="c1"><span>两张卡片在同一行了吗？</span></li>
-          <li><input type="checkbox" data-k="c2"><span>间距是用 gap 还是 margin？两种都行，但要知道区别</span></li>
-          <li><input type="checkbox" data-k="c3"><span>窗口拖窄时会不会挤在一起？</span></li>
-        </ul>
-      </div>
-
-  <div class="card" id="termCard">
-    <div class="term-head">
-      <h2 style="margin:0"><span class="dot"></span>术语卡</h2>
-      <input class="term-search" id="termSearch" placeholder="搜中文或英文，比如 间距 / gap" autocomplete="off">
-      <button id="termBtn">📖 展开（8 个）</button>
-    </div>
-    <div class="terms" id="termBox" style="display:none"></div>
-    <div style="margin-top:8px;color:var(--muted);font-size:12.5px">
-      知道思路但不知道英文怎么写？在这里查。术语框里的英文可以直接抄进代码。
-    </div>
-  </div>
-
-      <div class="card" style="margin-top:18px">
-        <h2><span class="dot"></span>提示（点一次开一层）</h2>
-        <div class="bar" style="margin-top:0">
-          <button class="hint" id="hintBtn">💡 提示 1 / 3</button>
-        </div>
-        <div class="hints" id="hintList">
-          <div class="hint-empty">先自己想想，卡住了再点。</div>
-        </div>
-        <div id="refWrap" style="margin-top:6px">
-          <div class="locked" id="refLocked">🔒 看完 3 层提示后，可以解锁参考答案</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 右：编辑器 + 预览 -->
-    <div class="card">
-      <h2><span class="dot"></span>在这里写</h2>
-      <div class="editor">
-        <textarea id="code" spellcheck="false"></textarea>
-      </div>
-      <div class="bar">
-        <button class="primary" id="runBtn">▶ 运行</button>
-        <button id="resetBtn">↺ 还原</button>
-        <button id="narrowBtn">📱 窄屏预览</button>
-        <button id="doneBtn">✓ 我做完了</button>
-        <button id="resetAllBtn">🗑 重置本题</button>
-      </div>
-
-      <h2 style="margin-top:18px"><span class="dot"></span>预览</h2>
-      <div class="preview-box" id="previewBox">
-        <iframe id="preview" sandbox="allow-same-origin"></iframe>
-      </div>
-      <div class="preview-tip">
-        当前模拟宽度：<b id="vw">1100px</b> · 预览是缩放显示的，实际效果按这个宽度算
-      </div>
-    </div>
-  </div>
-
-  <div class="foot">
-    · 这道题不判对错——能跑起来、能看懂，就算过<br>
-    · 提示分三层，一层比一层具体，但不会给你完整代码<br>
-    · 点过几次提示会记下来（以后可以统计哪道题太难）
-  </div>
-</div>
 
 <script id="require" type="application/json">
 {
   "reference_contains": ["display: flex", "gap: 12px", "flex: 1", "max-width: 900px", "flex-direction: column"],
   "requirement_keywords": ["左右排列", "12px", "900px"],
-  "comment": "题干要求四条：横排、间距12、各占一半、900px换行，答案必须全对上"
+  "hints_min": 5,
+  "comment": "题干四条要求，答案必须全部覆盖；提示至少 5 层"
 }
 </script>
-<script>
 
+  <div class="cols">
+    <div>
+      <div class="card">
+        <h2><span class="dot"></span>题目要求</h2>
+        <div class="req">
+          页面上有 <b>两个卡片</b>（class 都是 card），现在是上下堆叠的。<br>
+          ① 让它们 <b>左右排列</b><br>
+          ② 中间留 <b>12px</b> 间距<br>
+          ③ 宽度 <b>各占一半</b><br>
+          ④ 窗口窄于 <b>900px</b> 时，改成上下排列
+        </div>
+
+        <h2 style="margin-top:16px"><span class="dot"></span>自检清单</h2>
+        <ul class="check" style="padding-left:18px;font-size:14px;color:var(--soft)">
+          <li><input type="checkbox" data-k="c1"> 两张卡在同一行了吗？</li>
+          <li><input type="checkbox" data-k="c2"> 间距是用 gap 还是 margin？</li>
+          <li><input type="checkbox" data-k="c3"> 点「窄屏预览」后，卡片变成上下排了吗？</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><span class="dot"></span>代码写在哪一行</h2>
+        <table class="map">
+          <tr><th>要改的位置</th><th>初始代码</th><th>加什么</th></tr>
+          <tr><td><code>.wrap { }</code> 规则内</td><td>第 6~8 行</td><td><code>display: flex;</code> <code>gap: 12px;</code></td></tr>
+          <tr><td><code>.card { }</code> 规则内</td><td>第 9~14 行</td><td><code>flex: 1;</code></td></tr>
+          <tr><td><code>&lt;/style&gt;</code> 之前</td><td>样式表末尾</td><td>整段 <code>@media { }</code></td></tr>
+        </table>
+        <div style="margin-top:10px;color:var(--muted);font-size:12.5px">
+          行号从编辑器里的第 1 行 <code>&lt;!DOCTYPE html&gt;</code> 开始数。
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="dot"></span>为什么这样能成立（原理）</h2>
+        <div class="principle">
+          <p><b>① 为什么现在是上下排？</b><br>
+          <code>div</code> 是「块级元素」，默认独占一行。父容器没要求它们排成一行，所以上下叠。</p>
+
+          <p><b>② display: flex 做了什么？</b><br>
+          把 <code>.wrap</code> 变成「弹性容器」，子元素的排列改由<strong>主轴</strong>决定。主轴默认横向，所以两张卡自动并排——<strong>不需要改子元素</strong>。</p>
+
+          <p><b>③ gap 和 margin 的区别</b><br>
+          <code>gap</code> 只作用于容器内部子元素之间，边缘不留白；<code>margin</code> 写在子元素上，边缘会多出一份。</p>
+
+          <p><b>④ flex: 1 为什么等于「各占一半」</b><br>
+          它是 <code>flex-grow:1; flex-shrink:1; flex-basis:0%</code> 的简写。两张卡 grow 相同、basis 都是 0，于是平分容器宽度。</p>
+
+          <p><b>⑤ @media 是「条件生效」，不是「覆盖」</b><br>
+          只有窗口 ≤900px 时，里面的规则才参与计算。所以同一个 <code>.wrap</code>，宽屏是 row，窄屏是 column。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="dot"></span>提示（一层比一层具体）</h2>
+        <button class="hint" id="hintBtn">💡 提示 1 / 5</button>
+        <div id="hintList" style="margin-top:12px">
+          <div class="hint-empty">先自己试着改，卡住再点。</div>
+        </div>
+        <div id="refWrap" style="margin-top:8px">
+          <div class="locked" id="refLock">🔒 看完 5 层提示后，解锁参考答案（每行都有注释）</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2><span class="dot"></span>在这里写</h2>
+        <textarea id="code" spellcheck="false"></textarea>
+        <div class="bar">
+          <button class="primary" id="runBtn">▶ 运行</button>
+          <button id="resetBtn">↺ 还原代码</button>
+          <button id="narrowBtn">📱 窄屏预览</button>
+          <button id="doneBtn">✓ 我做完了</button>
+          <button id="resetAllBtn">🗑 重置本题</button>
+        </div>
+
+        <h2 style="margin-top:18px"><span class="dot"></span>预览</h2>
+        <div class="preview-box" id="previewBox">
+          <iframe id="preview" sandbox="allow-same-origin"></iframe>
+        </div>
+        <div class="preview-tip">当前模拟宽度：<b id="vw">1100px</b> · 预览是缩放显示的，媒体查询按这个宽度算</div>
+      </div>
+
+      <div class="card" id="termCard">
+        <div class="term-head">
+          <h2 style="margin:0"><span class="dot"></span>术语卡</h2>
+          <input class="term-search" id="termSearch" placeholder="搜中文或英文，比如 间距 / gap" autocomplete="off">
+          <button id="termBtn">📖 展开（8 个）</button>
+        </div>
+        <div class="terms" id="termBox" style="display:none"></div>
+        <div style="margin-top:8px;color:var(--muted);font-size:12.5px">
+          知道思路但不知道英文怎么写？在这里查。术语框里的英文可以直接抄进代码。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
 /* ====== 术语卡 ====== */
 var TERMS = [
   {cn:"弹性布局", en:"display: flex", what:"把父元素变成「弹性容器」，里面的子元素默认横着排成一行。", use:"让两张卡片并排"},
   {cn:"间距", en:"gap: 12px", what:"弹性容器里子元素之间的空隙，横竖都管，比 margin 更省事。", use:"卡片之间留 12px"},
-  {cn:"均分剩余空间", en:"flex: 1", what:"让子元素平分父元素的宽度（简写，等于 grow/shrink/basis）。", use:"两张卡各占一半"},
+  {cn:"均分剩余空间", en:"flex: 1", what:"grow:1 + shrink:1 + basis:0 的简写，让子元素平分容器宽度。", use:"两张卡各占一半"},
   {cn:"主轴方向", en:"flex-direction", what:"决定子元素横着排（row）还是竖着排（column）。", use:"窄屏时改成 column 让卡片上下排"},
-  {cn:"换行", en:"flex-wrap: wrap", what:"子元素放不下时换到下一行，不换行就会被挤压。", use:"另一种实现「窄屏换行」的思路"},
-  {cn:"媒体查询", en:"@media (max-width: 900px)", what:"当屏幕宽度小于 900px 时，才应用花括号里的样式。", use:"让窗口变窄时卡片改为上下排列"},
-  {cn:"块级元素", en:"block element", what:"默认独占一行的元素，比如 div、p、h1，所以两个 div 会上下叠。", use:"理解题目里「为什么现在是上下排列」"},
-  {cn:"类选择器", en:".wrap", what:"点开头的选择器，匹配 class=\"wrap\" 的元素。", use:"选中包住两张卡片的容器"}
+  {cn:"媒体查询", en:"@media (max-width: 900px)", what:"当窗口宽度 ≤900px 时，花括号里的样式才生效。", use:"第四条要求"},
+  {cn:"块级元素", en:"block element", what:"默认独占一行的元素，比如 div、p、h1，所以两个 div 会上下叠。", use:"解释为什么现在是上下排"},
+  {cn:"类选择器", en:".wrap", what:"点开头的选择器，匹配 class=\"wrap\" 的元素。", use:"选中包住两张卡的容器"},
+  {cn:"换行（另一种解法）", en:"flex-wrap: wrap", what:"子元素放不下时换行，不换行就会被挤压。", use:"本题用媒体查询更直观，但这也是个思路"}
 ];
 
-var termBtn = document.getElementById('termBtn');
-var termBox = document.getElementById('termBox');
-var termSearch = document.getElementById('termSearch');
+var termBtn=document.getElementById('termBtn');
+var termBox=document.getElementById('termBox');
+var termSearch=document.getElementById('termSearch');
 
-function renderTerms(kw) {
-  kw = (kw || '').trim().toLowerCase();
-  var list = TERMS.filter(function (t) {
-    if (!kw) return true;
-    return (t.cn + ' ' + t.en + ' ' + t.what + ' ' + t.use).toLowerCase().indexOf(kw) >= 0;
+function renderTerms(kw){
+  kw=(kw||'').trim().toLowerCase();
+  var list=TERMS.filter(function(t){
+    if(!kw) return true;
+    return (t.cn+' '+t.en+' '+t.what+' '+t.use).toLowerCase().indexOf(kw)>=0;
   });
-  if (!list.length) {
-    termBox.innerHTML = '<div class="hint-empty" style="grid-column:1/-1">没有匹配的术语</div>';
-    return;
-  }
-  termBox.innerHTML = list.map(function (t) {
-    return '<div class="term">' +
-      '<div class="th"><b>' + t.cn + '</b><code>' + t.en + '</code></div>' +
-      '<p>' + t.what + '</p>' +
-      '<div class="use">' + t.use + '</div>' +
-      '</div>';
+  if(!list.length){ termBox.innerHTML='<div class="hint-empty" style="grid-column:1/-1">没有匹配的术语</div>'; return; }
+  termBox.innerHTML=list.map(function(t){
+    return '<div class="term"><div class="th"><b>'+t.cn+'</b><code>'+t.en+'</code></div>'+
+      '<p>'+t.what+'</p><div class="use">'+t.use+'</div></div>';
   }).join('');
 }
-
-termBtn.addEventListener('click', function () {
-  var open = termBox.style.display !== 'none';
-  termBox.style.display = open ? 'none' : 'grid';
-  termBtn.textContent = open ? '📖 展开（' + TERMS.length + ' 个）' : '收起';
-  if (!open) renderTerms('');
+termBtn.addEventListener('click',function(){
+  var open=termBox.style.display!=='none';
+  termBox.style.display=open?'none':'grid';
+  termBtn.textContent=open?'📖 展开（'+TERMS.length+' 个）':'收起';
+  if(!open) renderTerms('');
 });
-termSearch.addEventListener('input', function () { renderTerms(termSearch.value); });
+termSearch.addEventListener('input',function(){ renderTerms(termSearch.value); });
 
-if (location.hash.indexOf('terms') >= 0) {
-  termBox.style.display = 'grid';
-  renderTerms('');
-  termBtn.textContent = '收起';
-}
-
-/* ============ 题目数据 ============ */
+/* ====== 初始代码 ====== */
 var STARTER = `<!DOCTYPE html>
 <html>
 <head>
 <style>
-  /* 在这里写样式 */
   .wrap {
     padding: 16px;
   }
@@ -306,159 +274,156 @@ var STARTER = `<!DOCTYPE html>
 </body>
 </html>`;
 
+/* ====== 五层提示 ====== */
 var HINTS = [
-  '第 1 层 · 方向：这两个卡片默认是「块级元素」，块级元素会独占一行，所以叠在一起了。问题在于父容器没有要求它们排成一行。',
-  '第 2 层 · 方法：CSS 有一组专门做「排布」的属性。父元素只要说一句"里面横着排"，子元素就会自动并排，不需要改子元素。',
-  '第 3 层 · 关键：父元素 <code>display: flex;</code> 加 <code>gap: 12px;</code>，子元素 <code>flex: 1;</code> 各占一半；「小于 900px 时换行」用媒体查询 <code>@media (max-width: 900px)</code> 把方向改成 <code>column</code>。'
+  {
+    t:'第 1 层 · 先搞清现象：为什么现在是上下排的？',
+    where:'不用写代码，先读一遍初始代码里的 .wrap 和 .card。',
+    why:'div 是块级元素，默认独占一行。父容器 .wrap 没有"要求子元素排成一行"，所以两张卡各占一行，上下叠在一起。'
+  },
+  {
+    t:'第 2 层 · 方向：要让"容器"发号施令，而不是让子元素自己让开',
+    where:'要改的位置是 .wrap { } 这个规则，不是 .card。',
+    why:'在 CSS 里，"怎么排"由父容器决定。只要告诉容器"里面横着排"，子元素会自动并排——这就是弹性布局（flex）的思路。'
+  },
+  {
+    t:'第 3 层 · 具体写法：容器里加两行',
+    where:'第 6~8 行的 .wrap { } 里，加 display: flex; 和 gap: 12px;',
+    why:'display:flex 把容器变成弹性容器，主轴默认横向，子元素自动并排；gap 负责子元素之间的空隙，比给 .card 加 margin 更干净（边缘不会多留白）。'
+  },
+  {
+    t:'第 4 层 · 让两张卡各占一半',
+    where:'第 9~14 行的 .card { } 里，加一行 flex: 1;',
+    why:'flex:1 等于 flex-grow:1、flex-shrink:1、flex-basis:0。两张卡 grow 相同、基础宽度都是 0，于是把容器宽度平分。'
+  },
+  {
+    t:'第 5 层 · 窄屏改上下排',
+    where:'写在 </style> 之前、所有规则的【外面】：@media (max-width: 900px) { .wrap { flex-direction: column; } }',
+    why:'媒体查询是"条件生效"而不是覆盖：窗口 ≤900px 时里面才参与计算。flex-direction: column 把主轴改成纵向，卡片就上下排了。'
+  }
 ];
 
-var REFERENCE = `  .wrap {
-    padding: 16px;
-    display: flex;        /* 子元素横着排 */
-    gap: 12px;            /* 间距 12px */
+/* ====== 参考答案：带行号与注释 ====== */
+var REFERENCE = `/* ① 原第 6~8 行的 .wrap { } 改成这样 */
+.wrap {
+  padding: 16px;
+  display: flex;        /* 让子元素横着排（主轴默认 row） */
+  gap: 12px;            /* 两张卡之间空 12px，边缘不留 */
+}
+
+/* ② 原第 9~14 行的 .card { } 里加一行 */
+.card {
+  flex: 1;              /* 各占一半：两张 grow 相同、basis 都是 0 */
+  background: #fdf1e8;
+  border: 1px solid #f4d9c8;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* ③ 加在 </style> 之前、所有规则的【外面】 */
+@media (max-width: 900px) {   /* 窗口 ≤900px 时才生效 */
+  .wrap {
+    flex-direction: column;   /* 主轴改成纵向 → 卡片上下排 */
   }
-  .card {
-    flex: 1;              /* 两张各占一半 */
-    background: #fdf1e8;
-    border: 1px solid #f4d9c8;
-    border-radius: 12px;
-    padding: 20px;
-  }
-  /* 小于 900px 时，改成上下排 */
-  @media (max-width: 900px) {
-    .wrap {
-      flex-direction: column;
-    }
-  }`;
+}`;
 
-/* ============ 状态 ============ */
-var codeEl   = document.getElementById('code');
-var preview  = document.getElementById('preview');
-var hintBtn  = document.getElementById('hintBtn');
-var hintList = document.getElementById('hintList');
-var refWrap  = document.getElementById('refWrap');
-var refLock  = document.getElementById('refLocked');
-var tagDone  = document.getElementById('tagDone');
+/* ====== 状态 ====== */
+var KEY='demo-html-03-v2';
+var codeEl=document.getElementById('code');
+var preview=document.getElementById('preview');
+var previewBox=document.getElementById('previewBox');
+var vwEl=document.getElementById('vw');
+var hintBtn=document.getElementById('hintBtn');
+var hintList=document.getElementById('hintList');
+var refWrap=document.getElementById('refWrap');
+var refLock=document.getElementById('refLock');
+var tagDone=document.getElementById('tagDone');
 
-var KEY = 'demo-html-03';
-var state = JSON.parse(localStorage.getItem(KEY) || '{}');
-state.hints = state.hints || 0;
-state.checks = state.checks || {};
-state.done = !!state.done;
+var state=JSON.parse(localStorage.getItem(KEY)||'{}');
+state.hints=state.hints||0; state.checks=state.checks||{}; state.done=!!state.done;
+codeEl.value=state.code||STARTER;
 
-/* ============ 初始化 ============ */
-codeEl.value = state.code || STARTER;
-Array.prototype.forEach.call(document.querySelectorAll('.checks input'), function (cb) {
-  cb.checked = !!state.checks[cb.dataset.k];
-  cb.addEventListener('change', function () {
-    state.checks[cb.dataset.k] = cb.checked;
-    save();
-  });
+Array.prototype.forEach.call(document.querySelectorAll('.check input'),function(cb){
+  cb.checked=!!state.checks[cb.dataset.k];
+  cb.addEventListener('change',function(){ state.checks[cb.dataset.k]=cb.checked; save(); });
 });
-if (state.done) tagDone.style.display = '';
+if(state.done) tagDone.style.display='';
 
-/* 提示渲染 */
-function renderHints() {
-  hintList.innerHTML = '';
-  if (!state.hints) {
-    hintList.innerHTML = '<div class="hint-empty">先自己想想，卡住了再点。</div>';
-    hintBtn.textContent = '💡 提示 1 / 3';
+function renderHints(){
+  hintList.innerHTML='';
+  if(!state.hints){
+    hintList.innerHTML='<div class="hint-empty">先自己试着改，卡住再点。</div>';
+    hintBtn.textContent='💡 提示 1 / '+HINTS.length;
   } else {
-    for (var i = 0; i < state.hints; i++) {
-      var d = document.createElement('div');
-      d.className = 'hint-item';
-      d.innerHTML = '<span class="n">' + (i + 1) + '</span>' + HINTS[i];
+    for(var i=0;i<state.hints;i++){
+      var h=HINTS[i];
+      var d=document.createElement('div');
+      d.className='hint-item';
+      d.innerHTML='<span class="n">'+(i+1)+'</span>'+h.t+
+        '<span class="where">📍 写在哪：'+h.where+'</span>'+
+        '<span class="why">💡 为什么：'+h.why+'</span>';
       hintList.appendChild(d);
     }
-    if (state.hints < HINTS.length) {
-      hintBtn.textContent = '💡 再看一层（' + (state.hints + 1) + ' / 3）';
-    } else {
-      hintBtn.textContent = '💡 提示已全部展开';
-      hintBtn.disabled = true;
-    }
+    if(state.hints<HINTS.length) hintBtn.textContent='💡 再看一层（'+(state.hints+1)+' / '+HINTS.length+'）';
+    else { hintBtn.textContent='💡 提示已全部展开'; hintBtn.disabled=true; }
   }
-  // 解锁参考
-  if (state.hints >= HINTS.length && !document.getElementById('refBox')) {
-    refLock.textContent = '⚠ 参考答案在这里。先试着自己改，再看会更有用。';
-    var det = document.createElement('details');
-    det.id = 'refBox';
-    det.innerHTML = '<summary>看参考答案</summary><pre>' + REFERENCE.replace(/</g, '&lt;') + '</pre>';
+  if(state.hints>=HINTS.length && !document.getElementById('refBox')){
+    refLock.textContent='⚠ 下面每行都标了注释和行号，先自己试过再看。';
+    var det=document.createElement('details'); det.id='refBox';
+    det.innerHTML='<summary>看参考答案（带注释）</summary><pre>'+
+      REFERENCE.replace(/</g,'&lt;')+'</pre>';
     refWrap.appendChild(det);
   }
 }
 renderHints();
 
-/* 事件 */
-hintBtn.addEventListener('click', function () {
-  if (state.hints >= HINTS.length) return;
-  state.hints++;
-  save();
-  renderHints();
+hintBtn.addEventListener('click',function(){
+  if(state.hints>=HINTS.length) return;
+  state.hints++; save(); renderHints();
 });
 
-var previewBox = document.getElementById('previewBox');
-var vwEl = document.getElementById('vw');
-var VW = 1100;   // 虚拟宽度：媒体查询按这个算
-
-function fitPreview() {
-  var boxW = previewBox.clientWidth || 600;
-  var scale = boxW / VW;
-  preview.style.transform = 'scale(' + scale + ')';
-  preview.style.height = (300 / scale) + 'px';
-  vwEl.textContent = VW + 'px';
+var VW=1100;
+function fitPreview(){
+  var boxW=previewBox.clientWidth||600;
+  var scale=boxW/VW;
+  preview.style.transform='scale('+scale+')';
+  preview.style.height=(300/scale)+'px';
+  vwEl.textContent=VW+'px';
 }
-
-function run() {
-  preview.srcdoc = codeEl.value;
-  state.code = codeEl.value;
-  save();
-  setTimeout(fitPreview, 60);
+function run(){
+  preview.srcdoc=codeEl.value;
+  state.code=codeEl.value; save();
+  setTimeout(fitPreview,60);
 }
-
-window.addEventListener('resize', fitPreview);
-
-document.getElementById('narrowBtn').addEventListener('click', function () {
-  VW = (VW === 1100) ? 420 : 1100;
-  this.textContent = (VW === 1100) ? '📱 窄屏预览' : '🖥 桌面预览';
+window.addEventListener('resize',fitPreview);
+document.getElementById('runBtn').addEventListener('click',run);
+document.getElementById('resetBtn').addEventListener('click',function(){ codeEl.value=STARTER; run(); });
+document.getElementById('narrowBtn').addEventListener('click',function(){
+  VW=(VW===1100)?420:1100;
+  this.textContent=(VW===1100)?'📱 窄屏预览':'🖥 桌面预览';
   fitPreview();
 });
-
-document.getElementById('resetAllBtn').addEventListener('click', function () {
-  if (!confirm('清空这道题的代码、提示记录和勾选？')) return;
-  localStorage.removeItem(KEY);
-  location.reload();
+document.getElementById('doneBtn').addEventListener('click',function(){
+  state.done=true; save(); tagDone.style.display='';
+  this.textContent='✓ 已完成'; this.disabled=true;
 });
-document.getElementById('runBtn').addEventListener('click', run);
-document.getElementById('resetBtn').addEventListener('click', function () {
-  codeEl.value = STARTER;
-  run();
+document.getElementById('resetAllBtn').addEventListener('click',function(){
+  if(!confirm('清空这道题的代码、提示记录和勾选？')) return;
+  localStorage.removeItem(KEY); location.reload();
 });
-document.getElementById('doneBtn').addEventListener('click', function () {
-  state.done = true;
-  tagDone.style.display = '';
-  save();
-  document.getElementById('doneBtn').textContent = '✓ 已完成';
-  document.getElementById('doneBtn').disabled = true;
-});
+function save(){ localStorage.setItem(KEY,JSON.stringify(state)); }
 
-function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+run(); setTimeout(fitPreview,150);
 
-/* 测试用：加 #hints 自动展开三层提示 */
-if (location.hash.indexOf('hints') >= 0 || location.hash.indexOf('ref') >= 0) {
-  state.hints = 3;
-  save();
-  renderHints();
-  if (location.hash.indexOf('ref') >= 0) {
-    setTimeout(function () {
-      var d = document.getElementById('refBox');
-      if (d) d.open = true;
-    }, 100);
-  }
+if(location.hash.indexOf('hints')>=0 || location.hash.indexOf('ref')>=0){
+  state.hints=HINTS.length; save(); renderHints();
+  if(location.hash.indexOf('ref')>=0) setTimeout(function(){
+    var d=document.getElementById('refBox'); if(d) d.open=true;
+  },100);
 }
-
-/* 首次自动运行一次 */
-run();
-setTimeout(fitPreview, 120);
+if(location.hash.indexOf('terms')>=0){
+  termBox.style.display='grid'; renderTerms(''); termBtn.textContent='收起';
+}
 </script>
 </body>
 </html>

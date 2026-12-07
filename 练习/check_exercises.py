@@ -80,7 +80,16 @@ def main():
         total_ok += ok
         total_fail += (not ok)
 
-        # 5) 判定答案必须与题目一致（针对填空型）
+        # 5) 提示层数够不够
+        need = req.get("hints_min")
+        if need:
+            n_hint = html.count("where:")
+            ok = n_hint >= need
+            print(f"    {'✓' if ok else '✗'} 提示层数：{n_hint}（要求 ≥{need}）")
+            total_ok += ok
+            total_fail += (not ok)
+
+        # 6) 判定答案必须与题目一致（针对填空型）
         for item in req.get("answer_must_be", []):
             ok = item in html
             print(f"    {'✓' if ok else '✗'} 判定答案：{item}")
