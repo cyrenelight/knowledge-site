@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习 · 用命令看虚拟机的网络</title>
+<style>
+  :root{
+    --bg:#fdfaf5;--panel:#fff;--panel2:#fbf6ef;--line:#f0e7db;
+    --text:#2f2a24;--soft:#5b5348;--muted:#a4947f;
+    --accent:#dd7a4e;--accent-soft:#fdf1e8;
+    --green:#4f9d63;--green-soft:#eff8f0;--amber:#c07a1e;--amber-soft:#fdf6e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 18px 70px}
+  .crumb{color:var(--muted);font-size:13px;margin-bottom:8px}
+  h1{font-size:24px;margin:0 0 8px}
+  .tags{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
+       background:var(--accent-soft);color:#a3623f;border:1px solid #f4d9c8}
+  .tag.lv{background:var(--green-soft);color:#3f7a4f;border-color:#d4e9db}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+        padding:18px;box-shadow:0 10px 30px rgba(120,90,50,.08);margin-bottom:16px}
+  .card h2{font-size:15px;margin:0 0 10px;display:flex;gap:7px;align-items:center}
+  .card h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .req{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;
+       padding:12px 14px;font-size:14px}
+  .req b{color:var(--accent)}
+
+  /* 终端 */
+  .term{background:#1e1b18;border-radius:12px;padding:0;overflow:hidden;
+        font:13px/1.7 Consolas,"Cascadia Mono",monospace}
+  .term-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#2a2622}
+  .term-bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .term-bar .r{background:#ff5f57}.term-bar .y{background:#febc2e}.term-bar .g{background:#28c840}
+  .term-bar span{margin-left:8px;color:#8a8078;font-size:12px}
+  .term-body{height:260px;overflow-y:auto;padding:12px 14px;color:#e8e2d9;white-space:pre-wrap}
+  .term-body .cmd{color:#8fd3a8}
+  .term-body .out{color:#cfc8bd}
+  .term-input{display:flex;gap:8px;padding:10px 14px;background:#241f1c;border-top:1px solid #33302b}
+  .term-input span{color:#8fd3a8;font-family:inherit}
+  .term-input input{flex:1;background:transparent;border:0;outline:none;
+                    color:#f0ebe3;font:inherit}
+
+  /* 答题 */
+  .answer{display:flex;gap:8px;margin-top:10px}
+  .answer input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+                background:var(--bg);font-size:14px;outline:none}
+  .answer input:focus{border-color:var(--accent)}
+  button{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+         padding:9px 16px;border-radius:10px;border:1px solid var(--line);
+         background:var(--panel);color:var(--text)}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:linear-gradient(135deg,#e2794f,#dd7a4e);border:0;color:#fff}
+  button.hint{background:var(--amber-soft);border-color:#f0e0bb;color:#8a5a12}
+  .res{margin-top:10px;font-size:14px;font-weight:700}
+  .res.ok{color:var(--green)}
+  .res.no{color:#c0504d}
+
+  .hint-item{background:var(--amber-soft);border:1px solid #f0e0bb;border-left:4px solid #e2b25c;
+             border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:14px;animation:pop .25s}
+  .hint-item .n{font-weight:800;color:#8a5a12;margin-right:6px}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .hint-empty{color:var(--muted);font-size:13px}
+  details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+  details summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;color:var(--soft)}
+  details pre{margin:0;padding:14px;overflow:auto;font:12.5px/1.7 Consolas,monospace;color:#4a4038}
+  .locked{color:var(--muted);font-size:13.5px;padding:11px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb">练习 / 虚拟机 / 第 1 题</div>
+  <h1>用命令查出开放的端口</h1>
+  <div class="tags">
+    <span class="tag lv">难度 2 / 5</span>
+    <span class="tag">命令模拟 · 不判代码只判答案</span>
+    <span class="tag">虚拟机 / Linux</span>
+    <span class="tag" id="tagDone" style="display:none;background:#e9f8f0;color:#2f7d52">✓ 已完成</span>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>任务</h2>
+    <div class="req">
+      下面是一台 Linux（Kali）的命令行。<br>
+      请用命令查出：<b>SSH 服务监听在哪个端口</b>，把端口号填进下面的框里。<br>
+      提示：先看服务有没有在跑，再看谁在听端口。
+    </div>
+    <div class="answer">
+      <input id="ans" placeholder="输入端口号，比如 80">
+      <button class="primary" id="check">提交答案</button>
+    </div>
+    <div class="res" id="res"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>终端（可以随便敲）</h2>
+    <div class="term">
+      <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>kali@kali:~</span></div>
+      <div class="term-body" id="termBody"></div>
+      <div class="term-input"><span>$</span><input id="termIn" placeholder="试试：help / ip a / ss -tlnp" autocomplete="off"></div>
+    </div>
+    <div style="margin-top:10px;color:var(--muted);font-size:12.5px">
+      可用命令：help、ip a、ss -tlnp、systemctl status ssh、whoami、clear
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>提示（点一次开一层）</h2>
+    <button class="hint" id="hintBtn">💡 提示 1 / 3</button>
+    <div id="hintList" style="margin-top:12px">
+      <div class="hint-empty">先自己敲敲看，卡住再点。</div>
+    </div>
+    <div id="refWrap" style="margin-top:8px">
+      <div class="locked" id="refLock">🔒 看完 3 层提示后，可以看标准做法</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== 预置的"假系统" ====== */
+var OUTPUTS = {
+  'help': '可用命令：\n  ip a              看网卡和 IP\n  ss -tlnp          看谁在监听端口\n  systemctl status ssh   看 ssh 服务状态\n  whoami            我是谁\n  clear             清屏',
+  'ip a': '1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536\n    inet 127.0.0.1/8 scope host lo\n2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500\n    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0',
+  'ss -tlnp': 'State  Recv-Q Send-Q Local Address:Port  Process\nLISTEN 0      128    0.0.0.0:22          users:(("sshd",pid=812,fd=3))\nLISTEN 0      128    127.0.0.1:631       users:(("cupsd",pid=901,fd=7))',
+  'systemctl status ssh': '● ssh.service - OpenBSD Secure Shell server\n     Loaded: loaded (/lib/systemd/system/ssh.service; enabled)\n     Active: active (running) since Mon 2026-12-07 08:12:03 CST\n   Main PID: 812 (sshd)',
+  'whoami': 'kali'
+};
+
+var HINTS = [
+  '第 1 层 · 方向：端口是"谁在听"。所以要找一个能列出「本机监听状态」的命令，而不是看网卡。',
+  '第 2 层 · 命令：<code>ss -tlnp</code> 是 Linux 上最常用的一个——t 看 TCP，l 只看监听，n 显示端口号，p 显示进程。',
+  '第 3 层 · 关键：运行 <code>ss -tlnp</code> 后，找 <code>Local Address:Port</code> 那一列，找到带 <code>sshd</code> 的那行，冒号后面就是端口。'
+];
+
+var REF = `在 Kali 里查端口的标准做法：
+
+  ss -tlnp
+
+输出里找 sshd 那行：
+
+  LISTEN 0 128 0.0.0.0:22  users:(("sshd",pid=812))
+
+—— 冒号后面的 22 就是端口。
+
+补充：22 是 SSH 的默认端口，能看到它说明 ssh 服务在跑。`;
+
+/* ====== 状态 ====== */
+var KEY='demo-vm-01';
+var st=JSON.parse(localStorage.getItem(KEY)||'{}');
+st.hints=st.hints||0; st.done=!!st.done;
+
+var body=document.getElementById('termBody');
+var input=document.getElementById('termIn');
+var ansEl=document.getElementById('ans');
+var resEl=document.getElementById('res');
+var hintBtn=document.getElementById('hintBtn');
+var hintList=document.getElementById('hintList');
+var refWrap=document.getElementById('refWrap');
+var refLock=document.getElementById('refLock');
+var tagDone=document.getElementById('tagDone');
+
+function print(cls, text){
+  var d=document.createElement('div');
+  d.className=cls;
+  d.textContent=text;
+  body.appendChild(d);
+  body.scrollTop=body.scrollHeight;
+}
+
+print('out','欢迎来到模拟终端。输入 help 看可用命令。');
+
+input.addEventListener('keydown',function(e){
+  if(e.key!=='Enter') return;
+  var cmd=input.value.trim();
+  if(!cmd) return;
+  input.value='';
+  print('cmd','$ '+cmd);
+  var key=cmd.toLowerCase().replace(/\s+/g,' ');
+  if(key==='clear'){ body.innerHTML=''; return; }
+  if(OUTPUTS[key]!==undefined){ print('out',OUTPUTS[key]); return; }
+  print('out','bash: '+cmd+': command not found（这是模拟终端，只认 help 里的命令）');
+});
+
+document.getElementById('check').addEventListener('click',function(){
+  var v=ansEl.value.trim();
+  if(v==='22'){
+    resEl.className='res ok';
+    resEl.textContent='✓ 对了，是 22。SSH 默认端口，sshd 进程在听它。';
+    st.done=true; localStorage.setItem(KEY,JSON.stringify(st));
+    tagDone.style.display='';
+  } else if(!v){
+    resEl.className='res no'; resEl.textContent='先敲命令查一下，再填答案。';
+  } else {
+    resEl.className='res no';
+    resEl.textContent='不对。再跑一次 ss -tlnp，看「Local Address:Port」那列。';
+  }
+});
+
+function renderHints(){
+  hintList.innerHTML='';
+  if(!st.hints){ hintList.innerHTML='<div class="hint-empty">先自己敲敲看，卡住再点。</div>';
+    hintBtn.textContent='💡 提示 1 / 3'; }
+  else {
+    for(var i=0;i<st.hints;i++){
+      var d=document.createElement('div'); d.className='hint-item';
+      d.innerHTML='<span class="n">'+(i+1)+'</span>'+HINTS[i];
+      hintList.appendChild(d);
+    }
+    if(st.hints<3) hintBtn.textContent='💡 再看一层（'+(st.hints+1)+' / 3）';
+    else { hintBtn.textContent='💡 提示已全部展开'; hintBtn.disabled=true; }
+  }
+  if(st.hints>=3 && !document.getElementById('refBox')){
+    refLock.textContent='⚠ 标准做法如下，先自己试过再看更有用。';
+    var det=document.createElement('details'); det.id='refBox';
+    det.innerHTML='<summary>看标准做法</summary><pre>'+REF.replace(/</g,'&lt;')+'</pre>';
+    refWrap.appendChild(det);
+  }
+}
+renderHints();
+
+hintBtn.addEventListener('click',function(){
+  if(st.hints>=3) return;
+  st.hints++; localStorage.setItem(KEY,JSON.stringify(st));
+  renderHints();
+});
+
+if(st.done) tagDone.style.display='';
+if(location.hash.indexOf('hints')>=0){ st.hints=3; localStorage.setItem(KEY,JSON.stringify(st)); renderHints(); }
+</script>
+</body>
+</html>
