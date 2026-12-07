@@ -17,6 +17,7 @@ ASSETS = BASE / "assets"
 CATALOG = [
     ("computer", "💻 计算机", [
         ("tiku", "题库", "📚", "按科目和主题刷题，由易到难", ["tiku"]),
+        ("me", "关于我", "🙋", "作品集、技能、项目经历", ["start"]),
         ("byox", "自己造", "🛠", "从零实现你天天在用的东西", ["byox"]),
         ("basic", "计算机基础", "🧮", "从零开始的计算机常识", ["basic", "system"]),
         ("py", "Python 课程", "🐍", "九课，从装环境到写程序", ["pycourse"]),
@@ -93,6 +94,7 @@ GROUPS = [
 
 # (文件名, 组, 标题, 摘要)
 PAGES = [
+    ("00-portfolio", "start", "作品集", "我做的项目、技术栈和踩过的坑"),
     ("02-os", "basic", "操作系统是什么", "Windows、Linux、Ubuntu 到底谁是谁"),
     ("03-linux", "basic", "Linux 与发行版", "为什么 Linux 有几百个版本"),
     ("04-vm", "basic", "虚拟机与快照", "装一台可以随便炸的电脑"),
