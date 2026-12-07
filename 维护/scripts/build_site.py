@@ -231,7 +231,7 @@ PAGES = [
     ("route08-acl", "routecourse", "第 8 课：ACL", "标准/扩展、反掩码、顺序与方向"),
     ("route09-nat", "routecourse", "第 9 课：NAT 与 DHCP", "DORA、PAT、端口映射"),
     ("route10-lab", "routecourse", "第 10 课：综合实验", "VLAN+路由+NAT+ACL+DHCP 全套"),
-    ("tiku00", "tiku", "题库总览", "10 科 239 题，按主题分组，由易到难"),
+    ("tiku00", "tiku", "题库总览", "10 科 364 题，按主题分组，由易到难"),
     ("byox00", "byox", "自己造一个", "50+ 个从零实现的项目教程"),
     ("byox01", "byox", "值得先学的 10 条", "挑出真正能长本事的项目，附学习顺序"),
     ("17-network", "net", "网络基础", "OSI、IP、子网，考试必考"),
@@ -1003,7 +1003,7 @@ def build():
 
       <div class="hero">
         <h1>计算机与生活，随手可查</h1>
-        <p>321 个知识点，分「计算机」和「生活」两大部分——急救、看病、心理、理财、居家，遇到问题先来这里翻一翻。</p>
+        <p>331 个知识点，分「计算机」和「生活」两大部分——急救、看病、心理、理财、居家，遇到问题先来这里翻一翻。</p>
         <div class="meta">
           <span class="pill">{len(PAGES)} 个知识点</span>
           <span class="pill">面向零基础</span>
