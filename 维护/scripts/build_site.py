@@ -17,6 +17,7 @@ ASSETS = BASE / "assets"
 CATALOG = [
     ("computer", "💻 计算机", [
         ("tiku", "题库", "📚", "按科目和主题刷题，由易到难", ["tiku"]),
+        ("byox", "自己造", "🛠", "从零实现你天天在用的东西", ["byox"]),
         ("basic", "计算机基础", "🧮", "从零开始的计算机常识", ["basic", "system"]),
         ("py", "Python 课程", "🐍", "九课，从装环境到写程序", ["pycourse"]),
         ("vuec", "Vue 课程", "💚", "十课，从网页开始", ["vuecourse"]),
@@ -53,6 +54,7 @@ CATALOG = [
 COURSE_GROUPS = {"pycourse", "vuecourse", "routecourse", "linuxcourse", "dbcourse", "gitcourse"}
 
 GROUPS = [
+    ("byox", "自己造"),
     ("tiku", "题库"),
     ("start", "开始"),
     ("basic", "计算机基础"),
@@ -228,6 +230,7 @@ PAGES = [
     ("route09-nat", "routecourse", "第 9 课：NAT 与 DHCP", "DORA、PAT、端口映射"),
     ("route10-lab", "routecourse", "第 10 课：综合实验", "VLAN+路由+NAT+ACL+DHCP 全套"),
     ("tiku00", "tiku", "题库总览", "10 科 239 题，按主题分组，由易到难"),
+    ("byox00", "byox", "自己造一个", "50+ 个从零实现的项目教程"),
     ("17-network", "net", "网络基础", "OSI、IP、子网，考试必考"),
     ("18-vlan", "net", "交换机与 VLAN", "把一个交换机切成多个网"),
     ("19-route", "net", "路由基础", "路由器怎么知道往哪走"),
