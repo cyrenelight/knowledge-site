@@ -11,7 +11,8 @@ for f in list(BASE.glob("*.html")) + list((BASE / "pages").glob("*.html")):
         if href.startswith(("http", "#", "mailto")):
             continue
         count += 1
-        target = (f.parent / href).resolve()
+        href_path = href.split("?")[0].split("#")[0]
+        target = (f.parent / href_path).resolve()
         if not target.exists():
             bad.append((f.name, href))
 

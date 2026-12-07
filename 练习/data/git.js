@@ -60,7 +60,10 @@ window.EXERCISES['git'] = {
      "what": "看当前有哪些改动。",
      "use": "最常用命令"
     }
-   ]
+   ],
+   "topic": "基础操作",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "git-02",
@@ -119,7 +122,10 @@ window.EXERCISES['git'] = {
      "what": "准备提交的内容。",
      "use": "git add 进去"
     }
-   ]
+   ],
+   "topic": "基础操作",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "git-03",
@@ -179,7 +185,10 @@ window.EXERCISES['git'] = {
      "what": "你正在编辑的文件。",
      "use": "改动发生的地方"
     }
-   ]
+   ],
+   "topic": "基础操作",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "git-04",
@@ -239,7 +248,10 @@ window.EXERCISES['git'] = {
      "what": "每次提交的唯一 ID。",
      "use": "回滚时用"
     }
-   ]
+   ],
+   "topic": "基础操作",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "git-05",
@@ -299,7 +311,10 @@ window.EXERCISES['git'] = {
      "what": "git log 用分页显示。",
      "use": "按 q 退出"
     }
-   ]
+   ],
+   "topic": "基础操作",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "git-06",
@@ -359,7 +374,10 @@ window.EXERCISES['git'] = {
      "what": "看暂存区里的改动。",
      "use": "提交前确认"
     }
-   ]
+   ],
+   "topic": "对比与撤销",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "git-07",
@@ -419,7 +437,10 @@ window.EXERCISES['git'] = {
      "what": "从暂存区撤回。",
      "use": "add 错了"
     }
-   ]
+   ],
+   "topic": "对比与撤销",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "git-08",
@@ -481,7 +502,10 @@ window.EXERCISES['git'] = {
      "what": "把两条历史合到一起。",
      "use": "pull 的第二步"
     }
-   ]
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "git-09",
@@ -543,7 +567,10 @@ window.EXERCISES['git'] = {
      "what": "把分支并回主线。",
      "use": "功能完成后"
     }
-   ]
+   ],
+   "topic": "分支",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "git-10",
@@ -603,7 +630,10 @@ window.EXERCISES['git'] = {
      "what": "列出所有本地分支。",
      "use": "确认在哪条线"
     }
-   ]
+   ],
+   "topic": "分支",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "git-11",
@@ -662,7 +692,10 @@ window.EXERCISES['git'] = {
      "what": "你现在所在的分支。",
      "use": "merge 的方向"
     }
-   ]
+   ],
+   "topic": "分支",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "git-12",
@@ -724,7 +757,10 @@ window.EXERCISES['git'] = {
      "what": "把本地提交传到远程。",
      "use": "发布代码"
     }
-   ]
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "git-13",
@@ -785,7 +821,10 @@ window.EXERCISES['git'] = {
      "what": "远程有你没有的提交。",
      "use": "先 pull"
     }
-   ]
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "git-14",
@@ -844,7 +883,10 @@ window.EXERCISES['git'] = {
      "what": "决定放哪个文件夹。",
      "use": "自定义位置"
     }
-   ]
+   ],
+   "topic": "远程与克隆",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "git-15",
@@ -906,7 +948,10 @@ window.EXERCISES['git'] = {
      "what": "从索引里移除但保留本地文件。",
      "use": "已误提交时"
     }
-   ]
+   ],
+   "topic": "协作规范",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "git-16",
@@ -972,7 +1017,10 @@ window.EXERCISES['git'] = {
      "what": "HEAD~2 是上两个。",
      "use": "指定回退几个"
     }
-   ]
+   ],
+   "topic": "对比与撤销",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "git-17",
@@ -1034,7 +1082,10 @@ window.EXERCISES['git'] = {
      "what": "commit id 会变。",
      "use": "已推送分支慎用"
     }
-   ]
+   ],
+   "topic": "分支",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "git-18",
@@ -1095,7 +1146,10 @@ window.EXERCISES['git'] = {
      "what": "跨重命名追历史。",
      "use": "文件改过名"
     }
-   ]
+   ],
+   "topic": "协作规范",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "git-19",
@@ -1157,7 +1211,10 @@ window.EXERCISES['git'] = {
      "what": "撤销某次提交。",
      "use": "小提交才好回滚"
     }
-   ]
+   ],
+   "topic": "协作规范",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "git-20",
@@ -1219,7 +1276,10 @@ window.EXERCISES['git'] = {
      "what": "多人共用的分支。",
      "use": "只合并不重写"
     }
-   ]
+   ],
+   "topic": "协作规范",
+   "topicKey": "t-4",
+   "group": "t-4"
   }
  ]
 };

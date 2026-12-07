@@ -63,7 +63,10 @@ window.EXERCISES['crawl'] = {
      "what": "从 HTML 里提取数据。",
      "use": "第二步"
     }
-   ]
+   ],
+   "topic": "入门与规则",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "cr-02",
@@ -125,7 +128,10 @@ window.EXERCISES['crawl'] = {
      "what": "建议的抓取间隔。",
      "use": "别把网站拖垮"
     }
-   ]
+   ],
+   "topic": "入门与规则",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "cr-03",
@@ -186,7 +192,10 @@ window.EXERCISES['crawl'] = {
      "what": "200 成功、404 不存在。",
      "use": "判断是否成功"
     }
-   ]
+   ],
+   "topic": "请求与状态码",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "cr-04",
@@ -248,7 +257,10 @@ window.EXERCISES['crawl'] = {
      "what": "服务器不让访问。",
      "use": "检查 UA"
     }
-   ]
+   ],
+   "topic": "请求与状态码",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "cr-05",
@@ -310,7 +322,10 @@ window.EXERCISES['crawl'] = {
      "what": "服务器拒绝访问。",
      "use": "检查 UA"
     }
-   ]
+   ],
+   "topic": "请求与状态码",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "cr-06",
@@ -371,7 +386,10 @@ window.EXERCISES['crawl'] = {
      "what": "高性能 HTML/XML 解析库。",
      "use": "配合 XPath"
     }
-   ]
+   ],
+   "topic": "解析提取",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "cr-07",
@@ -433,7 +451,10 @@ window.EXERCISES['crawl'] = {
      "what": "不固定的等待时间。",
      "use": "更像真人"
     }
-   ]
+   ],
+   "topic": "综合",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "cr-08",
@@ -493,7 +514,10 @@ window.EXERCISES['crawl'] = {
      "what": "标准库写 CSV。",
      "use": "避免手拼逗号"
     }
-   ]
+   ],
+   "topic": "保存与翻页",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "cr-09",
@@ -555,7 +579,10 @@ window.EXERCISES['crawl'] = {
      "what": "人机验证。",
      "use": "别硬破"
     }
-   ]
+   ],
+   "topic": "入门与规则",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "cr-10",
@@ -617,7 +644,10 @@ window.EXERCISES['crawl'] = {
      "what": "用程序控制浏览器。",
      "use": "接口有签名时"
     }
-   ]
+   ],
+   "topic": "动态页面",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "cr-11",
@@ -677,7 +707,10 @@ window.EXERCISES['crawl'] = {
      "what": "把域名和路径合成完整地址。",
      "use": "补全链接"
     }
-   ]
+   ],
+   "topic": "解析提取",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "cr-12",
@@ -739,7 +772,10 @@ window.EXERCISES['crawl'] = {
      "what": "能识别到具体人的信息。",
      "use": "敏感，慎碰"
     }
-   ]
+   ],
+   "topic": "入门与规则",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "cr-13",
@@ -799,7 +835,10 @@ window.EXERCISES['crawl'] = {
      "what": "把变量插进字符串。",
      "use": "拼 URL"
     }
-   ]
+   ],
+   "topic": "保存与翻页",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "cr-14",
@@ -861,7 +900,10 @@ window.EXERCISES['crawl'] = {
      "what": "省空间的存在判断结构。",
      "use": "超大规模去重"
     }
-   ]
+   ],
+   "topic": "动态页面",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "cr-15",
@@ -921,7 +963,10 @@ window.EXERCISES['crawl'] = {
      "what": "重试间隔逐次加长。",
      "use": "减轻对方压力"
     }
-   ]
+   ],
+   "topic": "请求与状态码",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "cr-16",
@@ -983,7 +1028,10 @@ window.EXERCISES['crawl'] = {
      "what": "用 lxml 当解析后端。",
      "use": "兼顾易用与速度"
     }
-   ]
+   ],
+   "topic": "解析提取",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "cr-17",
@@ -1043,7 +1091,10 @@ window.EXERCISES['crawl'] = {
      "what": "一行生成新列表。",
      "use": "批量转换"
     }
-   ]
+   ],
+   "topic": "解析提取",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "cr-18",
@@ -1105,7 +1156,10 @@ window.EXERCISES['crawl'] = {
      "what": "不固定间隔。",
      "use": "降低特征"
     }
-   ]
+   ],
+   "topic": "入门与规则",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "cr-19",
@@ -1165,7 +1219,10 @@ window.EXERCISES['crawl'] = {
      "what": "保留中文字符。",
      "use": "可读输出"
     }
-   ]
+   ],
+   "topic": "保存与翻页",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "cr-20",
@@ -1227,7 +1284,10 @@ window.EXERCISES['crawl'] = {
      "what": "控制请求频率。",
      "use": "贯穿全程"
     }
-   ]
+   ],
+   "topic": "综合",
+   "topicKey": "t-5",
+   "group": "t-5"
   }
  ]
 };

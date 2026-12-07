@@ -64,7 +64,10 @@ window.EXERCISES['linux'] = {
      "what": "显示权限、大小、时间。",
      "use": "看详情"
     }
-   ]
+   ],
+   "topic": "文件与目录",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "lx-02",
@@ -123,7 +126,10 @@ window.EXERCISES['linux'] = {
      "what": "当前用户的家目录。",
      "use": "cd ~"
     }
-   ]
+   ],
+   "topic": "文件与目录",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "lx-03",
@@ -182,7 +188,10 @@ window.EXERCISES['linux'] = {
      "what": "你当前所在的目录，相对路径以它为基准。",
      "use": "pwd 打印的就是它"
     }
-   ]
+   ],
+   "topic": "文件与目录",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "lx-04",
@@ -243,7 +252,10 @@ window.EXERCISES['linux'] = {
      "what": "显示开头若干行。",
      "use": "看日志开头"
     }
-   ]
+   ],
+   "topic": "文件与目录",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "lx-05",
@@ -311,7 +323,10 @@ window.EXERCISES['linux'] = {
      "what": "rwxr-xr-x 的八进制写法。",
      "use": "chmod 755"
     }
-   ]
+   ],
+   "topic": "权限",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "lx-06",
@@ -372,7 +387,10 @@ window.EXERCISES['linux'] = {
      "what": "权限的数字写法。",
      "use": "常用组合"
     }
-   ]
+   ],
+   "topic": "权限",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "lx-07",
@@ -433,7 +451,10 @@ window.EXERCISES['linux'] = {
      "what": "每个进程的唯一编号。",
      "use": "杀进程时用"
     }
-   ]
+   ],
+   "topic": "进程",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "lx-08",
@@ -493,7 +514,10 @@ window.EXERCISES['linux'] = {
      "what": "请求退出，默认。",
      "use": "优先用"
     }
-   ]
+   ],
+   "topic": "进程",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "lx-09",
@@ -554,7 +578,10 @@ window.EXERCISES['linux'] = {
      "what": "连子目录一起搜。",
      "use": "搜整个项目"
     }
-   ]
+   ],
+   "topic": "文本处理",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "lx-10",
@@ -613,7 +640,10 @@ window.EXERCISES['linux'] = {
      "what": "处理目录及其内容。",
      "use": "cp -r"
     }
-   ]
+   ],
+   "topic": "文件与目录",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "lx-11",
@@ -675,7 +705,10 @@ window.EXERCISES['linux'] = {
      "what": "文件数据在磁盘上的记录。",
      "use": "理解硬链接"
     }
-   ]
+   ],
+   "topic": "链接与查找",
+   "topicKey": "t-6",
+   "group": "t-6"
   },
   {
    "id": "lx-12",
@@ -734,7 +767,10 @@ window.EXERCISES['linux'] = {
      "what": "用 GB/MB 显示。",
      "use": "更好读"
     }
-   ]
+   ],
+   "topic": "磁盘与打包",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "lx-13",
@@ -796,7 +832,10 @@ window.EXERCISES['linux'] = {
      "what": "传统工具，可能未安装。",
      "use": "兼容旧教程"
     }
-   ]
+   ],
+   "topic": "网络命令",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "lx-14",
@@ -857,7 +896,10 @@ window.EXERCISES['linux'] = {
      "what": "设置开机自动启动。",
      "use": "长期运行的服务"
     }
-   ]
+   ],
+   "topic": "网络命令",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "lx-15",
@@ -919,7 +961,10 @@ window.EXERCISES['linux'] = {
      "what": "只在必要时提升权限。",
      "use": "安全习惯"
     }
-   ]
+   ],
+   "topic": "权限",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "lx-16",
@@ -980,7 +1025,10 @@ window.EXERCISES['linux'] = {
      "what": "把标准错误丢掉。",
      "use": "避免刷屏"
     }
-   ]
+   ],
+   "topic": "链接与查找",
+   "topicKey": "t-6",
+   "group": "t-6"
   },
   {
    "id": "lx-17",
@@ -1039,7 +1087,10 @@ window.EXERCISES['linux'] = {
      "what": "把输出传给下一个命令。",
      "use": "grep 过滤"
     }
-   ]
+   ],
+   "topic": "文本处理",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "lx-18",
@@ -1100,7 +1151,10 @@ window.EXERCISES['linux'] = {
      "what": "创建/gzip/文件名。",
      "use": "记住组合"
     }
-   ]
+   ],
+   "topic": "磁盘与打包",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "lx-19",
@@ -1162,7 +1216,10 @@ window.EXERCISES['linux'] = {
      "what": "可以串很多个。",
      "use": "一次处理完"
     }
-   ]
+   ],
+   "topic": "管道与重定向",
+   "topicKey": "t-7",
+   "group": "t-7"
   },
   {
    "id": "lx-20",
@@ -1224,7 +1281,10 @@ window.EXERCISES['linux'] = {
      "what": "按第 3 列数字降序。",
      "use": "手工排序"
     }
-   ]
+   ],
+   "topic": "进程",
+   "topicKey": "t-2",
+   "group": "t-2"
   }
  ]
 };

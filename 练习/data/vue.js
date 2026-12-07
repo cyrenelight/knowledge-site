@@ -69,7 +69,10 @@ window.EXERCISES['vue'] = {
      "line": "第 20 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "模板与插值",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "vue-02",
@@ -137,7 +140,10 @@ window.EXERCISES['vue'] = {
      "line": "第 20 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "模板与插值",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "vue-03",
@@ -205,7 +211,10 @@ window.EXERCISES['vue'] = {
      "line": "第 20 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "条件与列表",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "vue-04",
@@ -267,7 +276,10 @@ window.EXERCISES['vue'] = {
      "what": "页面元素树。",
      "use": "判断元素在不在"
     }
-   ]
+   ],
+   "topic": "条件与列表",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "vue-05",
@@ -335,7 +347,10 @@ window.EXERCISES['vue'] = {
      "line": "第 22 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "条件与列表",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "vue-06",
@@ -403,7 +418,10 @@ window.EXERCISES['vue'] = {
      "line": "第 22 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "条件与列表",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "vue-07",
@@ -471,7 +489,10 @@ window.EXERCISES['vue'] = {
      "line": "第 21 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "事件与表单",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "vue-08",
@@ -539,7 +560,10 @@ window.EXERCISES['vue'] = {
      "line": "第 21 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "事件与表单",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "vue-09",
@@ -607,7 +631,10 @@ window.EXERCISES['vue'] = {
      "line": "第 21 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "计算属性",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "vue-10",
@@ -669,7 +696,10 @@ window.EXERCISES['vue'] = {
      "what": "每次调用都执行的函数。",
      "use": "需要参数时用"
     }
-   ]
+   ],
+   "topic": "计算属性",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "vue-11",
@@ -742,7 +772,10 @@ window.EXERCISES['vue'] = {
      "line": "第 25 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "综合",
+   "topicKey": "t-7",
+   "group": "t-7"
   },
   {
    "id": "vue-12",
@@ -810,7 +843,10 @@ window.EXERCISES['vue'] = {
      "line": "第 21 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "样式绑定",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "vue-13",
@@ -878,7 +914,10 @@ window.EXERCISES['vue'] = {
      "line": "第 20 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "样式绑定",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "vue-14",
@@ -946,7 +985,10 @@ window.EXERCISES['vue'] = {
      "line": "第 24 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "样式绑定",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "vue-15",
@@ -1019,7 +1061,10 @@ window.EXERCISES['vue'] = {
      "line": "第 24 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "计算属性",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "vue-16",
@@ -1087,7 +1132,10 @@ window.EXERCISES['vue'] = {
      "line": "第 20 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "组件",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "vue-17",
@@ -1155,7 +1203,10 @@ window.EXERCISES['vue'] = {
      "line": "第 23 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "组件",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "vue-18",
@@ -1228,7 +1279,10 @@ window.EXERCISES['vue'] = {
      "line": "第 26 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "组件",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "vue-19",
@@ -1290,7 +1344,10 @@ window.EXERCISES['vue'] = {
      "what": "增删后下标变化，可能对应错。",
      "use": "尽量避免"
     }
-   ]
+   ],
+   "topic": "列表与 key",
+   "topicKey": "t-6",
+   "group": "t-6"
   },
   {
    "id": "vue-20",
@@ -1385,7 +1442,10 @@ window.EXERCISES['vue'] = {
      "line": "第 31 行",
      "what": "计算属性写在这里"
     }
-   ]
+   ],
+   "topic": "综合",
+   "topicKey": "t-7",
+   "group": "t-7"
   }
  ]
 };

@@ -64,7 +64,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与输出",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "js-02",
@@ -138,7 +141,10 @@ window.EXERCISES['js'] = {
      "line": "第 17 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "基础与输出",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "js-03",
@@ -206,7 +212,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "基础与输出",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "js-04",
@@ -274,7 +283,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "基础与输出",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "js-05",
@@ -342,7 +354,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "数组操作",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "js-06",
@@ -416,7 +431,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "数组操作",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "js-07",
@@ -484,7 +502,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "函数与对象",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "js-08",
@@ -552,7 +573,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "函数与对象",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "js-09",
@@ -620,7 +644,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "数组操作",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "js-10",
@@ -688,7 +715,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "数组操作",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "js-11",
@@ -751,7 +781,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "DOM 与事件",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "js-12",
@@ -819,7 +852,10 @@ window.EXERCISES['js'] = {
      "line": "第 21 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "DOM 与事件",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "js-13",
@@ -887,7 +923,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "DOM 与事件",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "js-14",
@@ -950,7 +989,10 @@ window.EXERCISES['js'] = {
      "line": "第 17 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "DOM 与事件",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "js-15",
@@ -1018,7 +1060,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "数组操作",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "js-16",
@@ -1080,7 +1125,10 @@ window.EXERCISES['js'] = {
      "what": "方法算完交回来的东西。",
      "use": "不改变原变量"
     }
-   ]
+   ],
+   "topic": "字符串与类型",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "js-17",
@@ -1143,7 +1191,10 @@ window.EXERCISES['js'] = {
      "line": "第 16 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "异步与存储",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "js-18",
@@ -1222,7 +1273,10 @@ window.EXERCISES['js'] = {
      "line": "第 17 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "异步与存储",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "js-19",
@@ -1284,7 +1338,10 @@ window.EXERCISES['js'] = {
      "what": "JS 自动把值转成别的类型。",
      "use": "== 的坑来源"
     }
-   ]
+   ],
+   "topic": "字符串与类型",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "js-20",
@@ -1374,7 +1431,10 @@ window.EXERCISES['js'] = {
      "line": "第 18 行",
      "what": "数据定义在这一行"
     }
-   ]
+   ],
+   "topic": "综合",
+   "topicKey": "t-6",
+   "group": "t-6"
   }
  ]
 };

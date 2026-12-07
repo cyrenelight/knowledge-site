@@ -64,7 +64,10 @@ window.EXERCISES['py'] = {
      "line": "第 1 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "打印与变量",
+   "topicKey": "py01",
+   "group": "py01"
   },
   {
    "id": "py-02",
@@ -127,7 +130,10 @@ window.EXERCISES['py'] = {
      "line": "第 4 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "打印与变量",
+   "topicKey": "py01",
+   "group": "py01"
   },
   {
    "id": "py-03",
@@ -190,7 +196,10 @@ window.EXERCISES['py'] = {
      "line": "第 6 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-04",
@@ -259,7 +268,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-05",
@@ -322,7 +334,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05",
+   "group": "py05"
   },
   {
    "id": "py-06",
@@ -385,7 +400,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05",
+   "group": "py05"
   },
   {
    "id": "py-07",
@@ -448,7 +466,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-08",
@@ -511,7 +532,10 @@ window.EXERCISES['py'] = {
      "line": "第 1 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "函数",
+   "topicKey": "py04",
+   "group": "py04"
   },
   {
    "id": "py-09",
@@ -574,7 +598,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05",
+   "group": "py05"
   },
   {
    "id": "py-10",
@@ -637,7 +664,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05",
+   "group": "py05"
   },
   {
    "id": "py-11",
@@ -700,7 +730,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-12",
@@ -763,7 +796,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-13",
@@ -826,7 +862,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-14",
@@ -889,7 +928,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-15",
@@ -958,7 +1000,10 @@ window.EXERCISES['py'] = {
      "line": "第 1 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "函数",
+   "topicKey": "py04",
+   "group": "py04"
   },
   {
    "id": "py-16",
@@ -1020,7 +1065,10 @@ window.EXERCISES['py'] = {
      "what": "没有 return 时函数返回它。",
      "use": "常见坑"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-17",
@@ -1083,7 +1131,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-18",
@@ -1152,7 +1203,10 @@ window.EXERCISES['py'] = {
      "line": "第 3 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-19",
@@ -1226,7 +1280,10 @@ window.EXERCISES['py'] = {
      "line": "第 7 行",
      "what": "从这行附近开始补代码"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py-20",
@@ -1305,7 +1362,10 @@ window.EXERCISES['py'] = {
      "line": "第 2 行",
      "what": "挂载到页面"
     }
-   ]
+   ],
+   "topic": "基础与综合",
+   "topicKey": "py00",
+   "group": "py00"
   },
   {
    "id": "py01-01",
@@ -1362,7 +1422,9 @@ window.EXERCISES['py'] = {
      "what": "print 默认一行结束换行。",
      "use": "三个 print 三行"
     }
-   ]
+   ],
+   "topic": "打印与变量",
+   "topicKey": "py01"
   },
   {
    "id": "py01-02",
@@ -1419,7 +1481,9 @@ window.EXERCISES['py'] = {
      "what": "字符串里直接插变量。",
      "use": "另一种写法"
     }
-   ]
+   ],
+   "topic": "打印与变量",
+   "topicKey": "py01"
   },
   {
    "id": "py01-03",
@@ -1476,7 +1540,9 @@ window.EXERCISES['py'] = {
      "what": "Python 会指出哪一行出问题。",
      "use": "从那一行往上找"
     }
-   ]
+   ],
+   "topic": "打印与变量",
+   "topicKey": "py01"
   },
   {
    "id": "py02-01",
@@ -1533,7 +1599,9 @@ window.EXERCISES['py'] = {
      "what": "插值又算又拼。",
      "use": "一步到位"
     }
-   ]
+   ],
+   "topic": "数据类型",
+   "topicKey": "py02"
   },
   {
    "id": "py02-02",
@@ -1590,7 +1658,9 @@ window.EXERCISES['py'] = {
      "what": "保留指定小数位。",
      "use": "商保留两位"
     }
-   ]
+   ],
+   "topic": "数据类型",
+   "topicKey": "py02"
   },
   {
    "id": "py02-03",
@@ -1647,7 +1717,9 @@ window.EXERCISES['py'] = {
      "what": "题目给的近似值。",
      "use": "算面积"
     }
-   ]
+   ],
+   "topic": "数据类型",
+   "topicKey": "py02"
   },
   {
    "id": "py02-04",
@@ -1704,7 +1776,9 @@ window.EXERCISES['py'] = {
      "what": "先移一位再取末位。",
      "use": "取十位"
     }
-   ]
+   ],
+   "topic": "数据类型",
+   "topicKey": "py02"
   },
   {
    "id": "py03-01",
@@ -1761,7 +1835,9 @@ window.EXERCISES['py'] = {
      "what": "表示代码属于哪个分支。",
      "use": "别漏"
     }
-   ]
+   ],
+   "topic": "条件与循环",
+   "topicKey": "py03"
   },
   {
    "id": "py03-02",
@@ -1818,7 +1894,9 @@ window.EXERCISES['py'] = {
      "what": "嵌套关系靠缩进表达。",
      "use": "别写平"
     }
-   ]
+   ],
+   "topic": "条件与循环",
+   "topicKey": "py03"
   },
   {
    "id": "py03-03",
@@ -1875,7 +1953,9 @@ window.EXERCISES['py'] = {
      "what": "立刻结束循环。",
      "use": "找到因数就停"
     }
-   ]
+   ],
+   "topic": "条件与循环",
+   "topicKey": "py03"
   },
   {
    "id": "py03-04",
@@ -1932,7 +2012,9 @@ window.EXERCISES['py'] = {
      "what": "猜对就结束。",
      "use": "别继续猜"
     }
-   ]
+   ],
+   "topic": "条件与循环",
+   "topicKey": "py03"
   },
   {
    "id": "py03-05",
@@ -1989,7 +2071,9 @@ window.EXERCISES['py'] = {
      "what": "1 到 100。",
      "use": "含头不含尾"
     }
-   ]
+   ],
+   "topic": "条件与循环",
+   "topicKey": "py03"
   },
   {
    "id": "py04-01",
@@ -2046,7 +2130,9 @@ window.EXERCISES['py'] = {
      "what": "交回结果。",
      "use": "最大值"
     }
-   ]
+   ],
+   "topic": "函数",
+   "topicKey": "py04"
   },
   {
    "id": "py04-02",
@@ -2103,7 +2189,9 @@ window.EXERCISES['py'] = {
      "what": "逐字符处理。",
      "use": "统计"
     }
-   ]
+   ],
+   "topic": "函数",
+   "topicKey": "py04"
   },
   {
    "id": "py04-03",
@@ -2160,7 +2248,9 @@ window.EXERCISES['py'] = {
      "what": "1 到 20。",
      "use": "含头不含尾"
     }
-   ]
+   ],
+   "topic": "函数",
+   "topicKey": "py04"
   },
   {
    "id": "py04-04",
@@ -2217,7 +2307,9 @@ window.EXERCISES['py'] = {
      "what": "会提前退出函数。",
      "use": "放循环外"
     }
-   ]
+   ],
+   "topic": "函数",
+   "topicKey": "py04"
   },
   {
    "id": "py04-05",
@@ -2274,7 +2366,9 @@ window.EXERCISES['py'] = {
      "what": "不同分支返回不同内容。",
      "use": "Fizz/Buzz/数字"
     }
-   ]
+   ],
+   "topic": "函数",
+   "topicKey": "py04"
   },
   {
    "id": "py05-01",
@@ -2331,7 +2425,9 @@ window.EXERCISES['py'] = {
      "what": "全部相加。",
      "use": "算平均"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05"
   },
   {
    "id": "py05-02",
@@ -2388,7 +2484,9 @@ window.EXERCISES['py'] = {
      "what": "按顺序收集。",
      "use": "保持原序"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05"
   },
   {
    "id": "py05-03",
@@ -2445,7 +2543,9 @@ window.EXERCISES['py'] = {
      "what": "逐字符处理。",
      "use": "统计"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05"
   },
   {
    "id": "py05-04",
@@ -2502,7 +2602,9 @@ window.EXERCISES['py'] = {
      "what": "一次性的小函数。",
      "use": "取字典字段"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05"
   },
   {
    "id": "py05-05",
@@ -2559,7 +2661,9 @@ window.EXERCISES['py'] = {
      "what": "另一种写法。",
      "use": "保持顺序"
     }
-   ]
+   ],
+   "topic": "列表与字典",
+   "topicKey": "py05"
   },
   {
    "id": "py06-01",
@@ -2616,7 +2720,9 @@ window.EXERCISES['py'] = {
      "what": "打开文件准备写入。",
      "use": "真实场景"
     }
-   ]
+   ],
+   "topic": "文件与异常",
+   "topicKey": "py06"
   },
   {
    "id": "py06-02",
@@ -2673,7 +2779,9 @@ window.EXERCISES['py'] = {
      "what": "替换字符。",
      "use": "去掉换行"
     }
-   ]
+   ],
+   "topic": "文件与异常",
+   "topicKey": "py06"
   },
   {
    "id": "py06-03",
@@ -2730,7 +2838,9 @@ window.EXERCISES['py'] = {
      "what": "拿到错误详情。",
      "use": "打印原因"
     }
-   ]
+   ],
+   "topic": "文件与异常",
+   "topicKey": "py06"
   },
   {
    "id": "py06-04",
@@ -2787,7 +2897,9 @@ window.EXERCISES['py'] = {
      "what": "保留小数。",
      "use": "平均分"
     }
-   ]
+   ],
+   "topic": "文件与异常",
+   "topicKey": "py06"
   },
   {
    "id": "py07-01",
@@ -2844,7 +2956,9 @@ window.EXERCISES['py'] = {
      "what": "对象能调用的函数。",
      "use": "算面积"
     }
-   ]
+   ],
+   "topic": "类与对象",
+   "topicKey": "py07"
   },
   {
    "id": "py07-02",
@@ -2901,7 +3015,9 @@ window.EXERCISES['py'] = {
      "what": "方法里调用别的方法。",
      "use": "复用逻辑"
     }
-   ]
+   ],
+   "topic": "类与对象",
+   "topicKey": "py07"
   },
   {
    "id": "py07-03",
@@ -2958,7 +3074,9 @@ window.EXERCISES['py'] = {
      "what": "记录对象当前状态。",
      "use": "是否借出"
     }
-   ]
+   ],
+   "topic": "类与对象",
+   "topicKey": "py07"
   },
   {
    "id": "py07-04",
@@ -3015,7 +3133,9 @@ window.EXERCISES['py'] = {
      "what": "保留一位小数。",
      "use": "平均分"
     }
-   ]
+   ],
+   "topic": "类与对象",
+   "topicKey": "py07"
   },
   {
    "id": "py08-01",
@@ -3072,7 +3192,9 @@ window.EXERCISES['py'] = {
      "what": "各管一件事。",
      "use": "好维护"
     }
-   ]
+   ],
+   "topic": "模块与依赖",
+   "topicKey": "py08"
   },
   {
    "id": "py08-02",
@@ -3129,7 +3251,9 @@ window.EXERCISES['py'] = {
      "what": "执行对方模块的顶层代码。",
      "use": "所以要用入口判断"
     }
-   ]
+   ],
+   "topic": "模块与依赖",
+   "topicKey": "py08"
   },
   {
    "id": "py08-03",
@@ -3186,7 +3310,9 @@ window.EXERCISES['py'] = {
      "what": "导出当前已装包。",
      "use": "生成清单"
     }
-   ]
+   ],
+   "topic": "模块与依赖",
+   "topicKey": "py08"
   },
   {
    "id": "py08-04",
@@ -3243,7 +3369,9 @@ window.EXERCISES['py'] = {
      "what": "Python 自带的模块。",
      "use": "不用 pip 装"
     }
-   ]
+   ],
+   "topic": "模块与依赖",
+   "topicKey": "py08"
   },
   {
    "id": "py09-01",
@@ -3300,7 +3428,9 @@ window.EXERCISES['py'] = {
      "what": "从大到小。",
      "use": "金额排序"
     }
-   ]
+   ],
+   "topic": "项目实战",
+   "topicKey": "py09"
   },
   {
    "id": "py09-02",
@@ -3357,7 +3487,9 @@ window.EXERCISES['py'] = {
      "what": "分类累加。",
      "use": "统计"
     }
-   ]
+   ],
+   "topic": "项目实战",
+   "topicKey": "py09"
   },
   {
    "id": "py09-03",
@@ -3414,7 +3546,9 @@ window.EXERCISES['py'] = {
      "what": "把每组写到文件。",
      "use": "真实场景"
     }
-   ]
+   ],
+   "topic": "项目实战",
+   "topicKey": "py09"
   },
   {
    "id": "py09-04",
@@ -3471,7 +3605,9 @@ window.EXERCISES['py'] = {
      "what": "边遍历边求和。",
      "use": "统计收支"
     }
-   ]
+   ],
+   "topic": "项目实战",
+   "topicKey": "py09"
   },
   {
    "id": "py-proj",
@@ -3542,7 +3678,9 @@ window.EXERCISES['py'] = {
     "按类别汇总（字典）",
     "按金额从大到小输出",
     "代码里至少有 2 处注释说明思路"
-   ]
+   ],
+   "topic": "项目实战",
+   "topicKey": "py09"
   }
  ]
 };

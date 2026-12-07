@@ -61,7 +61,10 @@ window.EXERCISES['db'] = {
      "what": "通配符，表示全部列。",
      "use": "SELECT *"
     }
-   ]
+   ],
+   "topic": "基础查询",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "db-02",
@@ -121,7 +124,10 @@ window.EXERCISES['db'] = {
      "what": "数据来源。",
      "use": "指定表"
     }
-   ]
+   ],
+   "topic": "基础查询",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "db-03",
@@ -181,7 +187,10 @@ window.EXERCISES['db'] = {
      "what": "SQL 里常见的不等号。",
      "use": "排除某值"
     }
-   ]
+   ],
+   "topic": "基础查询",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "db-04",
@@ -241,7 +250,10 @@ window.EXERCISES['db'] = {
      "what": "从小到大，默认。",
      "use": "按年龄排"
     }
-   ]
+   ],
+   "topic": "基础查询",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "db-05",
@@ -300,7 +312,10 @@ window.EXERCISES['db'] = {
      "what": "按组合判断重复。",
      "use": "多列场景"
     }
-   ]
+   ],
+   "topic": "基础查询",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "db-06",
@@ -360,7 +375,10 @@ window.EXERCISES['db'] = {
      "what": "限定统计范围。",
      "use": "只算一部分"
     }
-   ]
+   ],
+   "topic": "统计与分组",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "db-07",
@@ -420,7 +438,10 @@ window.EXERCISES['db'] = {
      "what": "SQL 的执行顺序约定。",
      "use": "别写反"
     }
-   ]
+   ],
+   "topic": "统计与分组",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "db-08",
@@ -480,7 +501,10 @@ window.EXERCISES['db'] = {
      "what": "限定改哪些行。",
      "use": "必须写"
     }
-   ]
+   ],
+   "topic": "增删改",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "db-09",
@@ -540,7 +564,10 @@ window.EXERCISES['db'] = {
      "what": "撤销未提交的改动。",
      "use": "事务里救急"
     }
-   ]
+   ],
+   "topic": "增删改",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "db-10",
@@ -600,7 +627,10 @@ window.EXERCISES['db'] = {
      "what": "给表起短名。",
      "use": "简化 SQL"
     }
-   ]
+   ],
+   "topic": "表连接",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "db-11",
@@ -662,7 +692,10 @@ window.EXERCISES['db'] = {
      "what": "加速查询的结构。",
      "use": "主键自动建"
     }
-   ]
+   ],
+   "topic": "概念与设计",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "db-12",
@@ -724,7 +757,10 @@ window.EXERCISES['db'] = {
      "what": "不加索引时逐行找。",
      "use": "小表无所谓"
     }
-   ]
+   ],
+   "topic": "概念与设计",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "db-13",
@@ -786,7 +822,10 @@ window.EXERCISES['db'] = {
      "what": "撤销这一组改动。",
      "use": "失败时"
     }
-   ]
+   ],
+   "topic": "概念与设计",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "db-14",
@@ -848,7 +887,10 @@ window.EXERCISES['db'] = {
      "what": "有值的行。",
      "use": "排除空值"
     }
-   ]
+   ],
+   "topic": "概念与设计",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "db-15",
@@ -908,7 +950,10 @@ window.EXERCISES['db'] = {
      "what": "匹配一个字符。",
      "use": "'张_' 两个字"
     }
-   ]
+   ],
+   "topic": "模糊查询与综合",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "db-16",
@@ -970,7 +1015,10 @@ window.EXERCISES['db'] = {
      "what": "没匹配的列填 NULL。",
      "use": "LEFT JOIN 的结果"
     }
-   ]
+   ],
+   "topic": "表连接",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "db-17",
@@ -1029,7 +1077,10 @@ window.EXERCISES['db'] = {
      "what": "对统计值判断。",
      "use": "HAVING 用"
     }
-   ]
+   ],
+   "topic": "统计与分组",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "db-18",
@@ -1091,7 +1142,10 @@ window.EXERCISES['db'] = {
      "what": "快速删除所有行。",
      "use": "保留表结构"
     }
-   ]
+   ],
+   "topic": "增删改",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "db-19",
@@ -1151,7 +1205,10 @@ window.EXERCISES['db'] = {
      "what": "指定给哪些列赋值。",
      "use": "避免顺序错"
     }
-   ]
+   ],
+   "topic": "增删改",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "db-20",
@@ -1211,7 +1268,10 @@ window.EXERCISES['db'] = {
      "what": "按班级分组。",
      "use": "每个班一行"
     }
-   ]
+   ],
+   "topic": "模糊查询与综合",
+   "topicKey": "t-5",
+   "group": "t-5"
   }
  ]
 };

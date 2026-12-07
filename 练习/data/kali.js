@@ -63,7 +63,10 @@ window.EXERCISES['kali'] = {
      "what": "授权下的安全测试。",
      "use": "Kali 的主场"
     }
-   ]
+   ],
+   "topic": "认识 Kali",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "kal-02",
@@ -124,7 +127,10 @@ window.EXERCISES['kali'] = {
      "what": "永远指自己。",
      "use": "合法练手"
     }
-   ]
+   ],
+   "topic": "扫描与判读",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "kal-03",
@@ -186,7 +192,10 @@ window.EXERCISES['kali'] = {
      "what": "端口没有服务。",
      "use": "主机在线"
     }
-   ]
+   ],
+   "topic": "扫描与判读",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "kal-04",
@@ -247,7 +256,10 @@ window.EXERCISES['kali'] = {
      "what": "显示占用端口的进程。",
      "use": "要 root"
     }
-   ]
+   ],
+   "topic": "扫描与判读",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "kal-05",
@@ -309,7 +321,10 @@ window.EXERCISES['kali'] = {
      "what": "公开漏洞与利用脚本。",
      "use": "searchsploit 查"
     }
-   ]
+   ],
+   "topic": "认识 Kali",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "kal-06",
@@ -369,7 +384,10 @@ window.EXERCISES['kali'] = {
      "what": "验证漏洞的脚本。",
      "use": "先在靶场试"
     }
-   ]
+   ],
+   "topic": "工具使用",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "kal-07",
@@ -431,7 +449,10 @@ window.EXERCISES['kali'] = {
      "what": "比赛形式的靶场。",
      "use": "合法练手"
     }
-   ]
+   ],
+   "topic": "合规边界",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "kal-08",
@@ -492,7 +513,10 @@ window.EXERCISES['kali'] = {
      "what": "服务器软件和版本。",
      "use": "指纹识别"
     }
-   ]
+   ],
+   "topic": "工具使用",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "kal-09",
@@ -554,7 +578,10 @@ window.EXERCISES['kali'] = {
      "what": "与主机互不影响。",
      "use": "安全练习前提"
     }
-   ]
+   ],
+   "topic": "认识 Kali",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "kal-10",
@@ -614,7 +641,10 @@ window.EXERCISES['kali'] = {
      "what": "更多信息。",
      "use": "深入分析"
     }
-   ]
+   ],
+   "topic": "工具使用",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "kal-11",
@@ -676,7 +706,10 @@ window.EXERCISES['kali'] = {
      "what": "扫一段。",
      "use": "折中方案"
     }
-   ]
+   ],
+   "topic": "扫描与判读",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "kal-12",
@@ -737,7 +770,10 @@ window.EXERCISES['kali'] = {
      "what": "可复现的记录。",
      "use": "写报告"
     }
-   ]
+   ],
+   "topic": "工具使用",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "kal-13",
@@ -799,7 +835,10 @@ window.EXERCISES['kali'] = {
      "what": "反弹连接回连的地址。",
      "use": "set LHOST"
     }
-   ]
+   ],
+   "topic": "工具使用",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "kal-14",
@@ -861,7 +900,10 @@ window.EXERCISES['kali'] = {
      "what": "内核和系统版本。",
      "use": "查对应漏洞"
     }
-   ]
+   ],
+   "topic": "流程与报告",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "kal-15",
@@ -922,7 +964,10 @@ window.EXERCISES['kali'] = {
      "what": "只抓指定端口。",
      "use": "减少噪音"
     }
-   ]
+   ],
+   "topic": "工具使用",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "kal-16",
@@ -984,7 +1029,10 @@ window.EXERCISES['kali'] = {
      "what": "不引起对方注意。",
      "use": "真实测试的要求"
     }
-   ]
+   ],
+   "topic": "扫描与判读",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "kal-17",
@@ -1045,7 +1093,10 @@ window.EXERCISES['kali'] = {
      "what": "哪个网卡哪个端口。",
      "use": "0.0.0.0 是全部网卡"
     }
-   ]
+   ],
+   "topic": "扫描与判读",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "kal-18",
@@ -1107,7 +1158,10 @@ window.EXERCISES['kali'] = {
      "what": "在线靶机平台。",
      "use": "挑战/排名"
     }
-   ]
+   ],
+   "topic": "认识 Kali",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "kal-19",
@@ -1169,7 +1223,10 @@ window.EXERCISES['kali'] = {
      "what": "怎么改。",
      "use": "报告的落脚点"
     }
-   ]
+   ],
+   "topic": "流程与报告",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "kal-20",
@@ -1229,7 +1286,10 @@ window.EXERCISES['kali'] = {
      "what": "合法练手环境。",
      "use": "127.0.0.1"
     }
-   ]
+   ],
+   "topic": "流程与报告",
+   "topicKey": "t-3",
+   "group": "t-3"
   }
  ]
 };

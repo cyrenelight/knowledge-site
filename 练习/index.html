@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>题库总览 · 拾页知识库</title>
+<style>
+  :root{
+    --bg:#fdfaf5;--panel:#fff;--panel2:#fbf6ef;--line:#f0e7db;
+    --text:#2f2a24;--soft:#5b5348;--muted:#a4947f;
+    --accent:#dd7a4e;--accent-soft:#fdf1e8;--green:#4f9d63;--green-soft:#e9f8f0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1150px;margin:0 auto;padding:24px 18px 80px}
+  header h1{font-size:26px;margin:0 0 6px}
+  header p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;
+         background:var(--bg);padding:10px 0;z-index:5}
+  .tools input{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--line);
+               border-radius:10px;background:var(--panel);font-size:14px;outline:none}
+  .tools input:focus{border-color:var(--accent)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+        background:var(--panel);color:var(--soft)}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+
+  .subj{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+        padding:18px;margin-bottom:16px;box-shadow:0 10px 26px rgba(120,90,50,.06)}
+  .subj h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 4px}
+  .subj h2 .emoji{font-size:20px}
+  .count{font-size:12.5px;color:var(--muted);font-weight:400}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 14px}
+  .bar i{display:block;height:100%;background:var(--green);width:0}
+
+  .topic{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+  .topic:first-of-type{border-top:0;padding-top:0;margin-top:0}
+  .topic h3{font-size:14px;margin:0 0 8px;display:flex;gap:8px;align-items:center;color:var(--soft)}
+  .topic h3 .n{font-size:12px;color:var(--muted);font-weight:400}
+  .qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:7px}
+  .q{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);
+     border-radius:9px;font-size:13px;background:var(--panel2)}
+  .q:hover{border-color:var(--accent)}
+  .q .lv{font-size:10px;color:var(--muted);min-width:14px}
+  .q .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .q.done{background:var(--green-soft);border-color:#b9dfc8}
+  .q .ok{color:var(--green);font-weight:800}
+  .hidden{display:none !important}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>题库总览</h1>
+    <p>按科目、按小主题分组，组内由易到难。点任意一题直接开始。</p>
+  </header>
+
+  <div class="tools">
+    <input id="search" placeholder="搜题目，比如 循环 / flex / 端口 / 事务">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="list"><div class="empty">加载题库…</div></div>
+</div>
+
+<script src="data/html.js"></script>
+<script src="data/js.js"></script>
+<script src="data/vue.js"></script>
+<script src="data/py.js"></script>
+<script src="data/linux.js"></script>
+<script src="data/net.js"></script>
+<script src="data/git.js"></script>
+<script src="data/db.js"></script>
+<script src="data/kali.js"></script>
+<script src="data/crawl.js"></script>
+
+<script>
+var EMOJI = {
+  html:"🧱", js:"🟨", vue:"💚", py:"🐍", linux:"🐧",
+  net:"🔗", git:"🌿", db:"🗃", kali:"🐉", crawl:"🕷"
+};
+var ORDER = ["html","js","vue","py","linux","net","db","git","kali","crawl"];
+
+var ALL = window.EXERCISES || {};
+
+function doneMap(subject){
+  try {
+    var s = JSON.parse(localStorage.getItem("ex-" + subject) || "{}");
+    return (s && s.items) || {};
+  } catch(e){ return {}; }
+}
+
+function build(){
+  var host = document.getElementById("list");
+  var chips = document.getElementById("chips");
+  var total = 0, doneTotal = 0;
+
+  var html = "";
+  ORDER.forEach(function(key){
+    var d = ALL[key];
+    if (!d) return;
+    var done = doneMap(key);
+    var n = d.items.length;
+    var dn = d.items.filter(function(it){ return done[it.id] && done[it.id].done; }).length;
+    total += n; doneTotal += dn;
+
+    chips.insertAdjacentHTML("beforeend",
+      '<a class="chip" href="#s-' + key + '">' + (EMOJI[key]||"") + " " + d.title + " " + n + "</a>");
+
+    // 按主题分组
+    var topics = [];
+    d.items.forEach(function(it, i){
+      var name = it.topic || "其他";
+      var t = topics.find(function(x){ return x.name === name; });
+      if (!t) { t = { name: name, key: it.group || name, items: [] }; topics.push(t); }
+      t.items.push({ it: it, idx: i });
+    });
+    topics.forEach(function(t){
+      t.items.sort(function(a, b){
+        return (a.it.lv||1) - (b.it.lv||1) || a.idx - b.idx;
+      });
+    });
+
+    html += '<section class="subj" id="s-' + key + '" data-subject="' + key + '">';
+    html += '<h2><span class="emoji">' + (EMOJI[key]||"") + '</span>' + d.title +
+            ' <span class="count">' + dn + "/" + n + ' 已完成</span></h2>';
+    html += '<div class="bar"><i style="width:' + (n ? dn/n*100 : 0) + '%"></i></div>';
+
+    topics.forEach(function(t){
+      html += '<div class="topic"><h3>' + t.name +
+              ' <span class="n">' + t.items.length + ' 题</span></h3><div class="qlist">';
+      t.items.forEach(function(o){
+        var it = o.it, st = done[it.id] || {};
+        var url = "play.html?subject=" + key + "&group=" + encodeURIComponent(t.key) +
+                  "&n=" + (t.items.indexOf(o) + 1);
+        html += '<a class="q' + (st.done ? " done" : "") + '" href="' + url + '" data-k="' +
+                (it.title + " " + (it.topic||"")).toLowerCase() + '">' +
+                '<span class="lv">' + (it.lv||1) + '</span>' +
+                '<span class="t">' + it.title + '</span>' +
+                (st.done ? '<span class="ok">✓</span>' : '') + '</a>';
+      });
+      html += '</div></div>';
+    });
+    html += '</section>';
+  });
+
+  host.innerHTML = html || '<div class="empty">没有题库</div>';
+  document.querySelector("header p").textContent =
+    "共 " + total + " 题 · 已完成 " + doneTotal + " 题 · 按科目和主题分组，组内由易到难";
+
+  document.getElementById("search").addEventListener("input", function(){
+    var kw = this.value.trim().toLowerCase();
+    document.querySelectorAll(".subj").forEach(function(sec){
+      var shown = 0;
+      sec.querySelectorAll(".topic").forEach(function(tp){
+        var c = 0;
+        tp.querySelectorAll(".q").forEach(function(q){
+          var hit = !kw || q.dataset.k.indexOf(kw) >= 0;
+          q.classList.toggle("hidden", !hit);
+          if (hit) c++;
+        });
+        tp.classList.toggle("hidden", c === 0);
+        shown += c;
+      });
+      sec.classList.toggle("hidden", shown === 0);
+    });
+  });
+}
+
+build();
+</script>
+</body>
+</html>

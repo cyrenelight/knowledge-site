@@ -63,7 +63,10 @@ window.EXERCISES['net'] = {
      "what": "网络传输的数据单位。",
      "use": "靠 IP 找到目的地"
     }
-   ]
+   ],
+   "topic": "地址与子网",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "net-02",
@@ -124,7 +127,10 @@ window.EXERCISES['net'] = {
      "what": "Windows 的查看网络配置命令。",
      "use": "Win 上用它"
     }
-   ]
+   ],
+   "topic": "地址与子网",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "net-03",
@@ -183,7 +189,10 @@ window.EXERCISES['net'] = {
      "what": "往返时间。",
      "use": "判断快慢"
     }
-   ]
+   ],
+   "topic": "排障",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "net-04",
@@ -245,7 +254,10 @@ window.EXERCISES['net'] = {
      "what": "决定包往哪走的规则。",
      "use": "网关就是默认路由"
     }
-   ]
+   ],
+   "topic": "网关与路由",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "net-05",
@@ -305,7 +317,10 @@ window.EXERCISES['net'] = {
      "what": "IPv6 版的回环。",
      "use": "同 127.0.0.1"
     }
-   ]
+   ],
+   "topic": "地址与子网",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "net-06",
@@ -365,7 +380,10 @@ window.EXERCISES['net'] = {
      "what": "同网段靠 MAC 直接发。",
      "use": "不过网关"
     }
-   ]
+   ],
+   "topic": "地址与子网",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "net-07",
@@ -424,7 +442,10 @@ window.EXERCISES['net'] = {
      "what": "远程登录默认端口。",
      "use": "服务器管理"
     }
-   ]
+   ],
+   "topic": "协议与端口",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "net-08",
@@ -486,7 +507,10 @@ window.EXERCISES['net'] = {
      "what": "把域名变成 IP 的过程。",
      "use": "排查第一步"
     }
-   ]
+   ],
+   "topic": "DNS",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "net-09",
@@ -547,7 +571,10 @@ window.EXERCISES['net'] = {
      "what": "本地的域名→IP 表，优先级高于 DNS。",
      "use": "劫持/加速都用到"
     }
-   ]
+   ],
+   "topic": "DNS",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "net-10",
@@ -609,7 +636,10 @@ window.EXERCISES['net'] = {
      "what": "靠递减 TTL 探测路径。",
      "use": "traceroute 的原理"
     }
-   ]
+   ],
+   "topic": "排障",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "net-11",
@@ -671,7 +701,10 @@ window.EXERCISES['net'] = {
      "what": "把私有地址换成公网地址出去。",
      "use": "路由器默认功能"
     }
-   ]
+   ],
+   "topic": "地址与子网",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "net-12",
@@ -733,7 +766,10 @@ window.EXERCISES['net'] = {
      "what": "请求成功。",
      "use": "正常状态"
     }
-   ]
+   ],
+   "topic": "排障",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "net-13",
@@ -795,7 +831,10 @@ window.EXERCISES['net'] = {
      "what": "TCP 建立连接的过程。",
      "use": "为什么 TCP 慢一点"
     }
-   ]
+   ],
+   "topic": "协议与端口",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "net-14",
@@ -857,7 +896,10 @@ window.EXERCISES['net'] = {
      "what": "数据链路层 / 网络层。",
      "use": "区分两种设备"
     }
-   ]
+   ],
+   "topic": "设备",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "net-15",
@@ -919,7 +961,10 @@ window.EXERCISES['net'] = {
      "what": "承载多个 VLAN 的链路。",
      "use": "交换机互联"
     }
-   ]
+   ],
+   "topic": "设备",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "net-16",
@@ -981,7 +1026,10 @@ window.EXERCISES['net'] = {
      "what": "解析失败。",
      "use": "换 DNS 试试"
     }
-   ]
+   ],
+   "topic": "排障",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "net-17",
@@ -1042,7 +1090,10 @@ window.EXERCISES['net'] = {
      "what": "两两缠绕减少干扰。",
      "use": "网线本体"
     }
-   ]
+   ],
+   "topic": "协议与端口",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "net-18",
@@ -1101,7 +1152,10 @@ window.EXERCISES['net'] = {
      "what": "能分配给设备的数量。",
      "use": "规划地址池"
     }
-   ]
+   ],
+   "topic": "地址与子网",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "net-19",
@@ -1163,7 +1217,10 @@ window.EXERCISES['net'] = {
      "what": "工具方法不对导致结论错。",
      "use": "换工具确认"
     }
-   ]
+   ],
+   "topic": "排障",
+   "topicKey": "t-5",
+   "group": "t-5"
   },
   {
    "id": "net-20",
@@ -1225,7 +1282,10 @@ window.EXERCISES['net'] = {
      "what": "是单机、单网还是全局。",
      "use": "决定找谁"
     }
-   ]
+   ],
+   "topic": "排障",
+   "topicKey": "t-5",
+   "group": "t-5"
   }
  ]
 };

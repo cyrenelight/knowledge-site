@@ -64,7 +64,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "把这里的 p 换成 h1"
     }
-   ]
+   ],
+   "topic": "基础标签",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "html-02",
@@ -127,7 +130,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "这行裸文本，拆成两个 p"
     }
-   ]
+   ],
+   "topic": "基础标签",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "html-03",
@@ -190,7 +196,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "这行整个换成 a 标签"
     }
-   ]
+   ],
+   "topic": "基础标签",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "html-04",
@@ -259,7 +268,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "在这一行后面加 img"
     }
-   ]
+   ],
+   "topic": "基础标签",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "html-05",
@@ -322,7 +334,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "下面加 ul 和三个 li"
     }
-   ]
+   ],
+   "topic": "基础标签",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "html-06",
@@ -385,7 +400,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "下面换成 ol + 嵌套 ul"
     }
-   ]
+   ],
+   "topic": "基础标签",
+   "topicKey": "t-0",
+   "group": "t-0"
   },
   {
    "id": "html-07",
@@ -454,7 +472,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "下面加 table"
     }
-   ]
+   ],
+   "topic": "表格与表单",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "html-08",
@@ -517,7 +538,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "把这一行换成 label 包 input"
     }
-   ]
+   ],
+   "topic": "表格与表单",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "html-09",
@@ -580,7 +604,10 @@ window.EXERCISES['html'] = {
      "line": "第 11 行",
      "what": "下面加 select"
     }
-   ]
+   ],
+   "topic": "表格与表单",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "html-10",
@@ -642,7 +669,10 @@ window.EXERCISES['html'] = {
      "what": "同名的 radio 属于同一组。",
      "use": "决定互斥范围"
     }
-   ]
+   ],
+   "topic": "表格与表单",
+   "topicKey": "t-1",
+   "group": "t-1"
   },
   {
    "id": "html-11",
@@ -705,7 +735,10 @@ window.EXERCISES['html'] = {
      "line": "第 7 行",
      "what": "规则已有，检查第一个 p 的 class"
     }
-   ]
+   ],
+   "topic": "选择器与样式",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "html-12",
@@ -773,7 +806,10 @@ window.EXERCISES['html'] = {
      "what": "用更高权重或 !important 改写样式。",
      "use": "不建议滥用 !important"
     }
-   ]
+   ],
+   "topic": "选择器与样式",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "html-13",
@@ -848,7 +884,10 @@ window.EXERCISES['html'] = {
      "line": "第 7 行",
      "what": "在这个规则里加四条声明"
     }
-   ]
+   ],
+   "topic": "选择器与样式",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "html-14",
@@ -917,7 +956,10 @@ window.EXERCISES['html'] = {
      "line": "第 7 行",
      "what": "标题规则：字号/字重/颜色"
     }
-   ]
+   ],
+   "topic": "选择器与样式",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "html-15",
@@ -986,7 +1028,10 @@ window.EXERCISES['html'] = {
      "line": "第 7 行",
      "what": "按钮规则：背景/圆角/边框/内边距"
     }
-   ]
+   ],
+   "topic": "选择器与样式",
+   "topicKey": "t-2",
+   "group": "t-2"
   },
   {
    "id": "html-16",
@@ -1048,7 +1093,10 @@ window.EXERCISES['html'] = {
      "what": "现代写法，不需要固定宽度。",
      "use": "更推荐的做法"
     }
-   ]
+   ],
+   "topic": "布局与居中",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "html-17",
@@ -1143,7 +1191,10 @@ window.EXERCISES['html'] = {
      "line": "第 9 行",
      "what": "在这行之前加 @media 块"
     }
-   ]
+   ],
+   "topic": "布局与居中",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "html-18",
@@ -1211,7 +1262,10 @@ window.EXERCISES['html'] = {
      "line": "第 7 行",
      "what": "加 display:flex + 两个 align"
     }
-   ]
+   ],
+   "topic": "布局与居中",
+   "topicKey": "t-3",
+   "group": "t-3"
   },
   {
    "id": "html-19",
@@ -1284,7 +1338,10 @@ window.EXERCISES['html'] = {
      "line": "第 8 行",
      "what": "在这行之前加 @media 块"
     }
-   ]
+   ],
+   "topic": "响应式",
+   "topicKey": "t-4",
+   "group": "t-4"
   },
   {
    "id": "html-20",
@@ -1379,7 +1436,10 @@ window.EXERCISES['html'] = {
      "line": "第 9 行",
      "what": "在这行之前加 @media 块"
     }
-   ]
+   ],
+   "topic": "综合",
+   "topicKey": "t-5",
+   "group": "t-5"
   }
  ]
 };
