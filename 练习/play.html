@@ -180,7 +180,7 @@ function goto(i){
 function renderQ(){
   var it = DATA.items[cur];
   var st = itemState(it.id);
-  var typeLabel = it.type === 'code' ? '写代码' : (it.type === 'choice' ? '选择题' : '填空');
+  var typeLabel = it.type === 'code' ? '写代码' : (it.type === 'py' ? '写 Python' : (it.type === 'choice' ? '选择题' : '填空'));
 
   var html = '';
   html += '<div class="crumb">练习 / ' + esc(DATA.title) + ' / 第 ' + (cur + 1) + ' 题</div>';
@@ -209,6 +209,17 @@ function renderQ(){
     html += '<div style="margin-top:14px"><div class="preview-box" id="pbox">' +
             '<iframe id="prev" sandbox="allow-scripts allow-same-origin"></iframe></div>' +
             '<div class="preview-tip">模拟宽度：<b id="vw">1100px</b>（媒体查询按这个算）</div></div>';
+  } else if (it.type === 'py'){
+    html += '<textarea id="pycode" style="height:240px"></textarea>';
+    html += '<div class="bar-row">' +
+      '<button class="primary" id="pyRun">▶ 运行</button>' +
+      '<button id="pyReset">↺ 还原</button>' +
+      '<button id="doneBtn3">✓ 我做完了</button>' +
+      '<button id="resetAll">🗑 重置本题</button></div>';
+    html += '<div class="card" style="margin-top:12px;background:#1e1b18;border:0">' +
+            '<div style="color:#8a8078;font-size:12px;margin-bottom:6px">输出</div>' +
+            '<pre id="pyOut" style="margin:0;color:#e8e2d9;font:13px/1.7 Consolas,monospace;' +
+            'white-space:pre-wrap;min-height:60px">（点运行看结果）</pre></div>';
   } else if (it.type === 'choice'){
     html += '<div class="opts" id="opts">' + it.options.map(function(o, i){
       return '<label class="opt" data-i="' + i + '"><input type="radio" name="op" value="' + i + '"> <span>' + esc(o) + '</span></label>';
@@ -333,6 +344,53 @@ function renderQ(){
     });
     window.addEventListener('resize', fit);
     run();
+  }
+
+  /* Python 型（Skulpt） */
+  if (it.type === 'py'){
+    var pyTa = el('pycode'), pyOut = el('pyOut');
+    pyTa.value = st.py || it.starter || '';
+    pyTa.addEventListener('input', function(){ st.py = pyTa.value; saveState(); });
+
+    function ensureSkulpt(cb){
+      if (window.Sk) return cb();
+      var a = document.createElement('script');
+      a.src = 'lib/skulpt.min.js';
+      a.onload = function(){
+        var b = document.createElement('script');
+        b.src = 'lib/skulpt-stdlib.js';
+        b.onload = cb;
+        document.head.appendChild(b);
+      };
+      document.head.appendChild(a);
+    }
+
+    function runPy(){
+      var code = pyTa.value;
+      st.py = code; saveState();
+      pyOut.textContent = '';
+      ensureSkulpt(function(){
+        Sk.configure({ output: function(t){ pyOut.textContent += t; } });
+        pyOut.textContent = '';
+        Sk.misceval.asyncToPromise(function(){
+          return Sk.importMainWithBody('<stdin>', false, code, true);
+        }).then(function(){
+          if (!pyOut.textContent) pyOut.textContent = '（没有输出：记得用 print）';
+        }).catch(function(err){
+          pyOut.textContent += '[错误] ' + (err.toString ? err.toString() : err);
+        });
+      });
+    }
+    el('pyRun').addEventListener('click', runPy);
+    el('pyReset').addEventListener('click', function(){ pyTa.value = it.starter || ''; runPy(); });
+    var d3 = el('doneBtn3');
+    if (d3) d3.addEventListener('click', function(){
+      st.done = true; saveState(); renderSide();
+      var t = document.createElement('div');
+      t.className = 'res ok'; t.textContent = '✓ 这题标记为完成';
+      el('main').appendChild(t);
+      setTimeout(function(){ renderQ(); }, 600);
+    });
   }
 
   /* 选择题 */

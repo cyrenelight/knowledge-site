@@ -749,6 +749,8 @@ EXERCISES = {
     "42-js": ("练习/play.html?subject=js", "JavaScript：20 道题，由易到难"),
     "12-vue": ("练习/play.html?subject=vue", "Vue 3：20 道题，由易到难"),
     "vue04-vue": ("练习/play.html?subject=vue", "Vue 3：20 道题，由易到难"),
+    "155-python-basic": ("练习/play.html?subject=py", "Python：20 道题，由易到难"),
+    "py01-setup": ("练习/play.html?subject=py", "Python：20 道题，由易到难"),
     "04-vm": ("练习/vm-01.html", "虚拟机：用命令查出开放的端口"),
 }
 
