@@ -46,21 +46,14 @@
 <p class="lead">这里放我自己做的东西。</p>
 <p class="lead">需求、设计、内容、验收、迭代是我做的；部分代码在 AI 辅助下完成，我能独立维护和修改。</p>
 <h2 id="我是谁">我是谁</h2>
-<ul>
-<li>学生，正在学 <strong>Python / Web / Linux</strong></li>
-<li>喜欢把学到的东西做成<strong>能跑的东西</strong>，而不只是记笔记</li>
-<li>目标：找一份开发方向的实习</li>
-</ul>
-<div class="callout tip"><p><strong>联系方式</strong>（自己填）</p>
-<ul>
-<li>邮箱：xxx@example.com</li>
-<li>GitHub：github.com/xxx</li>
-<li>微信：xxx</li>
-</ul></div>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>姓名</strong></td><td>宁秋冉</td></tr><tr><td><strong>学校</strong></td><td>云南林业职业技术学院</td></tr><tr><td><strong>专业</strong></td><td>计算机应用技术</td></tr><tr><td><strong>年级</strong></td><td>大二</td></tr><tr><td><strong>邮箱</strong></td><td>cs549200@qq.com</td></tr><tr><td><strong>GitHub</strong></td><td><a href="https://github.com/cyrenelight">github.com/cyrenelight</a></td></tr><tr><td><strong>微信</strong></td><td>私信联系</td></tr></tbody></table></div>
+<p>正在学 <strong>Python / Web / Linux</strong>，喜欢把学到的东西做成能跑的东西，而不只是记笔记。</p>
+<p><strong>目标</strong>：找一份开发方向的实习。</p>
 <h2 id="项目一-拾页知识库">项目一：拾页知识库</h2>
 <p><strong>一句话</strong>：一个离线可用的个人知识站，330 多页，带站内搜索、AI 问答和 364 道练习题。</p>
+<figure class="fig"><img src="../assets/img/shots/home.png" alt="拾页知识库首页" loading="lazy"><figcaption>拾页知识库首页</figcaption></figure>
 <p><strong>技术栈</strong></p>
-<pre><code>内容      Markdown（自写解析器，支持提示块/表格/代码块）
+<pre><code>内容      Markdown（自写解析器，支持提示块/表格/代码块/图片）
 生成      Python（把 md 转成静态页面、导航、搜索索引）
 前端      原生 HTML / CSS / JS（无框架）
 数据      JSON（题库 data/*.js）
@@ -72,7 +65,7 @@ AI        本地 Ollama（qwen2.5:7b）+ 自写检索脚本
 <li>设计了「三大类目 + 小组」的内容结构，写了 330 多页内容</li>
 <li>写了 10 科 364 道练习题，每题 5 层提示、术语卡、带注释答案</li>
 <li>做了站内搜索（含同义词）、练习进度保存、题目按课时分组</li>
-<li>接入了本地大模型，让它基于手册回答（含"不知道就说不知道"的判断）</li>
+<li>接入了本地大模型，让它基于手册回答（含「不知道就说不知道」的判断）</li>
 <li>一路修 bug：链接检查、答案自检、移动版生成、编码问题</li>
 </ul>
 <p><strong>难点 / 踩过的坑</strong></p>
@@ -81,9 +74,10 @@ AI        本地 Ollama（qwen2.5:7b）+ 自写检索脚本
 <li>AI 检索答非所问 → 改成「先判断资料够不够，再回答」</li>
 <li>练习题的预览框比媒体查询断点还窄 → 用虚拟宽度 1100px + 缩放解决</li>
 </ul>
-<p><strong>链接</strong>：本地 <code>D:\学习电脑\网站\index.html</code></p>
-<h2 id="项目二-宿舍楼网络诊断小工具-爬虫答辩">项目二：宿舍楼网络诊断小工具（爬虫答辩）</h2>
+<figure class="fig"><img src="../assets/img/shots/practice.png" alt="练习题系统：题目、术语卡、5 层提示、可运行编辑器" loading="lazy"><figcaption>练习题系统：题目、术语卡、5 层提示、可运行编辑器</figcaption></figure>
+<h2 id="项目二-书籍数据采集与可视化-爬虫答辩">项目二：书籍数据采集与可视化（爬虫答辩）</h2>
 <p><strong>一句话</strong>：一个合规爬虫项目，采集书籍数据、做统计分析、生成答辩材料。</p>
+<figure class="fig"><img src="../assets/img/shots/crawl-rating.png" alt="爬虫项目：评分分布图" loading="lazy"><figcaption>爬虫项目：评分分布图</figcaption></figure>
 <p><strong>技术栈</strong></p>
 <pre><code>爬虫      Python + urllib + lxml（XPath）
 合规      先读 robots.txt、限速 0.8s、带真实 UA、失败重试
@@ -99,11 +93,11 @@ AI        本地 Ollama（qwen2.5:7b）+ 自写检索脚本
 </ul>
 <p><strong>难点 / 踩过的坑</strong></p>
 <ul>
-<li>怎么在"能爬到"和"不越界"之间选方案</li>
+<li>怎么在「能爬到」和「不越界」之间选方案</li>
 <li>请求失败重试与指数退避</li>
 <li>中文 CSV 在 Excel 里乱码 → 改用 <code>utf-8-sig</code></li>
 </ul>
-<p><strong>链接</strong>：本地 <code>D:\项目\爬虫答辩</code></p>
+<figure class="fig"><img src="../assets/img/shots/crawl-price.png" alt="爬虫项目：价格分布图" loading="lazy"><figcaption>爬虫项目：价格分布图</figcaption></figure>
 <h2 id="项目三-本地小助手">项目三：本地小助手</h2>
 <p><strong>一句话</strong>：一个本地运行的助手，能开程序、开网站、搜索、聊天。</p>
 <p><strong>技术栈</strong></p>
@@ -125,8 +119,8 @@ AI        本地 Ollama（qwen2.5:7b）+ 自写检索脚本
 <li>动作执行的安全边界：宁可拒答，不乱执行</li>
 </ul>
 <h2 id="技能清单">技能清单</h2>
-<div class="table-wrap"><table><thead><tr><th>分类</th><th>会什么</th><th>程度</th></tr></thead><tbody><tr><td>语言</td><td>Python</td><td>能写脚本、小工具</td></tr><tr><td>语言</td><td>HTML / CSS</td><td>能写静态页面、响应式布局</td></tr><tr><td>语言</td><td>JavaScript</td><td>能写交互、DOM 操作</td></tr><tr><td>框架</td><td>Vue 3</td><td>会模板、指令、组件基础</td></tr><tr><td>系统</td><td>Linux 基础命令</td><td>会文件、权限、进程、包管理</td></tr><tr><td>工具</td><td>Git / GitHub</td><td>提交、分支、推送</td></tr><tr><td>其他</td><td>Markdown、正则、基础正则表达式</td><td>熟练</td></tr></tbody></table></div>
-<div class="callout warn"><p><strong>不写"精通"。</strong> 写"会用 / 能写"更可信。</p></div>
+<div class="table-wrap"><table><thead><tr><th>分类</th><th>会什么</th><th>程度</th></tr></thead><tbody><tr><td>语言</td><td>Python</td><td>能写脚本、小工具</td></tr><tr><td>语言</td><td>HTML / CSS</td><td>能写静态页面、响应式布局</td></tr><tr><td>语言</td><td>JavaScript</td><td>能写交互、DOM 操作</td></tr><tr><td>框架</td><td>Vue 3</td><td>会模板、指令、组件基础</td></tr><tr><td>系统</td><td>Linux 基础命令</td><td>会文件、权限、进程、包管理</td></tr><tr><td>工具</td><td>Git / GitHub</td><td>提交、分支、推送</td></tr><tr><td>其他</td><td>Markdown、正则表达式</td><td>熟练</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>不写「精通」。</strong> 写「会用 / 能写」更可信。</p></div>
 <h2 id="面试时我会怎么讲">面试时我会怎么讲</h2>
 <p><strong>问：这个知识站是你做的吗？</strong></p>
 <p class="lead">需求、结构、内容和验收是我做的，编码有 AI 辅助。</p>

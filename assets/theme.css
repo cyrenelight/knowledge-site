@@ -988,3 +988,12 @@ body.pp-open { overflow: hidden; }
 .subj-card .sc-title { font-size: 15px; font-weight: 800; }
 .subj-card .sc-desc { font-size: 12.5px; color: var(--muted, #a4947f); line-height: 1.6; }
 .subj-card .sc-go { font-size: 12px; font-weight: 700; color: var(--accent, #dd7a4e); }
+
+
+/* markdown 图片 */
+.md-img {
+  display: block; max-width: 100%; height: auto;
+  margin: 14px 0; border-radius: 12px;
+  border: 1px solid var(--line, #f0e7db);
+  box-shadow: 0 8px 22px rgba(120, 90, 50, .08);
+}

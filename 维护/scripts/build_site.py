@@ -518,6 +518,9 @@ def md_to_html(text: str) -> str:
         s = re.sub(r"`([^`]+)`", lambda m: f"<code>{m.group(1)}</code>", s)
         # 粗体
         s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+        # 图片（必须放在链接前面，否则 ![x](y) 会被当成链接）
+        s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)",
+                   r'<img class="md-img" src="\2" alt="\1" loading="lazy">', s)
         # 链接
         s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
         # 术语 [[xx]]
