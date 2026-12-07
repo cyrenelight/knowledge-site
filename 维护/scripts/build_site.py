@@ -751,6 +751,8 @@ EXERCISES = {
     "vue04-vue": ("练习/play.html?subject=vue", "Vue 3：20 道题，由易到难"),
     "155-python-basic": ("练习/play.html?subject=py", "Python：20 道题，由易到难"),
     "py01-setup": ("练习/play.html?subject=py", "Python：20 道题，由易到难"),
+    "linux03-commands": ("练习/play.html?subject=linux", "Linux 命令：20 道题"),
+    "06-terminal": ("练习/play.html?subject=linux", "Linux 命令：20 道题"),
     "04-vm": ("练习/vm-01.html", "虚拟机：用命令查出开放的端口"),
 }
 
