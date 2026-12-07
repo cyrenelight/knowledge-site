@@ -25,6 +25,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 检查",
      "where": "运行后应显示「你好，Vue」",
      "why": "如果显示「{{ message }}」原文，说明没挂载成功（检查 mount('#app')）。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看预览里的文字",
+     "why": "应显示「你好，Vue」。如果直接看到 {{ message }} 原文，说明 Vue 没挂载成功（检查 mount('#app')）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "双大括号别写在属性里",
+     "why": "<img src=\"{{ url }}\"> 不会生效，属性要用 :src=\"url\"。"
     }
    ],
    "terms": [
@@ -71,6 +81,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 检查",
      "where": "运行后图片宽度应变成 300",
      "why": "如果图没变，看看变量名是否一致。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看图片尺寸变没变",
+     "why": "图片应从 200×120 变成 300×180；没变说明还在用写死的 src。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "冒号不能丢",
+     "why": "src=\"imgUrl\" 会把 imgUrl 当普通字符串；必须是 :src=\"imgUrl\"。"
     }
    ],
    "terms": [
@@ -117,6 +137,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 试一下",
      "where": "把 isLogin 改成 false 再运行",
      "why": "v-if 会真的把元素从页面上移除（不是隐藏）。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "改 isLogin 跑两次",
+     "why": "true 显示「欢迎回来」，false 显示「请先登录」；只测一种看不出分支。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "v-else 要紧挨着",
+     "why": "v-if 和 v-else 之间不能插别的元素，否则 v-else 找不到配对、直接不渲染。"
     }
    ],
    "terms": [
@@ -170,6 +200,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "记住一句：**v-if 管存亡，v-show 管显隐**。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想元素在不在 DOM",
+     "why": "v-if 为假元素消失；v-show 为假元素还在，只是 display:none。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "选谁都别用 v-if 做高频切换",
+     "why": "频繁创建销毁节点很费；频繁开关用 v-show 更省。"
     }
    ],
    "terms": [
@@ -215,6 +255,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 加 key（好习惯）",
      "where": "<code>:key=\"fruit\"</code>",
      "why": "key 帮 Vue 认出每个节点，更新列表时更准更快。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "数列表项",
+     "why": "应出现 3 个 li；如果出现 4 个，说明你把写死的那一项留着了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别忘了 :key",
+     "why": "不是语法强制，但更新列表时容易错位；用唯一值（这里用水果名）最稳。"
     }
    ],
    "terms": [
@@ -261,6 +311,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · key 用什么",
      "where": "列表没唯一 id 时可以用 index",
      "why": "但如果列表会增删排序，用 index 当 key 可能出错，最好用唯一 id。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看序号",
+     "why": "应为 1. 苹果、2. 香蕉、3. 橘子；如果从 0 开始，说明忘了 +1。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "index 当 key 的隐患",
+     "why": "列表增删后 index 会变，Vue 可能复用错节点；有唯一 id 就用 id。"
     }
    ],
    "terms": [
@@ -307,6 +367,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 也可以调方法",
      "where": "<code>@click=\"add\"</code> 配合 methods",
      "why": "逻辑复杂时用方法，简单表达式可以直接写。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "连点三次",
+     "why": "数字应依次变 1、2、3；不涨说明 @click 没绑上或写成了 :click。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "表达式 vs 方法",
+     "why": "@click=\"count++\" 可以直接写表达式；写方法名时不加括号也能收到事件对象。"
     }
    ],
    "terms": [
@@ -353,6 +423,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 等价写法",
      "where": "其实是 <code>:value</code> + <code>@input</code> 的语法糖",
      "why": "理解这一点，遇到自定义组件双向绑定就不会懵。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "边输入边看下面",
+     "why": "每敲一个字，下面「你好，XXX」应立刻变；要按回车才变说明用了 @change 而不是 v-model。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "v-model 别加冒号",
+     "why": ":v-model 是错的；v-model 本身就是双向绑定的指令。"
     }
    ],
    "terms": [
@@ -399,6 +479,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 显示",
      "where": "模板里 <code>{{ total }}</code>",
      "why": "注意别写成 {{ total() }}。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "改数量看总价",
+     "why": "count 从 3 改成 4，总价应从 36 变成 48；不变说明 computed 没被模板使用。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别写成 total()",
+     "why": "computed 是属性，模板里用 {{ total }}；加括号会报错或得到函数文本。"
     }
    ],
    "terms": [
@@ -452,6 +542,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "一句记法：**computed 是「值得缓存的值」，methods 是「要做的事」**。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想模板里引用 5 次",
+     "why": "computed 只算一次并缓存；方法会被调用 5 次。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "computed 里别改数据",
+     "why": "computed 应该只读；在里面改别的变量会造成难以追踪的循环更新。"
     }
    ],
    "terms": [
@@ -497,6 +597,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · push + 清空",
      "where": "<code>this.list.push(this.text.trim()); this.text = '';</code>",
      "why": "Vue 3 能监听到 push 这种数组变更方法，页面自动更新。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "添加三项试试",
+     "why": "列表应逐条增加、输入框每次清空；空输入时不该多出一条空白项。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "push 后视图没更新",
+     "why": "Vue 3 能监听 push；如果你把数组整个替换成新数组再赋值失败，检查是不是写成了 this.list = this.list.push(...)"
     }
    ],
    "terms": [
@@ -543,6 +653,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 检查",
      "where": "把 isActive 改成 false 再运行",
      "why": "类名被移除，盒子恢复原样。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "切 isActive 两次",
+     "why": "true 时盒子变大变橙，false 时恢复灰底；没变化说明 :class 写成了 class。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "静态 class 要保留",
+     "why": "写 :class 会覆盖 class 吗？不会——两个可以并存，Vue 会合并，所以 box 不会丢。"
     }
    ],
    "terms": [
@@ -589,6 +709,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 检查",
      "where": "改 data 里的 color 再运行",
      "why": "颜色应跟着变，不用改模板。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "改 color 看颜色",
+     "why": "文字颜色应跟着 data 里的值变；不变说明样式写死在了 CSS 里。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "属性名用驼峰",
+     "why": "CSS 的 font-size 在 :style 对象里必须写 fontSize，写 font-size 不会生效。"
     }
    ],
    "terms": [
@@ -635,6 +765,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 条件加类",
      "where": "<code>:class=\"{ done: t.done }\"</code>",
      "why": "两者配合：点击改变数据 → 数据驱动类名 → 样式变化。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "点两项试试",
+     "why": "点一下出现删除线，再点一下恢复；两项应互不影响（说明状态存在对象里）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别用数组下标做 key",
+     "why": "这里列表不增删还好；一旦会增删，用下标当 key 会导致状态错位。"
     }
    ],
    "terms": [
@@ -681,6 +821,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 模板换掉",
      "where": "v-for 改成遍历 <code>filtered</code>",
      "why": "数据一变，列表自动重算。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "输入不同关键词",
+     "why": "输入「苹」应剩两项（苹果、苹果汁）；清空关键词应恢复全部。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "空关键词的处理",
+     "why": "不判断直接 includes('') 其实永远为真，但显式写 if (!k) return this.list 更清晰。"
     }
    ],
    "terms": [
@@ -727,6 +877,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 为什么要组件",
      "where": "想想复用",
      "why": "把一段 UI 封装起来，多用几次只维护一处。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看组件有没有渲染",
+     "why": "页面上应出现「我是组件」；如果标签原地消失，说明组件没注册成功。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "注册顺序",
+     "why": "component 要在 mount 之前调用；顺序反了，标签会被当成未知元素忽略。"
     }
    ],
    "terms": [
@@ -773,6 +933,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 单向数据流",
      "where": "子组件不要直接改 props",
      "why": "props 是父给的，改了会警告；需要变就用本地 data 或 emit 通知父。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看是否显示「你好，小明」",
+     "why": "如果只显示「你好，」，说明 props 没声明或模板里没写 {{ name }}。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "props 是只读的",
+     "why": "子组件里直接改 this.name 会警告；要变就在子组件里用 data 接一份。"
     }
    ],
    "terms": [
@@ -819,6 +989,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 父组件接收",
      "where": "<code>@ping=\"msg = '子组件被点了'\"</code>",
      "why": "父组件用 @事件名 监听，和原生事件写法一致。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "点按钮看父组件的字",
+     "why": "点一下文字应变成「子组件被点了」；不变说明 emit 的名字和 @ 监听的名字不一致。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "事件名大小写",
+     "why": "emit('ping') 要配 @ping；写成 @Ping 或 @onPing 都收不到。"
     }
    ],
    "terms": [
@@ -872,6 +1052,16 @@ window.EXERCISES['vue'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "实践里 ESLint 也会提醒你加 key。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想列表增删场景",
+     "why": "有 key 时 Vue 能准确复用；用 index 做 key，删中间一项后后面所有项都可能错位。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "key 要唯一且稳定",
+     "why": "用随机数当 key 会导致每次渲染都重建，性能反而更差。"
     }
    ],
    "terms": [
@@ -927,6 +1117,16 @@ window.EXERCISES['vue'] = {
      "t": "第 5 层 · 自查",
      "where": "改成全部完成后，剩余应该显示 0",
      "why": "如果不变，检查 left 是不是写成了普通方法而不是 computed。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "四项验收",
+     "why": "①添加 ②点完成加删除线 ③剩余数量跟着变 ④清除已完成只删完成的。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "filter 要重新赋值",
+     "why": "this.list.filter(...) 返回新数组，不赋值回去列表不会变；写 this.list = this.list.filter(...)。"
     }
    ],
    "terms": [

@@ -110,6 +110,10 @@
             color:#a3623f;padding:7px 13px;border-radius:9px}
   .ai-row a:hover{background:#fbe7d8}
   .empty{color:var(--muted);padding:40px 0;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:var(--panel2)}
+  td code{background:#fdf1e8;color:#a3623f;padding:2px 5px;border-radius:4px;font-size:12px}
 </style>
 </head>
 <body>
@@ -236,7 +240,7 @@ function renderQ(){
   html += '</div>';
 
   /* 术语卡 */
-  html += '<div class="card"><div class="term-head"><h3 style="margin:0"><span class="dot"></span>术语卡</h3>' +
+  html += '<div class="card" id="termCard"><div class="term-head"><h3 style="margin:0"><span class="dot"></span>术语卡</h3>' +
     '<input class="term-search" id="termSearch" placeholder="搜中文或英文" autocomplete="off">' +
     '<button id="termBtn">📖 展开（' + (it.terms || []).length + '）</button></div>' +
     '<div class="terms" id="termBox" style="display:none"></div></div>';
@@ -250,6 +254,18 @@ function renderQ(){
   var aiQ = encodeURIComponent(DATA.title + ' ' + it.title);
   html += '<div class="ai-row"><a href="http://127.0.0.1:8767/?q=' + aiQ + '" target="_blank">' +
           '🤖 不会？问一问 AI（本地）</a></div>';
+
+  /* 行号对照（可选）：必须在 innerHTML 赋值前拼进 html */
+  if (it.lineMap && it.lineMap.length){
+    var rows = it.lineMap.map(function(m){
+      return '<tr><td><code>' + m.where + '</code></td><td>' + m.line + '</td><td>' + m.what + '</td></tr>';
+    }).join('');
+    var mapHtml = '<div class="card"><h3><span class="dot"></span>改在哪一行</h3>' +
+      '<table><tr><th>位置</th><th>行号</th><th>加什么</th></tr>' + rows + '</table></div>';
+    var hintMark = '<div class="card"><h3><span class="dot"></span>提示（一层比一层具体）</h3>';
+    if (html.indexOf(hintMark) >= 0) { html = html.replace(hintMark, mapHtml + hintMark); }
+    else { html += mapHtml; }
+  }
 
   el('main').innerHTML = html;
 

@@ -30,6 +30,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 补全",
      "where": "SELECT * FROM students;",
      "why": "养成写分号的习惯，脚本里更稳。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看返回的列数",
+     "why": "应返回 id、name、age 三列；如果只返回一列，说明 SELECT 后面写的是具体列名而不是 *。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "生产环境少用 SELECT *",
+     "why": "表结构一变、或数据量大时，全列查询会拖慢速度；明确列出需要的列更好。"
     }
    ],
    "terms": [
@@ -80,6 +90,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 列名大小写",
      "where": "按建表时的写法",
      "why": "多数数据库不区分，但保持一致更好读。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "数返回几列",
+     "why": "应只有 name 和 age 两列；顺序也按你写的来。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "逗号别用中文",
+     "why": "中文逗号会报语法错误；SQL 里标点必须是英文半角。"
     }
    ],
    "terms": [
@@ -130,6 +150,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 完整",
      "where": "SELECT name FROM students WHERE age > 18;",
      "why": "只要姓名，所以 SELECT 只写 name。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "先不加 WHERE 看总数",
+     "why": "对比加条件前后的行数，能确认条件真的在过滤而不是没生效。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "字符串要加引号",
+     "why": "WHERE name = 小明 会被当成列名；正确是 WHERE name = '小明'。"
     }
    ],
    "terms": [
@@ -180,6 +210,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 完整",
      "where": "ORDER BY score DESC",
      "why": "分数高的排前面。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看第一行是不是最高分",
+     "why": "降序时第一行应是最大值；如果是最小值，说明 DESC 漏了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "多列排序的写法",
+     "why": "ORDER BY score DESC, name ASC：每个列单独写升降序，别只写一个。"
     }
    ],
    "terms": [
@@ -229,6 +269,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 多列去重",
      "where": "SELECT DISTINCT city, province",
      "why": "表示「这两列的组合」不重复。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "对比不加 DISTINCT 的行数",
+     "why": "不加时会出现重复城市；加了之后每个城市只出现一次。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "DISTINCT 作用于整行",
+     "why": "SELECT DISTINCT city, name 是按「城市+姓名」组合去重，不是只对 city 去重。"
     }
    ],
    "terms": [
@@ -279,6 +329,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 带条件",
      "where": "WHERE age > 18",
      "why": "写在 FROM 后面，可以只统计一部分。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "用 SELECT * 数一下",
+     "why": "count(*) 的结果应和你数出来的行数一致；不一致说明有隐藏条件或视图。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "COUNT(列名) 会跳过 NULL",
+     "why": "COUNT(name) 不统计 name 为空的行；要数所有行用 COUNT(*)。"
     }
    ],
    "terms": [
@@ -329,6 +389,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 顺序",
      "where": "WHERE → GROUP BY → ORDER BY",
      "why": "子句顺序不能乱。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "把各组人数加起来",
+     "why": "总和应等于总行数；对不上说明有 NULL 城市被漏掉了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "SELECT 里的非聚合列必须出现在 GROUP BY",
+     "why": "否则 MySQL 宽松模式会给随机值，严格模式直接报错。"
     }
    ],
    "terms": [
@@ -379,6 +449,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 先查再改",
      "where": "先用 SELECT 确认条件命中几行",
      "why": "安全习惯。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "先 SELECT 再 UPDATE",
+     "why": "用同样的 WHERE 先查，确认只命中 1 行，再执行更新；这是最实用的安全习惯。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "忘写 WHERE = 全表更新",
+     "why": "所有学生年龄都会变成 20；线上环境这是事故级操作。"
     }
    ],
    "terms": [
@@ -429,6 +509,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 更安全",
      "where": "先 SELECT 看看会删哪些",
      "why": "或者用事务，出错能回滚。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "删之前先查",
+     "why": "SELECT * FROM students WHERE id = 5 确认只有一行，再删。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "DELETE 不带 FROM 或用错语法",
+     "why": "DELETE students WHERE ... 是错的；必须 DELETE FROM students WHERE ...。"
     }
    ],
    "terms": [
@@ -479,6 +569,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 同名列",
      "where": "要写 表名.列名 区分",
      "why": "两张表都有 name，不写表名会歧义。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "数结果行数",
+     "why": "如果行数比学生数少，说明有学生的 class_id 在班级表里找不到（用 INNER JOIN 会被过滤掉）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "同名列必须加表名",
+     "why": "两张表都有 name，只写 name 会报 ambiguous column；写 students.name 或起别名。"
     }
    ],
    "terms": [
@@ -531,6 +631,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "学号、身份证号都是典型主键。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想插入重复主键会怎样",
+     "why": "会报 Duplicate entry 错误——这正是主键在保护数据唯一性。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "一张表只能有一个主键",
+     "why": "但主键可以由多列组成（联合主键）；别以为只能有一列。"
     }
    ],
    "terms": [
@@ -583,6 +693,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "索引不是越多越好。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看查询计划",
+     "why": "EXPLAIN 一下：有索引会显示 type=ref/range，没索引是 ALL（全表扫描）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "索引失效的常见情况",
+     "why": "在索引列上做函数运算、用 LIKE '%x'、类型不匹配，都会让索引白建。"
     }
    ],
    "terms": [
@@ -635,6 +755,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "ACID 里的 A 就是原子性。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想中途失败会怎样",
+     "why": "事务里扣钱成功、加钱失败 → 整个回滚，账户总额不变；这就是原子的意义。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "忘记 COMMIT",
+     "why": "很多客户端默认不自动提交，改动只在当前会话可见；关掉连接就丢了。"
     }
    ],
    "terms": [
@@ -687,6 +817,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "这个坑新手经常踩。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "对比两种写法的结果",
+     "why": "WHERE age = NULL 返回 0 行；WHERE age IS NULL 才返回真正的空值行。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "COUNT 和 NULL 的配合",
+     "why": "COUNT(*) 算上空值行，COUNT(age) 不算；统计人数时容易差几行。"
     }
    ],
    "terms": [
@@ -737,6 +877,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 包含",
      "where": "'%张%'",
      "why": "出现在任意位置都算。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "测三种模式",
+     "why": "'张%' 只看开头，'%张' 只看结尾，'%张%' 任意位置；三个分别跑一次就懂了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "LIKE 不区分大小写因库而异",
+     "why": "MySQL 默认不区分，PostgreSQL 区分；跨库迁移时要注意。"
     }
    ],
    "terms": [
@@ -789,6 +939,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "没有班级时班级列是 NULL。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "数行数对比",
+     "why": "LEFT JOIN 的行数 ≥ 左表行数；INNER JOIN 只会更少——这是最快的判断方法。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "LEFT JOIN 后 WHERE 过滤右表",
+     "why": "在 WHERE 里加 c.id IS NOT NULL 会把 LEFT 变成 INNER；过滤条件应放 ON 里。"
     }
    ],
    "terms": [
@@ -838,6 +998,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 顺序",
      "where": "WHERE → GROUP BY → HAVING → ORDER BY",
      "why": "记住这个顺序。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "先用 HAVING 不加条件跑一次",
+     "why": "先看所有城市的统计值，再决定阈值；不然分不清是没数据还是条件太严。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "WHERE 里用不了聚合函数",
+     "why": "WHERE COUNT(*) > 30 会报错；聚合条件只能放 HAVING。"
     }
    ],
    "terms": [
@@ -890,6 +1060,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "清空数据用 DELETE 或 TRUNCATE，删表才用 DROP。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想能不能找回",
+     "why": "DELETE 有事务可回滚；DROP 立即生效、表结构都没了，恢复要靠备份。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "TRUNCATE 也不能回滚",
+     "why": "它比 DELETE 快，但同样无法回滚；而且会重置自增 ID。"
     }
    ],
    "terms": [
@@ -940,6 +1120,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 省略列",
      "where": "INSERT INTO students VALUES (...所有列...)",
      "why": "必须按建表顺序给全，容易错，不推荐。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "插入后 SELECT 查一下",
+     "why": "能查到这条记录说明成功；如果报字段数量不匹配，就是列和值的个数不一致。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "字符串单引号",
+     "why": "双引号在部分数据库是列名；字符串统一用单引号最安全。"
     }
    ],
    "terms": [
@@ -990,6 +1180,16 @@ window.EXERCISES['db'] = {
      "t": "第 3 层 · 顺序",
      "where": "ORDER BY 放最后",
      "why": "SQL 子句顺序是固定的。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "核对每个班的平均分",
+     "why": "手算一个班的平均分和结果对一下；如果所有班都一样，说明 GROUP BY 写错了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "ORDER BY 用别名",
+     "why": "给 AVG(score) 起别名 avg_score 后可以直接 ORDER BY avg_score DESC，可读性好很多。"
     }
    ],
    "terms": [

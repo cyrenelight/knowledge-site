@@ -25,6 +25,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 完整写法",
      "where": "整行变成 <code>&lt;h1&gt;你好，世界&lt;/h1&gt;</code>",
      "why": "h1~h6 是六级标题，数字越小字越大；一页通常只用一个 h1。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "点「运行」后看预览",
+     "why": "改对了的表现：文字明显变大变粗，上下各多出一段空白。如果大小没变，多半是标签没写对或漏了闭合。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "检查开始和结束标签是否成对",
+     "why": "只改开头没改结尾、把 h1 写成 H1（浏览器能认但不规范）、或者在 <style> 里写 HTML 标签——这几种都会让页面看起来没变。"
     }
    ],
    "terms": [
@@ -47,7 +57,14 @@ window.EXERCISES['html'] = {
      "use": "别只改开始标签"
     }
    ],
-   "reference": "<h1>你好，世界</h1>"
+   "reference": "<h1>你好，世界</h1>",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "把这里的 p 换成 h1"
+    }
+   ]
   },
   {
    "id": "html-02",
@@ -71,6 +88,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 别用 <br> 代替",
      "where": "两句话各包一个 p",
      "why": "<code>&lt;br&gt;</code> 只是换行，不产生段落间距；而且它不需要闭合。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "预览里看两句话之间有没有空行",
+     "why": "段落之间会有可见的间距；如果还是紧紧贴在一起，说明你只用了 <br> 或根本没加标签。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别把两段包在同一个 p 里",
+     "why": "<p>第一段<br>第二段</p> 只有换行没有分段，正确写法是两个独立的 p。"
     }
    ],
    "terms": [
@@ -93,7 +120,14 @@ window.EXERCISES['html'] = {
      "use": "初始代码就是这种情况"
     }
    ],
-   "reference": "<p>你好，我是第一段。</p>\n<p>你好，我是第二段。</p>"
+   "reference": "<p>你好，我是第一段。</p>\n<p>你好，我是第二段。</p>",
+   "lineMap": [
+    {
+     "where": "你好，我是第一段",
+     "line": "第 11 行",
+     "what": "这行裸文本，拆成两个 p"
+    }
+   ]
   },
   {
    "id": "html-03",
@@ -117,6 +151,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 完整写法",
      "where": "<code>&lt;a href=\"https://www.baidu.com\"&gt;点我去百度&lt;/a&gt;</code>",
      "why": "网址必须带 https://，否则浏览器会当成站内相对路径。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "运行后把鼠标移到文字上",
+     "why": "变成蓝色带下划线、鼠标变手型、点下去能跳转——三个都对才算成功。只看颜色变了其实不算。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "网址必须完整",
+     "why": "写 www.baidu.com 会被当成当前目录下的文件，必须写 https://www.baidu.com。"
     }
    ],
    "terms": [
@@ -139,7 +183,14 @@ window.EXERCISES['html'] = {
      "use": "可选，本题不要求"
     }
    ],
-   "reference": "<a href=\"https://www.baidu.com\">点我去百度</a>"
+   "reference": "<a href=\"https://www.baidu.com\">点我去百度</a>",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "这行整个换成 a 标签"
+    }
+   ]
   },
   {
    "id": "html-04",
@@ -163,6 +214,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 完整写法",
      "where": "<code>&lt;img src=\"https://picsum.photos/300/200\" alt=\"示例图片\"&gt;</code>",
      "why": "加了 width 属性还能限制大小，但本题只用 src 和 alt 就够。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "预览里出现一张 300×200 的图",
+     "why": "如果显示的是一个破图标或「示例图片」四个字，说明 src 地址有误（断网也会这样）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "img 不要写结束标签",
+     "why": "<img></img> 不规范；另外 alt 不是可有可无，图片加载失败时它就顶上来显示。"
     }
    ],
    "terms": [
@@ -191,7 +252,14 @@ window.EXERCISES['html'] = {
      "use": "别写 </img>"
     }
    ],
-   "reference": "<img src=\"https://picsum.photos/300/200\" alt=\"示例图片\">"
+   "reference": "<img src=\"https://picsum.photos/300/200\" alt=\"示例图片\">",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "在这一行后面加 img"
+    }
+   ]
   },
   {
    "id": "html-05",
@@ -215,6 +283,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 三条项目",
      "where": "三个 li，分别写苹果、香蕉、牛奶",
      "why": "圆点是 ul 自带的样式，不用自己加符号。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "预览里应该看到三个带圆点的条目",
+     "why": "如果圆点没了或挤成一行，检查 li 是不是写在 ul 外面。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "li 必须在 ul/ol 里面",
+     "why": "直接把 li 放在 body 里，浏览器虽然能显示，但结构是错的，样式也会怪。"
     }
    ],
    "terms": [
@@ -237,7 +315,14 @@ window.EXERCISES['html'] = {
      "use": "下一题会用到"
     }
    ],
-   "reference": "<ul>\n  <li>苹果</li>\n  <li>香蕉</li>\n  <li>牛奶</li>\n</ul>"
+   "reference": "<ul>\n  <li>苹果</li>\n  <li>香蕉</li>\n  <li>牛奶</li>\n</ul>",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "下面加 ul 和三个 li"
+    }
+   ]
   },
   {
    "id": "html-06",
@@ -261,6 +346,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 结构顺序",
      "where": "<code>&lt;li&gt;拿出牛奶&lt;ul&gt;&lt;li&gt;关上冰箱&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;</code>",
      "why": "注意 li 的闭合位置：先闭合子列表，再闭合父 li。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "预览里应有 1、2、3 三个编号",
+     "why": "第三项如果没缩进，说明子列表没有写在「拿出牛奶」这个 li 的内部。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "父子 li 的闭合顺序",
+     "why": "先闭合子列表 </ul>，再闭合父 li </li>；顺序倒了浏览器会自己猜，结果往往错位。"
     }
    ],
    "terms": [
@@ -283,7 +378,14 @@ window.EXERCISES['html'] = {
      "use": "「关上冰箱」属于第二步"
     }
    ],
-   "reference": "<ol>\n  <li>打开冰箱</li>\n  <li>拿出牛奶\n    <ul><li>关上冰箱</li></ul>\n  </li>\n</ol>"
+   "reference": "<ol>\n  <li>打开冰箱</li>\n  <li>拿出牛奶\n    <ul><li>关上冰箱</li></ul>\n  </li>\n</ol>",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "下面换成 ol + 嵌套 ul"
+    }
+   ]
   },
   {
    "id": "html-07",
@@ -307,6 +409,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 行数要对",
      "where": "一共 3 个 tr：表头 1 行 + 数据 2 行",
      "why": "每行的 td/th 数量要一致，否则列会错位。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "数一数预览里是 3 行 2 列",
+     "why": "每行格子数必须一样；如果某行多一块，就是那一行的 td 数量写错了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "表头和数据行要分清",
+     "why": "表头用 th、数据用 td；全用 td 也能显示，但语义和加粗效果就没了。"
     }
    ],
    "terms": [
@@ -335,7 +447,14 @@ window.EXERCISES['html'] = {
      "use": "姓名 / 年龄"
     }
    ],
-   "reference": "<table border=\"1\">\n  <tr><th>姓名</th><th>年龄</th></tr>\n  <tr><td>小明</td><td>12</td></tr>\n  <tr><td>小红</td><td>11</td></tr>\n</table>"
+   "reference": "<table border=\"1\">\n  <tr><th>姓名</th><th>年龄</th></tr>\n  <tr><td>小明</td><td>12</td></tr>\n  <tr><td>小红</td><td>11</td></tr>\n</table>",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "下面加 table"
+    }
+   ]
   },
   {
    "id": "html-08",
@@ -359,6 +478,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 完整写法",
      "where": "<code>&lt;label&gt;你的名字：&lt;input type=\"text\"&gt;&lt;/label&gt;</code>",
      "why": "type=\"text\" 是单行文本输入框，也是 input 的默认类型。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "点一下「你的名字：」这几个字",
+     "why": "光标应该跳进输入框。点文字没反应，就是 label 没把 input 包住、或者 for 和 id 对不上。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "for 和 id 必须完全一致",
+     "why": "<label for=\"name\"> 要配 <input id=\"name\">，大小写和拼写差一个字符都不行。"
     }
    ],
    "terms": [
@@ -381,7 +510,14 @@ window.EXERCISES['html'] = {
      "use": "名字输入框"
     }
    ],
-   "reference": "<label>你的名字：<input type=\"text\"></label>"
+   "reference": "<label>你的名字：<input type=\"text\"></label>",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "把这一行换成 label 包 input"
+    }
+   ]
   },
   {
    "id": "html-09",
@@ -405,6 +541,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 完整结构",
      "where": "<code>&lt;select&gt;&lt;option selected&gt;红色&lt;/option&gt;…&lt;/select&gt;</code>",
      "why": "option 的 value 属性可以单独设置，不写就用显示文字当值。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "点开下拉框，应该有三个选项",
+     "why": "默认显示红色；如果没有「selected」，浏览器通常默认选第一个，所以看起来一样——要改一下顺序才测得出来。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "option 要写在 select 里",
+     "why": "写成并列的两个标签，选项就不会出现在下拉框里。"
     }
    ],
    "terms": [
@@ -427,7 +573,14 @@ window.EXERCISES['html'] = {
      "use": "加在「红色」上"
     }
    ],
-   "reference": "<select>\n  <option selected>红色</option>\n  <option>绿色</option>\n  <option>蓝色</option>\n</select>"
+   "reference": "<select>\n  <option selected>红色</option>\n  <option>绿色</option>\n  <option>蓝色</option>\n</select>",
+   "lineMap": [
+    {
+     "where": "&lt;p>",
+     "line": "第 11 行",
+     "what": "下面加 select"
+    }
+   ]
   },
   {
    "id": "html-10",
@@ -458,6 +611,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "性别互斥 → radio；爱好可多选 → checkbox。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "回到概念自问一遍",
+     "why": "问自己：这三个性别能同时选中吗？如果能，那 radio 没设同名 name。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "radio 不同名就不互斥",
+     "why": "两个 radio 都叫 gender 才会互斥；名字不同就是两组，各选一个。"
     }
    ],
    "terms": [
@@ -503,6 +666,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 结果",
      "where": "运行后第一行变红，第二行不变",
      "why": "这就是 class 的价值：同一批元素里，只挑你要改的那几个。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看预览里第一行是不是红色",
+     "why": "第二行必须保持原色。如果两行都红，说明 CSS 写成了 p { }，而不是 .red { }。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "选择器的点是关键",
+     "why": "p 是选所有段落，.red 才是选 class；漏掉那个点，整页都会变色。"
     }
    ],
    "terms": [
@@ -525,7 +698,14 @@ window.EXERCISES['html'] = {
      "use": "color: red"
     }
    ],
-   "reference": "<p class=\"red\">我是红色的</p>\n<p>我是普通颜色</p>\n\nCSS:\n.red { color: red; }"
+   "reference": "<p class=\"red\">我是红色的</p>\n<p>我是普通颜色</p>\n\nCSS:\n.red { color: red; }",
+   "lineMap": [
+    {
+     "where": ".red {",
+     "line": "第 7 行",
+     "what": "规则已有，检查第一个 p 的 class"
+    }
+   ]
   },
   {
    "id": "html-12",
@@ -556,6 +736,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 实践建议",
      "where": "选第一个",
      "why": "正因为 id 权重太高、难覆盖，实际项目里样式一般都用 class，id 留给锚点和 JS。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "记住「权重大的赢」",
+     "why": "别被书写顺序骗了：顺序只在权重相同时才起作用。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "不要用 !important 救场",
+     "why": "它会让后面的样式都失效，越写越乱；正确做法是理清选择器层级。"
     }
    ],
    "terms": [
@@ -607,6 +797,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 完整写法",
      "where": "padding:16px; margin:20px; border:1px solid #ddd; border-radius:8px;",
      "why": "border 的简写顺序是「宽度 样式 颜色」，缺一不可。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看卡片四周",
+     "why": "卡片内部文字离边框有 16px 空隙（padding），卡片外面离页面边缘 20px（margin）。两者位置不同，别写反。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "border 三要素不能少",
+     "why": "只写 1px 不写样式（solid），边框根本不显示；这是最常见的「我明明写了却没效果」。"
     }
    ],
    "terms": [
@@ -641,7 +841,14 @@ window.EXERCISES['html'] = {
      "use": "理解卡片尺寸怎么算"
     }
    ],
-   "reference": ".card {\n  background: #fdf1e8;\n  padding: 16px;\n  margin: 20px;\n  border: 1px solid #ddd;\n  border-radius: 8px;\n}"
+   "reference": ".card {\n  background: #fdf1e8;\n  padding: 16px;\n  margin: 20px;\n  border: 1px solid #ddd;\n  border-radius: 8px;\n}",
+   "lineMap": [
+    {
+     "where": ".card {",
+     "line": "第 7 行",
+     "what": "在这个规则里加四条声明"
+    }
+   ]
   },
   {
    "id": "html-14",
@@ -665,6 +872,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 完整",
      "where": "见参考答案，注意每条声明以分号结尾",
      "why": "少个分号会让下一条声明失效，这是新手最常见的错。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "对比标题和正文的大小、颜色",
+     "why": "标题应明显更大更粗且是橙色；正文偏小、偏灰、行距舒展。全一样说明选择器没命中。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "检查分号",
+     "why": "少一个分号，它后面那条声明会被忽略；浏览器一般不报错，所以很难发现。"
     }
    ],
    "terms": [
@@ -693,7 +910,14 @@ window.EXERCISES['html'] = {
      "use": "#dd7a4e / #555"
     }
    ],
-   "reference": ".t {\n  font-size: 24px;\n  font-weight: 700;\n  color: #dd7a4e;\n}\n.p {\n  font-size: 14px;\n  color: #555;\n  line-height: 1.8;\n}"
+   "reference": ".t {\n  font-size: 24px;\n  font-weight: 700;\n  color: #dd7a4e;\n}\n.p {\n  font-size: 14px;\n  color: #555;\n  line-height: 1.8;\n}",
+   "lineMap": [
+    {
+     "where": ".t {",
+     "line": "第 7 行",
+     "what": "标题规则：字号/字重/颜色"
+    }
+   ]
   },
   {
    "id": "html-15",
@@ -717,6 +941,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 去掉边框 + 内边距",
      "where": "<code>border: 0; padding: 10px 20px;</code>",
      "why": "按钮默认有边框，不清掉会看到一圈灰线；上下 10、左右 20 让它更饱满。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看按钮是不是胶囊形",
+     "why": "两端是半圆、没有灰边框、文字白色居中；有灰线说明 border:0 没生效或被别的规则覆盖。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "渐变别写成 background: orange",
+     "why": "linear-gradient 是函数，括号和逗号都不能少，写错整条声明会被丢弃。"
     }
    ],
    "terms": [
@@ -745,7 +979,14 @@ window.EXERCISES['html'] = {
      "use": "去掉灰线"
     }
    ],
-   "reference": ".btn {\n  background: linear-gradient(135deg, #e2794f, #dd7a4e);\n  color: #fff;\n  border: 0;\n  border-radius: 999px;\n  padding: 10px 20px;\n}"
+   "reference": ".btn {\n  background: linear-gradient(135deg, #e2794f, #dd7a4e);\n  color: #fff;\n  border: 0;\n  border-radius: 999px;\n  padding: 10px 20px;\n}",
+   "lineMap": [
+    {
+     "where": ".btn {",
+     "line": "第 7 行",
+     "what": "按钮规则：背景/圆角/边框/内边距"
+    }
+   ]
   },
   {
    "id": "html-16",
@@ -776,6 +1017,16 @@ window.EXERCISES['html'] = {
      "t": "第 3 层 · 选哪个",
      "where": "选「以上都可以」",
      "why": "三种是不同年代的写法，现代项目更常用 flex 或 margin auto。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "自己复述三种方法的前提",
+     "why": "margin auto 要固定宽度；text-align 要作用在父元素且子元素是行内/行内块；flex 最通用。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "块级元素直接 text-align 无效",
+     "why": "因为 text-align 管的是行内内容，块级 div 会撑满整行，看起来没居中。"
     }
    ],
    "terms": [
@@ -831,6 +1082,16 @@ window.EXERCISES['html'] = {
      "t": "第 5 层 · 检查",
      "where": "点「窄屏预览」按钮看效果",
      "why": "预览默认按 1100px 计算，点窄屏才切到 420px，这样能验证媒体查询。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "分别看宽屏和窄屏",
+     "why": "默认 1100px 下应并排；点「窄屏预览」后应上下排。只测一种宽度，媒体查询写没写都看不出来。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "flex 写在子元素上没用",
+     "why": "display:flex 是给「容器」的；写在 .card 上只会让卡片内部变成弹性容器，两张卡还是上下排。"
     }
    ],
    "terms": [
@@ -865,7 +1126,24 @@ window.EXERCISES['html'] = {
      "use": "窄屏换行"
     }
    ],
-   "reference": ".wrap {\n  padding: 16px;\n  display: flex;\n  gap: 12px;\n}\n.card {\n  flex: 1;\n  background: #fdf1e8;\n  border: 1px solid #f4d9c8;\n  border-radius: 12px;\n  padding: 20px;\n}\n@media (max-width: 900px) {\n  .wrap { flex-direction: column; }\n}"
+   "reference": ".wrap {\n  padding: 16px;\n  display: flex;\n  gap: 12px;\n}\n.card {\n  flex: 1;\n  background: #fdf1e8;\n  border: 1px solid #f4d9c8;\n  border-radius: 12px;\n  padding: 20px;\n}\n@media (max-width: 900px) {\n  .wrap { flex-direction: column; }\n}",
+   "lineMap": [
+    {
+     "where": ".wrap {",
+     "line": "第 7 行",
+     "what": "加 display:flex; gap:12px;"
+    },
+    {
+     "where": ".card {",
+     "line": "第 8 行",
+     "what": "加 flex: 1;"
+    },
+    {
+     "where": "&lt;/style>",
+     "line": "第 9 行",
+     "what": "在这行之前加 @media 块"
+    }
+   ]
   },
   {
    "id": "html-18",
@@ -894,6 +1172,16 @@ window.EXERCISES['html'] = {
      "t": "第 4 层 · 为什么不用 margin",
      "where": "对比一下 <code>margin:auto</code> 的写法",
      "why": "flex 容器里子元素用 margin:auto 也能居中，但两个 center 更直观、更好读。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看小方块是否在正中间",
+     "why": "水平垂直都要居中。只有水平居中说明只写了 justify-content，漏了 align-items。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "容器要有确定高度",
+     "why": "没有 height 时容器高度由内容决定，垂直居中看不出任何效果。"
     }
    ],
    "terms": [
@@ -916,7 +1204,14 @@ window.EXERCISES['html'] = {
      "use": "两个属性都用它"
     }
    ],
-   "reference": ".box {\n  width: 300px;\n  height: 200px;\n  background: #fdf1e8;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}"
+   "reference": ".box {\n  width: 300px;\n  height: 200px;\n  background: #fdf1e8;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}",
+   "lineMap": [
+    {
+     "where": ".box {",
+     "line": "第 7 行",
+     "what": "加 display:flex + 两个 align"
+    }
+   ]
   },
   {
    "id": "html-19",
@@ -945,6 +1240,16 @@ window.EXERCISES['html'] = {
      "t": "第 4 层 · 顺序很重要",
      "where": "@media 写在 .title 规则之后",
      "why": "同权重下后写的赢；如果写在前面，可能被后面的基础样式覆盖。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "切到窄屏预览看字号和颜色",
+     "why": "宽屏 32px 黑色，窄屏 20px 蓝色；如果窄屏没变，多半是 @media 写在了基础规则前面被覆盖。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "max-width 与 min-width 别搞反",
+     "why": "max-width:600px 表示「≤600 生效」，min-width 是「≥600 生效」，方向完全不同。"
     }
    ],
    "terms": [
@@ -967,7 +1272,19 @@ window.EXERCISES['html'] = {
      "use": "媒体查询写在后面"
     }
    ],
-   "reference": ".title { font-size: 32px; }\n\n@media (max-width: 600px) {\n  .title {\n    font-size: 20px;\n    color: blue;\n  }\n}"
+   "reference": ".title { font-size: 32px; }\n\n@media (max-width: 600px) {\n  .title {\n    font-size: 20px;\n    color: blue;\n  }\n}",
+   "lineMap": [
+    {
+     "where": ".title {",
+     "line": "第 7 行",
+     "what": "基础字号写在这里"
+    },
+    {
+     "where": "&lt;/style>",
+     "line": "第 8 行",
+     "what": "在这行之前加 @media 块"
+    }
+   ]
   },
   {
    "id": "html-20",
@@ -1001,6 +1318,16 @@ window.EXERCISES['html'] = {
      "t": "第 5 层 · 自查",
      "where": "点「窄屏预览」看是不是变成单列",
      "why": "如果没变，多半是媒体查询写在基础规则前面，被覆盖了。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "三步验收",
+     "why": "①三张卡在一行且间距均匀 ②缩放/窄屏预览后变单列 ③卡片内标题和描述不要挤在一起。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "flex:1 和 flex:1 1 220px 的区别",
+     "why": "flex:1 会强行平分、不换行；要自动换行必须给 flex-basis（如 1 1 220px）配合 flex-wrap:wrap。"
     }
    ],
    "terms": [
@@ -1035,7 +1362,24 @@ window.EXERCISES['html'] = {
      "use": "让卡片更紧凑"
     }
    ],
-   "reference": ".list {\n  padding: 16px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.card {\n  flex: 1 1 220px;\n  background: #fdf1e8;\n  border: 1px solid #f4d9c8;\n  border-radius: 12px;\n  padding: 16px;\n}\n.card h3 { margin: 0 0 6px; font-size: 15px; }\n.card p { margin: 0; font-size: 13px; color: #7a6a5a; }\n@media (max-width: 700px) {\n  .list { flex-direction: column; }\n}"
+   "reference": ".list {\n  padding: 16px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n.card {\n  flex: 1 1 220px;\n  background: #fdf1e8;\n  border: 1px solid #f4d9c8;\n  border-radius: 12px;\n  padding: 16px;\n}\n.card h3 { margin: 0 0 6px; font-size: 15px; }\n.card p { margin: 0; font-size: 13px; color: #7a6a5a; }\n@media (max-width: 700px) {\n  .list { flex-direction: column; }\n}",
+   "lineMap": [
+    {
+     "where": ".list {",
+     "line": "第 7 行",
+     "what": "加 flex / wrap / gap"
+    },
+    {
+     "where": ".card {",
+     "line": "第 8 行",
+     "what": "加 flex:1 1 220px，去掉 margin-bottom"
+    },
+    {
+     "where": "&lt;/style>",
+     "line": "第 9 行",
+     "what": "在这行之前加 @media 块"
+    }
+   ]
   }
  ]
 };

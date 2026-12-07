@@ -50,8 +50,8 @@ def check_banks():
         if len(items) < 20:
             probs.append(f"题数 {len(items)} < 20")
         for it in items:
-            if len(it.get("hints", [])) < 3:
-                probs.append(f"{it['id']} 提示不足 3 层")
+            if len(it.get("hints", [])) < 5:
+                probs.append(f"{it['id']} 提示不足 5 层")
             if len(it.get("terms", [])) < 3:
                 probs.append(f"{it['id']} 术语不足 3 个")
             if it.get("type") == "code" and not it.get("reference"):

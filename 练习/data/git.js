@@ -29,6 +29,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 检查",
      "where": "git status",
      "why": "能看到「当前分支 main」就说明初始化成功。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "运行后 ls -a 看有没有 .git",
+     "why": "看到 .git 目录说明初始化成功；再 git status 应提示「在 main 分支上」。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别在家目录初始化",
+     "why": "在 C:\\Users\\你 里 init 会把整个用户目录纳入版本控制，之后每台机器都很卡；一定先进项目文件夹。"
     }
    ],
    "terms": [
@@ -78,6 +88,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 简短版",
      "where": "git status -s",
      "why": "一行一个文件，适合习惯命令行的人。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "改一个文件再看一次",
+     "why": "改动前显示「无文件要提交」，改动后出现 modified；说明 status 真的在反映状态。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "红绿颜色的含义",
+     "why": "红色是「还没 add」，绿色是「已暂存待提交」；分不清就会以为 add 没用。"
     }
    ],
    "terms": [
@@ -128,6 +148,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 为什么要暂存",
      "where": "可以只提交一部分改动",
      "why": "暂存区让你「分次提交」，历史更清楚。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "add 完再看 status",
+     "why": "文件名应从红色变绿色；没变色说明路径写错（注意相对当前目录）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "git add . 会带上不该提交的",
+     "why": "node_modules、.env 会被一起加进去；先配好 .gitignore 再 add .。"
     }
    ],
    "terms": [
@@ -178,6 +208,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 说明怎么写",
      "where": "「做了什么」而不是「改了哪个文件」",
      "why": "好说明让人一眼看懂历史。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "commit 后用 git log 看",
+     "why": "应出现一条带「初始化项目」说明的记录和 commit 号。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "没 add 就 commit",
+     "why": "提示「nothing added to commit」；先 git add，再 commit。"
     }
    ],
    "terms": [
@@ -228,6 +268,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 按 q 退出",
      "where": "进入分页视图后按 q",
      "why": "不然会卡住在末尾。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看提交条数和时间",
+     "why": "条数应和你提交次数一致；只有一条说明之前没提交成功。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "卡在分页里出不来",
+     "why": "git log 用分页器，按 q 退出；按 Ctrl+C 也行，但不太优雅。"
     }
    ],
    "terms": [
@@ -278,6 +328,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 已暂存的",
      "where": "git diff --staged",
      "why": "看已经 add 进去的改动。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "读 diff 的加减号",
+     "why": "+ 是你新增的行，- 是删掉的行；看懂这两类符号就够日常用了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "add 之后 diff 变空",
+     "why": "git diff 只看未暂存的改动；已经 add 的要用 git diff --staged。"
     }
    ],
    "terms": [
@@ -328,6 +388,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 只想撤销暂存",
      "where": "git restore --staged 文件",
      "why": "把文件从暂存区拿出来，改动还留着。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "restore 后再看文件",
+     "why": "文件应回到上次提交的样子；如果改动还在，说明路径写错或没保存过。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "这个操作不可撤销",
+     "why": "未提交的改动一旦 restore 就找不回来（除非编辑器有本地历史）；动手前先想清楚。"
     }
    ],
    "terms": [
@@ -380,6 +450,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "团队协作里先 fetch 再决定，更稳。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看工作区有没有变化",
+     "why": "fetch 之后代码文件不变（只更新了远端信息），pull 之后文件会变——这就是最直观的区别。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "本地有未提交改动时 pull",
+     "why": "可能冲突或被拒绝；先 commit 或 stash，再 pull。"
     }
    ],
    "terms": [
@@ -432,6 +512,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "一句记法：分支 = 平行宇宙。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看分支列表",
+     "why": "git branch 能看到多条线；每条线的提交历史互不影响，合并前 main 一直是干净的。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "在 main 上直接改",
+     "why": "实验性代码混进主分支，回滚很麻烦；动手前先开分支。"
     }
    ],
    "terms": [
@@ -482,6 +572,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 确认",
      "where": "git branch",
      "why": "当前分支前面会有 * 号。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看提示符或 git branch",
+     "why": "当前分支前有 * 号；切换失败通常是分支名写错或工作区有冲突改动。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "只建不切",
+     "why": "git branch 名字 只创建不切换；要切换得用 switch 或 checkout。"
     }
    ],
    "terms": [
@@ -531,6 +631,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 冲突",
      "where": "同一行被两边改过会冲突",
      "why": "手动解决后 git add + commit。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看 main 的提交历史",
+     "why": "合并后 git log 里应出现被合并分支的提交；文件内容也应对上。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "合并方向反了",
+     "why": "在 feature 上 merge main 和 在 main 上 merge feature 结果不同；先切到接收方再合并。"
     }
    ],
    "terms": [
@@ -583,6 +693,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "上传用 push，下载用 clone/pull。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "git remote -v 看地址",
+     "why": "能看到 origin 对应的 URL 就说明登记成功；这一步不会动任何代码。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "以为 add remote 就上传了",
+     "why": "它只是记地址；真正上传要 push，下载要 clone/pull。"
     }
    ],
    "terms": [
@@ -634,6 +754,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 失败排查",
      "where": "权限/分支名/是否已 pull",
      "why": "被拒绝时先 pull 再 push。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "去网页上看仓库",
+     "why": "push 成功后，远程仓库页面应出现你的新提交和文件。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "被 rejected",
+     "why": "远程有你没有的提交：先 git pull --rebase，再 push；别直接 --force。"
     }
    ],
    "terms": [
@@ -683,6 +813,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 克隆到指定目录",
      "where": "git clone 地址 目录名",
      "why": "不加就用仓库名当目录。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "进目录看 git log",
+     "why": "克隆下来的仓库应有完整历史，remote 也已指向原地址。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "https 和 ssh 的选择",
+     "why": "https 要输账号 token，ssh 要配密钥；公司网络常封 22 端口，ssh 可能连不上。"
     }
    ],
    "terms": [
@@ -735,6 +875,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "依赖目录、密钥、编译产物都该忽略。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "git status 看还提不提示",
+     "why": "被忽略的文件不再出现在未跟踪列表里，说明规则生效。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "已提交过的文件忽略不掉",
+     "why": ".gitignore 只对未跟踪文件生效；已跟踪的要先 git rm --cached。"
     }
    ],
    "terms": [
@@ -785,6 +935,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 危险",
      "where": "--hard 会丢改动",
      "why": "用之前先确认没有未保存的东西。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "reset 后看 git status",
+     "why": "应显示「已暂存的改动」，说明提交被撤销、内容还在。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "--hard 会连改动一起丢",
+     "why": "确认没有未保存的东西再用；误操作后只能靠 reflog 抢救。"
     }
    ],
    "terms": [
@@ -843,6 +1003,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "推进公共分支用 merge，整理自己的分支用 rebase。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看历史图形",
+     "why": "git log --graph --oneline 能直观看到 merge 有分叉、rebase 是一条直线。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别 rebase 公共分支",
+     "why": "会改写 commit id，别人的分支全对不上；只在自己还没推送的分支上 rebase。"
     }
    ],
    "terms": [
@@ -894,6 +1064,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 追改名",
      "where": "--follow",
      "why": "文件改过名也能追到历史。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "对照文件当前内容",
+     "why": "log -p 里最后一次改动，应该和文件现在的样子一致。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "文件改名后历史断了",
+     "why": "默认不追踪改名；加 --follow 才能看到改名前的记录。"
     }
    ],
    "terms": [
@@ -946,6 +1126,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "大提交 = 无法回滚的提交。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看自己最近的 log",
+     "why": "如果一条提交里塞了五个不相关的改动，说明粒度过大；之后回滚会很痛苦。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "提交说明写「update」",
+     "why": "一周后你自己也看不懂改了什么；写清「修了什么/为什么」。"
     }
    ],
    "terms": [
@@ -998,6 +1188,16 @@ window.EXERCISES['git'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "铁律：**别重写别人的历史。**"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想别人要做什么",
+     "why": "强推后同事必须 reset --hard 或重新 clone，未推送的提交可能直接丢失。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "force-with-lease 也不能乱用",
+     "why": "它只是在你确认远端没变时才允许强推，仍然会改写历史；公共分支一律禁止。"
     }
    ],
    "terms": [

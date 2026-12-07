@@ -33,6 +33,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 常用组合",
      "where": "ls -la",
      "why": "l 显示详情（权限、大小、时间），a 显示隐藏。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "对比加不加 -a 的输出",
+     "why": "不加 -a 时看不到 .bashrc 这类点文件；加了才出现。能看出差异才算真懂参数。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "参数别挤成一个词",
+     "why": "ls-la 会被当成文件名的第一部分；参数要用空格分开或合并成 -la。"
     }
    ],
    "terms": [
@@ -82,6 +92,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 路径别写错",
      "where": "cd projects（当前目录下的）",
      "why": "如果要跳别处，写完整路径 /home/kali/projects。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "用 pwd 确认位置",
+     "why": "cd 完马上 pwd，看路径末尾是不是 projects——这是验证是否进去的最快方法。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "目录名大小写",
+     "why": "Linux 区分大小写，Projects 和 projects 是两个目录，写错会报 No such file or directory。"
     }
    ],
    "terms": [
@@ -131,6 +151,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 对比",
      "where": "和 ls 区别",
      "why": "ls 列内容，pwd 告诉你「你在哪」。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "和提示符对照",
+     "why": "pwd 输出的绝对路径，末尾应该就是你当前所在目录；和提示符里的短名字能对上。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别和 ls 混",
+     "why": "pwd 是「我在哪」，ls 是「这里有什么」——回答的是两个不同问题。"
     }
    ],
    "terms": [
@@ -182,6 +212,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 只看开头结尾",
      "where": "head / tail",
      "why": "大日志文件用 head -n 20 看前 20 行。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看是否一口气刷完",
+     "why": "cat 会把全文直接倒出来；如果内容很长占满屏幕，说明该用 less。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "cat 不是「打开」",
+     "why": "cat 只读不改；想编辑要用 nano/vim，别在 cat 里找保存键。"
     }
    ],
    "terms": [
@@ -234,6 +274,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 数字写法",
      "where": "rwx = 7，r-x = 5，r-- = 4",
      "why": "所以 755 就是 rwxr-xr-x。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "把 -rwxr-xr-- 念一遍",
+     "why": "属主 rwx（读写执行）、属组 r-x（读执行）、其他人 r--（只读）——念得出来就记住了。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别把 rwx 当固定顺序",
+     "why": "顺序固定是 r→w→x，没有的位用 - 占位；看到 r-x 说明没有写权限。"
     }
    ],
    "terms": [
@@ -291,6 +341,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 更精确",
      "where": "chmod 755 或 u+x",
      "why": "755 = 属主可读写执行、其他人可读可执行。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "用 ls -l 看权限位",
+     "why": "执行后 run.sh 那行应出现 x（如 -rwxr-xr-x）；没有 x 说明命令没生效。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "chmod 只管权限不管内容",
+     "why": "脚本第一行没写 #!/bin/bash 时，即使可执行也可能跑不起来。"
     }
    ],
    "terms": [
@@ -342,6 +402,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 找特定进程",
      "where": "配合 grep：ps aux | grep python",
      "why": "管道把输出交给 grep 过滤。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "配合 grep 精确找",
+     "why": "ps aux | grep python 能立刻看到 python 进程；这比翻长列表快得多。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "grep 会匹配到自己",
+     "why": "grep python 那行本身也含 python；用 grep -v grep 把它排掉。"
     }
    ],
    "terms": [
@@ -392,6 +462,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 顺序",
      "where": "先 kill，不行再 kill -9",
      "why": "给程序机会清理临时文件。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "杀完再 ps 看一眼",
+     "why": "进程应该从列表消失；如果还在，可能 PID 写错或权限不够。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "先礼后兵",
+     "why": "直接 -9 会让程序来不及保存；先 kill（默认 TERM），不行再 -9。"
     }
    ],
    "terms": [
@@ -443,6 +523,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 递归搜目录",
      "where": "grep -r error ./src",
      "why": "-r 会进子目录，找代码常用。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看输出行里有几条 error",
+     "why": "命中的整行都会打印；如果没输出，可能文件里真没有，或大小写不同（试试 -i）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "关键词带空格要加引号",
+     "why": "grep connection refused file 会被当成三个文件；写成 grep \"connection refused\" file。"
     }
    ],
    "terms": [
@@ -492,6 +582,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 复制目录",
      "where": "cp -r 目录 目标",
      "why": "-r 递归，复制目录必须加。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "用 ls 看两个文件都在",
+     "why": "cp 之后 a.txt 和 b.txt 应同时存在；如果只剩一个，说明你用的是 mv。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "复制目录要 -r",
+     "why": "cp 目录 目标 会报 omitting directory；必须 cp -r。"
     }
    ],
    "terms": [
@@ -544,6 +644,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "记住：软链接怕原文件消失，硬链接不怕。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "ls -l 看箭头",
+     "why": "软链接显示成 link -> 目标；硬链接看不出区别，但两个名字的 inode 号相同（ls -i）。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "硬链接不能跨分区",
+     "why": "跨文件系统做硬链接会报 Invalid cross-device link；软链接没这个限制。"
     }
    ],
    "terms": [
@@ -593,6 +703,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 对比 du",
      "where": "du -sh 目录",
      "why": "想知道某个文件夹多大用 du。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看 Use% 那一列",
+     "why": "接近 100% 的分区就是快满了；注意 / 满了会导致系统异常。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "df 看分区，du 看目录",
+     "why": "想知道「谁占的空间」要用 du -sh 目录；用 df 是看不到具体目录的。"
     }
    ],
    "terms": [
@@ -645,6 +765,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 老命令",
      "where": "ifconfig",
      "why": "很多新系统默认没装，用 ip 更稳。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "找 inet 那一行",
+     "why": "eth0 或 wlan0 后面的 inet 就是你的地址；只有 127.0.0.1 说明没连上网。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "别把回环当本机 IP",
+     "why": "127.0.0.1 永远指自己，别人连不上；要给别人地址得用网卡上的那个。"
     }
    ],
    "terms": [
@@ -696,6 +826,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 启停",
      "where": "systemctl start/stop/enable",
      "why": "enable 是开机自启，start 只是现在起来。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "找 Active 那一行",
+     "why": "看到 active (running) 就是在跑；inactive (dead) 说明没启动。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "服务名要准",
+     "why": "Debian 系叫 ssh，有些系统叫 sshd；名字错了会报 Unit not found。"
     }
    ],
    "terms": [
@@ -748,6 +888,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 答案",
      "where": "选第一个",
      "why": "记住：sudo 是「这一次我要管理员权限」。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看提示符变化",
+     "why": "sudo 执行时不换用户，但命令以 root 身份运行；失败会提示「不在 sudoers 文件中」。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "sudo 只对一条命令生效",
+     "why": "想连续多条用 sudo -i 或 sudo bash；写 sudo cd 是没意义的（cd 是 shell 内置）。"
     }
    ],
    "terms": [
@@ -799,6 +949,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 更快的方式",
      "where": "locate nginx.conf",
      "why": "靠预建索引，秒出结果，但可能过期。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看输出路径对不对",
+     "why": "找到的路径应真实存在（ls 一下）；如果刷了一屏 Permission denied，那是正常的权限噪音。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "通配符要加引号",
+     "why": "find / -name *.conf 会被 shell 先展开；写 '*.conf' 才是让 find 自己匹配。"
     }
    ],
    "terms": [
@@ -848,6 +1008,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 管道不是重定向",
      "where": "| 是把输出给下一个命令",
      "why": "> 是写到文件，两者别混。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "cat 一下 list.txt",
+     "why": "文件内容应和刚才屏幕上的输出一致；如果文件是空的，说明命令写错了或没有输出。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "覆盖和追加",
+     "why": "用 > 写日志会一次次清空；写日志要用 >>，否则只留最后一次。"
     }
    ],
    "terms": [
@@ -899,6 +1069,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 解压",
      "where": "tar -xzf project.tar.gz",
      "why": "x 表示解压，其他参数一样。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "ls -lh 看压缩包大小",
+     "why": "应生成 project.tar.gz；大小为 0 说明参数顺序写错，把文件名当成了目录。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "-f 后面紧跟文件名",
+     "why": "tar -czf 文件名 目录：f 的参数必须是包名，不能写 tar czf 目录 文件名。"
     }
    ],
    "terms": [
@@ -951,6 +1131,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 和重定向的区别",
      "where": "| 接命令，> 接文件",
      "why": "别混：> 是写文件。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "想象数据流向",
+     "why": "左边输出 → 右边输入；如果你写的命令没有输出（比如 cd），管道后面就什么也收不到。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "管道 vs 重定向",
+     "why": "| 后面接命令，> 后面接文件；写成 ps aux > grep python 会生成一个叫 grep 的文件（然后报错）。"
     }
    ],
    "terms": [
@@ -1003,6 +1193,16 @@ window.EXERCISES['linux'] = {
      "t": "第 3 层 · 另一种写法",
      "where": "ps aux | sort -k3 -rn | head -5",
      "why": "sort 的 -k3 指定第 3 列（CPU%），-rn 降序按数字排。"
+    },
+    {
+     "t": "第 4 层 · 怎么自查",
+     "where": "看第一行是不是表头",
+     "why": "head -5 会把表头算进去，所以实际只看到 4 个进程；想看 5 个用 head -6。"
+    },
+    {
+     "t": "第 5 层 · 常见坑",
+     "where": "降序的减号",
+     "why": "--sort=-%cpu 的减号表示降序，漏了就是升序，看到的是最闲的进程。"
     }
    ],
    "terms": [
