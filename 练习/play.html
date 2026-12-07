@@ -114,6 +114,10 @@
   th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
   th{background:var(--panel2)}
   td code{background:#fdf1e8;color:#a3623f;padding:2px 5px;border-radius:4px;font-size:12px}
+  .steps{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .step{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--soft);
+        padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+  .step input{margin-top:3px;accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -196,7 +200,17 @@ function renderQ(){
     '</div>';
 
   html += '<div class="card"><h3><span class="dot"></span>题目</h3>' +
-          '<div class="task">' + it.task + '</div></div>';
+          '<div class="task">' + it.task + '</div>';
+  if (it.steps && it.steps.length){
+    st.steps = st.steps || {};
+    html += '<div style="margin-top:12px"><b style="font-size:13px">完成清单</b><div class="steps">';
+    it.steps.forEach(function(step, i){
+      html += '<label class="step"><input type="checkbox" data-s="' + i + '"' +
+        (st.steps[i] ? ' checked' : '') + '> <span>' + step + '</span></label>';
+    });
+    html += '</div></div>';
+  }
+  html += '</div>';
 
   /* 答题区 */
   html += '<div class="card"><h3><span class="dot"></span>' +
@@ -254,6 +268,18 @@ function renderQ(){
   var aiQ = encodeURIComponent(DATA.title + ' ' + it.title);
   html += '<div class="ai-row"><a href="http://127.0.0.1:8767/?q=' + aiQ + '" target="_blank">' +
           '🤖 不会？问一问 AI（本地）</a></div>';
+
+  /* 步骤清单勾选 */
+  Array.prototype.forEach.call(document.querySelectorAll('.step input'), function(cb){
+    cb.addEventListener('change', function(){
+      st.steps = st.steps || {};
+      st.steps[cb.dataset.s] = cb.checked;
+      saveState();
+      var box = document.querySelectorAll('.step input');
+      var all = Array.prototype.every.call(box, function(x){ return x.checked; });
+      if (all) { st.done = true; saveState(); renderSide(); }
+    });
+  });
 
   /* 行号对照（可选）：必须在 innerHTML 赋值前拼进 html */
   if (it.lineMap && it.lineMap.length){
@@ -472,6 +498,13 @@ function renderQ(){
     if (!DATA){
       el('main').innerHTML = '<div class="empty">题库格式不对：' + esc(SUBJECT) + '</div>';
       return;
+    }
+    var group = new URLSearchParams(location.search).get('group');
+    if (group){
+      var picked = DATA.items.filter(function(x){ return x.group === group; });
+      if (picked.length){
+        DATA = { title: DATA.title, sub: group, items: picked };
+      }
     }
     loadState();
     var start = Number(new URLSearchParams(location.search).get('n') || 0);
