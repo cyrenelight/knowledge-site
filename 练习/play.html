@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>练习 · 拾页知识库</title>
+<style>
+  :root{
+    --bg:#fdfaf5;--panel:#fff;--panel2:#fbf6ef;--line:#f0e7db;
+    --text:#2f2a24;--soft:#5b5348;--muted:#a4947f;
+    --accent:#dd7a4e;--accent-soft:#fdf1e8;
+    --green:#4f9d63;--green-soft:#eff8f0;--amber:#c07a1e;--amber-soft:#fdf6e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  a{color:var(--accent)}
+  .layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+  @media(max-width:820px){ .layout{grid-template-columns:1fr} .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)} }
+
+  /* 左：题目列表 */
+  .side{background:var(--panel);border-right:1px solid var(--line);padding:14px;}
+  .side{position:sticky;top:0;height:100vh;overflow-y:auto}
+  .side h1{font-size:15px;margin:0 0 4px}
+  .side .sub{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .bar i{display:block;height:100%;background:var(--green);width:0;transition:.3s}
+  .qitem{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;
+         font-size:13px;color:var(--soft);cursor:pointer;text-decoration:none}
+  .qitem:hover{background:var(--panel2)}
+  .qitem.cur{background:var(--accent-soft);color:#a3623f;font-weight:700}
+  .qitem .lv{font-size:10px;color:var(--muted);min-width:20px}
+  .qitem .ok{color:var(--green);font-weight:800}
+
+  /* 右：主体 */
+  main{padding:22px 26px 80px;max-width:900px}
+  .crumb{color:var(--muted);font-size:12.5px;margin-bottom:6px}
+  h2.title{font-size:23px;margin:0 0 8px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;
+       background:var(--accent-soft);color:#a3623f;border:1px solid #f4d9c8}
+  .tag.lv{background:var(--green-soft);color:#3f7a4f;border-color:#d4e9db}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:16px;margin-bottom:14px;min-width:0}
+  .card h3{font-size:14px;margin:0 0 9px;display:flex;gap:7px;align-items:center}
+  .card h3 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .task{background:var(--panel2);border:1px dashed var(--line);border-radius:11px;padding:12px 14px;font-size:14px}
+  .task code{background:#fdf1e8;color:#a3623f;padding:2px 5px;border-radius:4px;font-size:12.5px}
+
+  textarea{width:100%;height:260px;resize:vertical;padding:13px;border:1px solid var(--line);
+           border-radius:11px;background:#2b2622;color:#f3ece2;
+           font:13px/1.7 Consolas,"Cascadia Mono",monospace;outline:none}
+  .bar-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:8px 14px;
+         border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.primary{background:linear-gradient(135deg,#e2794f,#dd7a4e);border:0;color:#fff}
+  button.hint{background:var(--amber-soft);border-color:#f0e0bb;color:#8a5a12}
+  button:disabled{opacity:.5;cursor:not-allowed}
+
+  .preview-box{width:100%;max-width:100%;height:260px;overflow:hidden;position:relative;
+               border:1px solid var(--line);border-radius:11px;background:#fff}
+  .preview-box iframe{width:1100px;height:600px;border:0;transform-origin:top left}
+  .preview-tip{margin-top:6px;font-size:12px;color:var(--muted)}
+
+  .hint-item{background:var(--amber-soft);border:1px solid #f0e0bb;border-left:4px solid #e2b25c;
+             border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+  .hint-item .n{font-weight:800;color:#8a5a12;margin-right:5px}
+  .hint-item .where{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed #e8d5ae;
+                    font-size:12.5px;color:#8a6a3c}
+  .hint-item .why{display:block;margin-top:4px;font-size:12.5px;color:#7a6a52}
+  .hint-empty{color:var(--muted);font-size:13px}
+
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opt{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);
+       border-radius:10px;cursor:pointer;font-size:14px}
+  .opt:hover{border-color:#e8b9a0;background:var(--panel2)}
+  .opt input{margin-top:4px;accent-color:var(--accent)}
+  .opt.right{border-color:#b9dfc8;background:var(--green-soft)}
+  .opt.wrong{border-color:#e8b7b5;background:#fdf0ef}
+
+  .fill-row{display:flex;gap:8px;flex-wrap:wrap}
+  .fill-row input[type=text]{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--line);
+                              border-radius:9px;background:var(--bg);font-size:14px;outline:none}
+  .res{margin-top:9px;font-size:14px;font-weight:700}
+  .res.ok{color:var(--green)} .res.no{color:#c0504d}
+
+  details{margin-top:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)}
+  details summary{cursor:pointer;padding:10px 13px;font-weight:700;font-size:13.5px;color:var(--soft)}
+  details pre{margin:0;padding:13px;overflow:auto;font:12.5px/1.75 Consolas,monospace;color:#3d3630}
+  .locked{color:var(--muted);font-size:13px;padding:10px 13px}
+
+  .term-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .term-search{flex:1;min-width:130px;padding:6px 10px;border:1px solid var(--line);
+               border-radius:8px;background:var(--bg);font-size:12.5px;outline:none}
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  @media(max-width:760px){ .terms{grid-template-columns:1fr} }
+  .term{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+  .term .th{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+  .term .th b{font-size:13px}
+  .term .th code{font:11.5px/1 Consolas,monospace;background:#fdf1e8;color:#a3623f;
+                 padding:2px 6px;border-radius:4px;border:1px solid #f4dcc8}
+  .term p{margin:0 0 4px;font-size:12.5px;color:var(--soft)}
+  .term .use{font-size:11.5px;color:var(--accent)}
+  .term .use::before{content:"这题里：";color:var(--muted)}
+
+  .ai-row{margin:6px 0 0}
+  .ai-row a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
+            text-decoration:none;background:var(--accent-soft);border:1px solid #f4d9c8;
+            color:#a3623f;padding:7px 13px;border-radius:9px}
+  .ai-row a:hover{background:#fbe7d8}
+  .empty{color:var(--muted);padding:40px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <h1 id="subjTitle">练习</h1>
+    <div class="sub" id="subjSub">加载中…</div>
+    <div class="bar"><i id="progress"></i></div>
+    <div id="qlist"></div>
+  </aside>
+
+  <main id="main">
+    <div class="empty">正在加载题库…</div>
+  </main>
+</div>
+
+<script>
+/* ================= 工具 ================= */
+function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+function el(id){ return document.getElementById(id); }
+
+var SUBJECT = new URLSearchParams(location.search).get('subject') || 'html';
+var DATA = null;          // window.EXERCISES[SUBJECT]
+var STATE = {};           // localStorage 进度
+var cur = 0;
+var KEY = 'ex-' + SUBJECT;
+var VW = 1100;
+
+function loadState(){
+  try { STATE = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ STATE = {}; }
+  if (!STATE.items) STATE.items = {};
+}
+function saveState(){ localStorage.setItem(KEY, JSON.stringify(STATE)); }
+function itemState(id){
+  if (!STATE.items[id]) STATE.items[id] = {hints:0, done:false};
+  return STATE.items[id];
+}
+function doneCount(){
+  var n = 0;
+  DATA.items.forEach(function(it){ if (itemState(it.id).done) n++; });
+  return n;
+}
+
+/* ================= 题目列表 ================= */
+function renderSide(){
+  el('subjTitle').textContent = DATA.title;
+  el('subjSub').textContent = DATA.sub || ('共 ' + DATA.items.length + ' 题');
+  el('qlist').innerHTML = DATA.items.map(function(it, i){
+    var st = itemState(it.id);
+    return '<a class="qitem' + (i === cur ? ' cur' : '') + '" href="javascript:goto(' + i + ')">' +
+      '<span class="lv">' + (it.lv || 1) + '</span>' +
+      '<span style="flex:1">' + esc(it.title) + '</span>' +
+      (st.done ? '<span class="ok">✓</span>' : '') + '</a>';
+  }).join('');
+  var pct = Math.round(doneCount() / DATA.items.length * 100);
+  el('progress').style.width = pct + '%';
+  el('subjSub').textContent = '已完成 ' + doneCount() + ' / ' + DATA.items.length;
+}
+
+/* ================= 单题渲染 ================= */
+function goto(i){
+  cur = Math.max(0, Math.min(DATA.items.length - 1, i));
+  renderSide();
+  renderQ();
+  window.scrollTo(0, 0);
+}
+
+function renderQ(){
+  var it = DATA.items[cur];
+  var st = itemState(it.id);
+  var typeLabel = it.type === 'code' ? '写代码' : (it.type === 'choice' ? '选择题' : '填空');
+
+  var html = '';
+  html += '<div class="crumb">练习 / ' + esc(DATA.title) + ' / 第 ' + (cur + 1) + ' 题</div>';
+  html += '<h2 class="title">' + esc(it.title) + '</h2>';
+  html += '<div class="meta">' +
+    '<span class="tag lv">难度 ' + (it.lv || 1) + ' / 5</span>' +
+    '<span class="tag">' + typeLabel + '</span>' +
+    (st.done ? '<span class="tag" style="background:#e9f8f0;color:#2f7d52">✓ 已完成</span>' : '') +
+    '</div>';
+
+  html += '<div class="card"><h3><span class="dot"></span>题目</h3>' +
+          '<div class="task">' + it.task + '</div></div>';
+
+  /* 答题区 */
+  html += '<div class="card"><h3><span class="dot"></span>' +
+          (it.type === 'code' ? '在这里写' : '你的答案') + '</h3>';
+
+  if (it.type === 'code'){
+    html += '<textarea id="code"></textarea>';
+    html += '<div class="bar-row">' +
+      '<button class="primary" id="runBtn">▶ 运行</button>' +
+      '<button id="narrowBtn">📱 窄屏预览</button>' +
+      '<button id="resetCode">↺ 还原</button>' +
+      '<button id="doneBtn">✓ 我做完了</button>' +
+      '<button id="resetAll">🗑 重置本题</button></div>';
+    html += '<div style="margin-top:14px"><div class="preview-box" id="pbox">' +
+            '<iframe id="prev" sandbox="allow-same-origin"></iframe></div>' +
+            '<div class="preview-tip">模拟宽度：<b id="vw">1100px</b>（媒体查询按这个算）</div></div>';
+  } else if (it.type === 'choice'){
+    html += '<div class="opts" id="opts">' + it.options.map(function(o, i){
+      return '<label class="opt" data-i="' + i + '"><input type="radio" name="op" value="' + i + '"> <span>' + esc(o) + '</span></label>';
+    }).join('') + '</div>';
+    html += '<div class="bar-row"><button class="primary" id="checkBtn">提交答案</button>' +
+            '<button id="doneBtn2">✓ 我做完了</button><button id="resetAll">🗑 重置本题</button></div>' +
+            '<div class="res" id="res"></div>';
+  } else {
+    html += '<div class="fill-row"><input type="text" id="fill" placeholder="写下你的答案（多个答案用 | 分隔）">' +
+            '<button class="primary" id="checkBtn">提交答案</button>' +
+            '<button id="doneBtn2">✓ 我做完了</button><button id="resetAll">🗑 重置本题</button></div>' +
+            '<div class="res" id="res"></div>';
+  }
+  html += '</div>';
+
+  /* 术语卡 */
+  html += '<div class="card"><div class="term-head"><h3 style="margin:0"><span class="dot"></span>术语卡</h3>' +
+    '<input class="term-search" id="termSearch" placeholder="搜中文或英文" autocomplete="off">' +
+    '<button id="termBtn">📖 展开（' + (it.terms || []).length + '）</button></div>' +
+    '<div class="terms" id="termBox" style="display:none"></div></div>';
+
+  /* 提示 */
+  html += '<div class="card"><h3><span class="dot"></span>提示（一层比一层具体）</h3>' +
+    '<button class="hint" id="hintBtn"></button><div id="hintList" style="margin-top:10px"></div>' +
+    '<div id="refWrap" style="margin-top:6px"></div></div>';
+
+  /* AI */
+  var aiQ = encodeURIComponent(DATA.title + ' ' + it.title);
+  html += '<div class="ai-row"><a href="http://127.0.0.1:8767/?q=' + aiQ + '" target="_blank">' +
+          '🤖 不会？问一问 AI（本地）</a></div>';
+
+  el('main').innerHTML = html;
+
+  /* ---- 绑定事件 ---- */
+  var H = it.hints || [];
+  var hintBtn = el('hintBtn'), hintList = el('hintList'), refWrap = el('refWrap');
+
+  function renderHints(){
+    if (!st.hints){ hintList.innerHTML = '<div class="hint-empty">先自己试，卡住再点。</div>';
+      hintBtn.textContent = '💡 提示 1 / ' + H.length; }
+    else {
+      hintList.innerHTML = H.slice(0, st.hints).map(function(h, i){
+        return '<div class="hint-item"><span class="n">' + (i+1) + '</span>' + h.t +
+          (h.where ? '<span class="where">📍 写在哪：' + h.where + '</span>' : '') +
+          (h.why ? '<span class="why">💡 为什么：' + h.why + '</span>' : '') + '</div>';
+      }).join('');
+      if (st.hints < H.length) hintBtn.textContent = '💡 再看一层（' + (st.hints+1) + ' / ' + H.length + '）';
+      else { hintBtn.textContent = '💡 提示已全部展开'; hintBtn.disabled = true; }
+    }
+    if (st.hints >= H.length && !el('refBox') && it.reference){
+      var det = document.createElement('details'); det.id = 'refBox';
+      det.innerHTML = '<summary>看参考答案</summary><pre>' + esc(it.reference) + '</pre>';
+      refWrap.innerHTML = '<div class="locked" style="padding:0 0 6px">⚠ 先自己试过再看。</div>';
+      refWrap.appendChild(det);
+    }
+  }
+  hintBtn.addEventListener('click', function(){
+    if (st.hints >= H.length) return;
+    st.hints++; saveState(); renderHints();
+  });
+  renderHints();
+
+  /* 术语 */
+  var terms = it.terms || [];
+  var tBox = el('termBox'), tBtn = el('termBtn'), tSearch = el('termSearch');
+  function renderTerms(kw){
+    kw = (kw || '').trim().toLowerCase();
+    var list = terms.filter(function(t){
+      return !kw || (t.cn + ' ' + t.en + ' ' + t.what + ' ' + t.use).toLowerCase().indexOf(kw) >= 0;
+    });
+    tBox.innerHTML = list.length ? list.map(function(t){
+      return '<div class="term"><div class="th"><b>' + t.cn + '</b><code>' + t.en + '</code></div>' +
+        '<p>' + t.what + '</p><div class="use">' + t.use + '</div></div>';
+    }).join('') : '<div class="hint-empty" style="grid-column:1/-1">没有匹配的术语</div>';
+  }
+  tBtn.addEventListener('click', function(){
+    var open = tBox.style.display !== 'none';
+    tBox.style.display = open ? 'none' : 'grid';
+    tBtn.textContent = open ? '📖 展开（' + terms.length + '）' : '收起';
+    if (!open) renderTerms('');
+  });
+  tSearch.addEventListener('input', function(){ renderTerms(tSearch.value); });
+
+  /* 完成 / 重置 */
+  function markDone(){
+    st.done = true; saveState(); renderSide();
+    var t = document.createElement('div');
+    t.className = 'res ok'; t.textContent = '✓ 这题标记为完成';
+    el('main').appendChild(t);
+    setTimeout(function(){ renderQ(); }, 600);
+  }
+  var d1 = el('doneBtn'), d2 = el('doneBtn2');
+  if (d1) d1.addEventListener('click', markDone);
+  if (d2) d2.addEventListener('click', markDone);
+
+  el('resetAll').addEventListener('click', function(){
+    if (!confirm('清空这道题的记录（提示、代码、完成状态）？')) return;
+    delete STATE.items[it.id]; saveState(); renderSide(); renderQ();
+  });
+
+  /* 代码型 */
+  if (it.type === 'code'){
+    var ta = el('code'), prev = el('prev'), pbox = el('pbox'), vwEl = el('vw');
+    ta.value = st.code || it.starter || '';
+    function fit(){
+      var w = pbox.clientWidth || 600, sc = w / VW;
+      prev.style.transform = 'scale(' + sc + ')';
+      prev.style.height = (260 / sc) + 'px';
+      vwEl.textContent = VW + 'px';
+    }
+    function run(){
+      prev.srcdoc = ta.value;
+      st.code = ta.value; saveState();
+      setTimeout(fit, 60);
+    }
+    el('runBtn').addEventListener('click', run);
+    el('resetCode').addEventListener('click', function(){ ta.value = it.starter || ''; run(); });
+    el('narrowBtn').addEventListener('click', function(){
+      VW = (VW === 1100) ? 420 : 1100;
+      this.textContent = (VW === 1100) ? '📱 窄屏预览' : '🖥 桌面预览';
+      fit();
+    });
+    window.addEventListener('resize', fit);
+    run();
+  }
+
+  /* 选择题 */
+  if (it.type === 'choice'){
+    var opts = el('opts');
+    if (st.choice !== undefined) {
+      var r = opts.querySelector('input[value="' + st.choice + '"]');
+      if (r) r.checked = true;
+    }
+    el('checkBtn').addEventListener('click', function(){
+      var sel = opts.querySelector('input:checked');
+      var res = el('res');
+      if (!sel){ res.className = 'res no'; res.textContent = '先选一个选项。'; return; }
+      var i = Number(sel.value);
+      st.choice = i; saveState();
+      Array.prototype.forEach.call(opts.querySelectorAll('.opt'), function(o){
+        o.classList.remove('right', 'wrong');
+        var oi = Number(o.dataset.i);
+        if (oi === it.correct) o.classList.add('right');
+        else if (oi === i) o.classList.add('wrong');
+      });
+      if (i === it.correct){
+        res.className = 'res ok'; res.textContent = '✓ 对了。' + (it.explain || '');
+        st.done = true; saveState(); renderSide();
+      } else {
+        res.className = 'res no'; res.textContent = '✗ 不对。' + (it.explain || '');
+      }
+    });
+  }
+
+  /* 填空 */
+  if (it.type === 'fill'){
+    var fill = el('fill');
+    fill.value = st.fill || '';
+    fill.addEventListener('input', function(){ st.fill = fill.value; saveState(); });
+    el('checkBtn').addEventListener('click', function(){
+      var res = el('res');
+      var v = fill.value.trim().toLowerCase();
+      if (!v){ res.className = 'res no'; res.textContent = '先写答案。'; return; }
+      var ok = (it.answer || []).some(function(a){ return String(a).toLowerCase() === v; });
+      if (ok){
+        res.className = 'res ok'; res.textContent = '✓ 对了。' + (it.explain || '');
+        st.done = true; saveState(); renderSide();
+      } else {
+        res.className = 'res no'; res.textContent = '✗ 再想想。' + (it.hintTip || '');
+      }
+    });
+  }
+}
+
+/* ================= 启动：按科目动态加载题库 ================= */
+(function boot(){
+  var s = document.createElement('script');
+  s.src = 'data/' + SUBJECT + '.js';
+  s.onload = function(){
+    DATA = (window.EXERCISES || {})[SUBJECT];
+    if (!DATA){
+      el('main').innerHTML = '<div class="empty">题库格式不对：' + esc(SUBJECT) + '</div>';
+      return;
+    }
+    loadState();
+    var start = Number(new URLSearchParams(location.search).get('n') || 0);
+    cur = Math.max(0, Math.min(DATA.items.length - 1, start - 1));
+    goto(cur);
+  };
+  s.onerror = function(){
+    el('main').innerHTML = '<div class="empty">还没做好这个科目的题库：<b>' + esc(SUBJECT) +
+      '</b><br><br><a href="../index.html">返回知识库</a></div>';
+    el('subjSub').textContent = '暂无题库';
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

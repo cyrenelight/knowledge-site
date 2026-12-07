@@ -744,7 +744,8 @@ TEMPLATE = """<!DOCTYPE html>
 
 # 哪些知识页挂了练习：页面 id → (练习文件, 按钮文案)
 EXERCISES = {
-    "41-html-css": ("练习/html-03.html", "HTML：让两张卡片并排"),
+    "41-html-css": ("练习/play.html?subject=html", "HTML 与 CSS：20 道题，由易到难"),
+    "11-web-basic": ("练习/play.html?subject=html", "HTML 与 CSS：20 道题，由易到难"),
     "04-vm": ("练习/vm-01.html", "虚拟机：用命令查出开放的端口"),
 }
 
