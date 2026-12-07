@@ -119,6 +119,13 @@
   </div>
 </div>
 
+<script id="require" type="application/json">
+{
+  "answer_must_be": ["v==='22'"],
+  "reference_contains": ["ss -tlnp"],
+  "comment": "ss -tlnp 的输出里 sshd 在 22 端口，答案必须是 22"
+}
+</script>
 <script>
 /* ====== 预置的"假系统" ====== */
 var OUTPUTS = {
