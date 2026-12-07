@@ -73,7 +73,14 @@ def main():
             total_ok += ok
             total_fail += (not ok)
 
-        # 4) 判定答案必须与题目一致（针对填空型）
+        # 4) 必须有术语卡（知道思路但不知道英文，是常见卡点）
+        term_count = html.count('{cn:')
+        ok = term_count >= 3
+        print(f"    {'✓' if ok else '✗'} 术语卡：{term_count} 个（至少 3 个）")
+        total_ok += ok
+        total_fail += (not ok)
+
+        # 5) 判定答案必须与题目一致（针对填空型）
         for item in req.get("answer_must_be", []):
             ok = item in html
             print(f"    {'✓' if ok else '✗'} 判定答案：{item}")

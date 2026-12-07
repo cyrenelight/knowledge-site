@@ -68,6 +68,29 @@
   details summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;color:var(--soft)}
   details pre{margin:0;padding:14px;overflow:auto;font:12.5px/1.7 Consolas,monospace;color:#4a4038}
   .locked{color:var(--muted);font-size:13.5px;padding:11px 14px}
+
+  /* ===== 术语卡 ===== */
+  .term-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .term-search {
+    flex:1; min-width:140px; padding:7px 11px; border:1px solid var(--line);
+    border-radius:9px; background:var(--bg); font-size:13px; outline:none;
+  }
+  .term-search:focus { border-color:var(--accent); }
+  .terms { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  @media (max-width:760px){ .terms{ grid-template-columns:1fr; } }
+  .term {
+    background:var(--panel2); border:1px solid var(--line); border-radius:12px;
+    padding:12px 13px;
+  }
+  .term .th { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .term .th b { font-size:14px; }
+  .term .th code {
+    font:12px/1 Consolas,monospace; background:#fdf1e8; color:#a3623f;
+    padding:3px 7px; border-radius:5px; border:1px solid #f4dcc8;
+  }
+  .term p { margin:0 0 6px; font-size:13.5px; color:var(--soft); line-height:1.65; }
+  .term .use { font-size:12.5px; color:var(--accent); }
+  .term .use::before { content:"这题里："; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -107,7 +130,20 @@
     </div>
   </div>
 
-  <div class="card">
+
+  <div class="card" id="termCard">
+    <div class="term-head">
+      <h2 style="margin:0"><span class="dot"></span>术语卡</h2>
+      <input class="term-search" id="termSearch" placeholder="搜中文或英文，比如 间距 / gap" autocomplete="off">
+      <button id="termBtn">📖 展开（8 个）</button>
+    </div>
+    <div class="terms" id="termBox" style="display:none"></div>
+    <div style="margin-top:8px;color:var(--muted);font-size:12.5px">
+      知道思路但不知道英文怎么写？在这里查。术语框里的英文可以直接抄进代码。
+    </div>
+  </div>
+
+    <div class="card">
     <h2><span class="dot"></span>提示（点一次开一层）</h2>
     <button class="hint" id="hintBtn">💡 提示 1 / 3</button>
     <div id="hintList" style="margin-top:12px">
@@ -127,6 +163,56 @@
 }
 </script>
 <script>
+
+/* ====== 术语卡 ====== */
+var TERMS = [
+  {cn:"套接字统计", en:"ss", what:"Linux 查看网络连接和监听端口的命令，替代老的 netstat。", use:"查出谁在监听端口"},
+  {cn:"只看 TCP", en:"-t", what:"ss 的参数，只显示 TCP 连接（SSH 就是 TCP）。", use:"过滤掉无关协议"},
+  {cn:"只看监听", en:"-l", what:"只显示处于 LISTEN 状态的，不看已建立的连接。", use:"找「谁在等别人连进来」"},
+  {cn:"显示端口号", en:"-n", what:"端口用数字显示，不解析成服务名（22 而不是 ssh）。", use:"直接看到 22 这个数字"},
+  {cn:"显示进程", en:"-p", what:"显示哪个进程占着端口，通常要 root 权限。", use:"看到 users:((\"sshd\",pid=812))"},
+  {cn:"端口", en:"port", what:"一台机器上区分服务的编号，0~65535。SSH 默认 22，HTTP 80。", use:"答案是 22，SSH 的端口"},
+  {cn:"SSH 守护进程", en:"sshd", what:"Secure Shell 的服务端进程，让你能远程登录。", use:"监听 22 端口的那个进程"},
+  {cn:"网卡与地址", en:"ip a", what:"查看所有网卡和 IP。lo 是回环 127.0.0.1，eth0 是真实网卡。", use:"顺便看看这台机器有哪些 IP"}
+];
+
+var termBtn = document.getElementById('termBtn');
+var termBox = document.getElementById('termBox');
+var termSearch = document.getElementById('termSearch');
+
+function renderTerms(kw) {
+  kw = (kw || '').trim().toLowerCase();
+  var list = TERMS.filter(function (t) {
+    if (!kw) return true;
+    return (t.cn + ' ' + t.en + ' ' + t.what + ' ' + t.use).toLowerCase().indexOf(kw) >= 0;
+  });
+  if (!list.length) {
+    termBox.innerHTML = '<div class="hint-empty" style="grid-column:1/-1">没有匹配的术语</div>';
+    return;
+  }
+  termBox.innerHTML = list.map(function (t) {
+    return '<div class="term">' +
+      '<div class="th"><b>' + t.cn + '</b><code>' + t.en + '</code></div>' +
+      '<p>' + t.what + '</p>' +
+      '<div class="use">' + t.use + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+termBtn.addEventListener('click', function () {
+  var open = termBox.style.display !== 'none';
+  termBox.style.display = open ? 'none' : 'grid';
+  termBtn.textContent = open ? '📖 展开（' + TERMS.length + ' 个）' : '收起';
+  if (!open) renderTerms('');
+});
+termSearch.addEventListener('input', function () { renderTerms(termSearch.value); });
+
+if (location.hash.indexOf('terms') >= 0) {
+  termBox.style.display = 'grid';
+  renderTerms('');
+  termBtn.textContent = '收起';
+}
+
 /* ====== 预置的"假系统" ====== */
 var OUTPUTS = {
   'help': '可用命令：\n  ip a              看网卡和 IP\n  ss -tlnp          看谁在监听端口\n  systemctl status ssh   看 ssh 服务状态\n  whoami            我是谁\n  clear             清屏',

@@ -90,6 +90,29 @@
   .locked{color:var(--muted);font-size:13.5px;padding:11px 14px}
 
   .foot{margin-top:20px;color:var(--muted);font-size:12.5px;line-height:1.9}
+
+  /* ===== 术语卡 ===== */
+  .term-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .term-search {
+    flex:1; min-width:140px; padding:7px 11px; border:1px solid var(--line);
+    border-radius:9px; background:var(--bg); font-size:13px; outline:none;
+  }
+  .term-search:focus { border-color:var(--accent); }
+  .terms { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  @media (max-width:760px){ .terms{ grid-template-columns:1fr; } }
+  .term {
+    background:var(--panel2); border:1px solid var(--line); border-radius:12px;
+    padding:12px 13px;
+  }
+  .term .th { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+  .term .th b { font-size:14px; }
+  .term .th code {
+    font:12px/1 Consolas,monospace; background:#fdf1e8; color:#a3623f;
+    padding:3px 7px; border-radius:5px; border:1px solid #f4dcc8;
+  }
+  .term p { margin:0 0 6px; font-size:13.5px; color:var(--soft); line-height:1.65; }
+  .term .use { font-size:12.5px; color:var(--accent); }
+  .term .use::before { content:"这题里："; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -121,6 +144,18 @@
           <li><input type="checkbox" data-k="c3"><span>窗口拖窄时会不会挤在一起？</span></li>
         </ul>
       </div>
+
+  <div class="card" id="termCard">
+    <div class="term-head">
+      <h2 style="margin:0"><span class="dot"></span>术语卡</h2>
+      <input class="term-search" id="termSearch" placeholder="搜中文或英文，比如 间距 / gap" autocomplete="off">
+      <button id="termBtn">📖 展开（8 个）</button>
+    </div>
+    <div class="terms" id="termBox" style="display:none"></div>
+    <div style="margin-top:8px;color:var(--muted);font-size:12.5px">
+      知道思路但不知道英文怎么写？在这里查。术语框里的英文可以直接抄进代码。
+    </div>
+  </div>
 
       <div class="card" style="margin-top:18px">
         <h2><span class="dot"></span>提示（点一次开一层）</h2>
@@ -168,6 +203,56 @@
 }
 </script>
 <script>
+
+/* ====== 术语卡 ====== */
+var TERMS = [
+  {cn:"弹性布局", en:"display: flex", what:"把父元素变成「弹性容器」，里面的子元素默认横着排成一行。", use:"让两张卡片并排"},
+  {cn:"间距", en:"gap: 12px", what:"弹性容器里子元素之间的空隙，横竖都管，比 margin 更省事。", use:"卡片之间留 12px"},
+  {cn:"均分剩余空间", en:"flex: 1", what:"让子元素平分父元素的宽度（简写，等于 grow/shrink/basis）。", use:"两张卡各占一半"},
+  {cn:"主轴方向", en:"flex-direction", what:"决定子元素横着排（row）还是竖着排（column）。", use:"窄屏时改成 column 让卡片上下排"},
+  {cn:"换行", en:"flex-wrap: wrap", what:"子元素放不下时换到下一行，不换行就会被挤压。", use:"另一种实现「窄屏换行」的思路"},
+  {cn:"媒体查询", en:"@media (max-width: 900px)", what:"当屏幕宽度小于 900px 时，才应用花括号里的样式。", use:"让窗口变窄时卡片改为上下排列"},
+  {cn:"块级元素", en:"block element", what:"默认独占一行的元素，比如 div、p、h1，所以两个 div 会上下叠。", use:"理解题目里「为什么现在是上下排列」"},
+  {cn:"类选择器", en:".wrap", what:"点开头的选择器，匹配 class=\"wrap\" 的元素。", use:"选中包住两张卡片的容器"}
+];
+
+var termBtn = document.getElementById('termBtn');
+var termBox = document.getElementById('termBox');
+var termSearch = document.getElementById('termSearch');
+
+function renderTerms(kw) {
+  kw = (kw || '').trim().toLowerCase();
+  var list = TERMS.filter(function (t) {
+    if (!kw) return true;
+    return (t.cn + ' ' + t.en + ' ' + t.what + ' ' + t.use).toLowerCase().indexOf(kw) >= 0;
+  });
+  if (!list.length) {
+    termBox.innerHTML = '<div class="hint-empty" style="grid-column:1/-1">没有匹配的术语</div>';
+    return;
+  }
+  termBox.innerHTML = list.map(function (t) {
+    return '<div class="term">' +
+      '<div class="th"><b>' + t.cn + '</b><code>' + t.en + '</code></div>' +
+      '<p>' + t.what + '</p>' +
+      '<div class="use">' + t.use + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+termBtn.addEventListener('click', function () {
+  var open = termBox.style.display !== 'none';
+  termBox.style.display = open ? 'none' : 'grid';
+  termBtn.textContent = open ? '📖 展开（' + TERMS.length + ' 个）' : '收起';
+  if (!open) renderTerms('');
+});
+termSearch.addEventListener('input', function () { renderTerms(termSearch.value); });
+
+if (location.hash.indexOf('terms') >= 0) {
+  termBox.style.display = 'grid';
+  renderTerms('');
+  termBtn.textContent = '收起';
+}
+
 /* ============ 题目数据 ============ */
 var STARTER = `<!DOCTYPE html>
 <html>
