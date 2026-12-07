@@ -1,7 +1,7 @@
 window.EXERCISES = window.EXERCISES || {};
 window.EXERCISES['linux'] = {
  "title": "Linux 与终端",
- "sub": "20 题 · 命令填空 + 选择题",
+ "sub": "课程 35 题 + 20 题基础 + 1 道项目题",
  "items": [
   {
    "id": "lx-01",
@@ -1285,6 +1285,2295 @@ window.EXERCISES['linux'] = {
    "topic": "进程",
    "topicKey": "t-2",
    "group": "t-2"
+  },
+  {
+   "id": "lx01-01",
+   "group": "linux01",
+   "lv": 1,
+   "type": "fill",
+   "title": "我在哪个目录",
+   "task": "打开终端，想知道自己当前在哪个目录，命令是什么？",
+   "answer": [
+    "pwd"
+   ],
+   "explain": "pwd = print working directory，打印当前路径。",
+   "hintTip": "答案是 `pwd`。",
+   "hints": [
+    {
+     "t": "三个字母",
+     "where": "pwd",
+     "why": "print working directory"
+    },
+    {
+     "t": "看什么",
+     "where": "输出的绝对路径",
+     "why": "末尾就是你现在的位置"
+    },
+    {
+     "t": "配合 cd",
+     "where": "cd 之后 pwd 确认",
+     "why": "养成确认习惯"
+    },
+    {
+     "t": "怎么自查",
+     "where": "输出以 / 开头",
+     "why": "说明是绝对路径"
+    },
+    {
+     "t": "常见坑",
+     "where": "和 ls 混",
+     "why": "pwd 告诉我「在哪」，ls 告诉我「有什么」"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "当前目录",
+     "en": "pwd",
+     "what": "打印工作目录。",
+     "use": "确认位置"
+    },
+    {
+     "cn": "绝对路径",
+     "en": "/home/kali",
+     "what": "从根写起。",
+     "use": "不会迷路"
+    },
+    {
+     "cn": "切换",
+     "en": "cd",
+     "what": "换目录。",
+     "use": "配合 pwd"
+    }
+   ],
+   "topic": "认识终端",
+   "topicKey": "linux01"
+  },
+  {
+   "id": "lx01-02",
+   "group": "linux01",
+   "lv": 1,
+   "type": "fill",
+   "title": "看家目录全部内容",
+   "task": "查看家目录里所有文件和隐藏文件（长格式），命令是什么？",
+   "answer": [
+    "ls -la ~",
+    "ls -la",
+    "ls -al ~"
+   ],
+   "explain": "-l 长格式、-a 含隐藏文件；~ 表示家目录。",
+   "hintTip": "答案是 `ls -la ~`。",
+   "hints": [
+    {
+     "t": "参数",
+     "where": "-l 详情、-a 全部",
+     "why": "可写成 -la"
+    },
+    {
+     "t": "家目录",
+     "where": "~ 或 cd ~",
+     "why": "当前用户的主目录"
+    },
+    {
+     "t": "隐藏文件",
+     "where": "以 . 开头",
+     "why": "比如 .bashrc"
+    },
+    {
+     "t": "怎么自查",
+     "where": "能看到 . 和 .. 两行",
+     "why": "说明 -a 生效"
+    },
+    {
+     "t": "常见坑",
+     "where": "只看 ls",
+     "why": "隐藏文件看不到"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "列出",
+     "en": "ls",
+     "what": "列目录内容。",
+     "use": "看文件"
+    },
+    {
+     "cn": "隐藏文件",
+     "en": "-a",
+     "what": "显示点文件。",
+     "use": "看全部"
+    },
+    {
+     "cn": "家目录",
+     "en": "~",
+     "what": "主目录简写。",
+     "use": "快速进入"
+    }
+   ],
+   "topic": "认识终端",
+   "topicKey": "linux01"
+  },
+  {
+   "id": "lx01-03",
+   "group": "linux01",
+   "lv": 1,
+   "type": "fill",
+   "title": "进出目录",
+   "task": "进入 Documents 再返回上一级，写出两条命令。",
+   "answer": [
+    "cd documents",
+    "cd Documents",
+    "cd Documents; cd ..",
+    "cd ~/Documents"
+   ],
+   "explain": "cd 目录进入，cd .. 返回上一级。",
+   "hintTip": "答案：`cd Documents` 然后 `cd ..`。",
+   "hints": [
+    {
+     "t": "进入",
+     "where": "cd Documents",
+     "why": "相对当前目录"
+    },
+    {
+     "t": "返回",
+     "where": "cd ..",
+     "why": "两个点表示上一级"
+    },
+    {
+     "t": "一次回家",
+     "where": "cd ~",
+     "why": "直接回到家目录"
+    },
+    {
+     "t": "怎么自查",
+     "where": "pwd 看路径变化",
+     "why": "进去再回来"
+    },
+    {
+     "t": "常见坑",
+     "where": "大小写",
+     "why": "Linux 区分大小写，documents ≠ Documents"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "切换目录",
+     "en": "cd",
+     "what": "change directory。",
+     "use": "进出"
+    },
+    {
+     "cn": "上级",
+     "en": "..",
+     "what": "上一级目录。",
+     "use": "cd .."
+    },
+    {
+     "cn": "大小写",
+     "en": "敏感",
+     "what": "Linux 区分大小写。",
+     "use": "路径要写对"
+    }
+   ],
+   "topic": "认识终端",
+   "topicKey": "linux01"
+  },
+  {
+   "id": "lx01-04",
+   "group": "linux01",
+   "lv": 1,
+   "type": "fill",
+   "title": "打印一句话",
+   "task": "用 echo 打印你的名字，命令怎么写？",
+   "answer": [
+    "echo 昔涟",
+    "echo 你的名字",
+    "echo \"昔涟\""
+   ],
+   "explain": "echo 后面跟内容，原样输出到终端。",
+   "hintTip": "答案是 `echo 昔涟`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "echo 内容",
+     "why": "原样输出"
+    },
+    {
+     "t": "带空格",
+     "where": "用引号包起来",
+     "why": "echo \"hello world\""
+    },
+    {
+     "t": "常用场景",
+     "where": "配合 > 写文件",
+     "why": "echo hi > a.txt"
+    },
+    {
+     "t": "怎么自查",
+     "where": "终端显示你写的内容",
+     "why": "没有多余符号"
+    },
+    {
+     "t": "常见坑",
+     "where": "中文没加引号",
+     "why": "一般也能输出，但空格会出问题"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "输出",
+     "en": "echo",
+     "what": "打印文本。",
+     "use": "测试"
+    },
+    {
+     "cn": "引号",
+     "en": "\" \"",
+     "what": "包住带空格的内容。",
+     "use": "整句"
+    },
+    {
+     "cn": "重定向",
+     "en": ">",
+     "what": "写到文件。",
+     "use": "echo hi > a.txt"
+    }
+   ],
+   "topic": "认识终端",
+   "topicKey": "linux01"
+  },
+  {
+   "id": "lx01-05",
+   "group": "linux01",
+   "lv": 2,
+   "type": "choice",
+   "title": "敲错命令会怎样",
+   "task": "输入 lss 回车，终端会显示什么？",
+   "options": [
+    "command not found（找不到命令）",
+    "自动纠正成 ls",
+    "没有反应",
+    "重启终端"
+   ],
+   "correct": 0,
+   "explain": "Shell 找不到这个命令就会报 command not found；这也说明命令名必须精确。",
+   "hints": [
+    {
+     "t": "报错含义",
+     "where": "找不到这个命令",
+     "why": "拼写错误或没安装"
+    },
+    {
+     "t": "怎么确认",
+     "where": "which lss 没有输出",
+     "why": "which ls 有路径"
+    },
+    {
+     "t": "补救",
+     "where": "用 tab 补全",
+     "why": "减少拼写错误"
+    },
+    {
+     "t": "怎么自查",
+     "where": "报错里会带上你敲的那个词",
+     "why": "就是它没找到"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为命令名可以简写",
+     "why": "不行，必须准确"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "找不到命令",
+     "en": "command not found",
+     "what": "命令不存在。",
+     "use": "拼写错误"
+    },
+    {
+     "cn": "查找命令",
+     "en": "which",
+     "what": "命令在哪。",
+     "use": "确认存在"
+    },
+    {
+     "cn": "补全",
+     "en": "Tab",
+     "what": "自动补全。",
+     "use": "少打错"
+    }
+   ],
+   "topic": "认识终端",
+   "topicKey": "linux01"
+  },
+  {
+   "id": "lx02-01",
+   "group": "linux02",
+   "lv": 2,
+   "type": "fill",
+   "title": "建文件夹和子文件夹",
+   "task": "在家目录建「练习」文件夹，里面再建三个子文件夹（a/b/c），命令怎么写？",
+   "answer": [
+    "mkdir -p ~/练习/a ~/练习/b ~/练习/c",
+    "mkdir -p ~/练习/{a,b,c}"
+   ],
+   "explain": "mkdir -p 可以一次建多级目录，不存在就自动创建。",
+   "hintTip": "答案示例：`mkdir -p ~/练习/{a,b,c}`。",
+   "hints": [
+    {
+     "t": "建目录",
+     "where": "mkdir 名字",
+     "why": "一个目录"
+    },
+    {
+     "t": "多级",
+     "where": "-p",
+     "why": "父目录不存在也自动建"
+    },
+    {
+     "t": "一次多个",
+     "where": "mkdir a b c",
+     "why": "空格分隔"
+    },
+    {
+     "t": "怎么自查",
+     "where": "ls ~/练习 看到三个目录",
+     "why": "名字对"
+    },
+    {
+     "t": "常见坑",
+     "where": "中文目录名带空格",
+     "why": "要用引号包住"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "建目录",
+     "en": "mkdir",
+     "what": "创建文件夹。",
+     "use": "练习"
+    },
+    {
+     "cn": "多级创建",
+     "en": "-p",
+     "what": "父目录自动建。",
+     "use": "一次到位"
+    },
+    {
+     "cn": "批量",
+     "en": "{a,b,c}",
+     "what": "花括号展开。",
+     "use": "一次建三个"
+    }
+   ],
+   "topic": "文件操作",
+   "topicKey": "linux02"
+  },
+  {
+   "id": "lx02-02",
+   "group": "linux02",
+   "lv": 2,
+   "type": "fill",
+   "title": "写一句话进文件",
+   "task": "在 a 目录里建 hello.txt，写入一句歌词，命令怎么写？",
+   "answer": [
+    "echo \"歌词\" > ~/练习/a/hello.txt",
+    "echo 歌词 > ~/练习/a/hello.txt"
+   ],
+   "explain": "echo + 重定向 > 就能写文件（覆盖）。",
+   "hintTip": "答案示例：`echo \"我的歌词\" > ~/练习/a/hello.txt`。",
+   "hints": [
+    {
+     "t": "写入",
+     "where": "echo 内容 > 文件",
+     "why": "> 是覆盖写入"
+    },
+    {
+     "t": "中文",
+     "where": "加引号更稳",
+     "why": "空格和特殊字符都不会出事"
+    },
+    {
+     "t": "追加",
+     "where": ">> 追加",
+     "why": "不覆盖原内容"
+    },
+    {
+     "t": "怎么自查",
+     "where": "cat hello.txt 看到内容",
+     "why": "内容正确"
+    },
+    {
+     "t": "常见坑",
+     "where": "> 和 >> 用反",
+     "why": "用 > 会清空原文件"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "输出重定向",
+     "en": ">",
+     "what": "写到文件。",
+     "use": "创建文件"
+    },
+    {
+     "cn": "追加",
+     "en": ">>",
+     "what": "写末尾。",
+     "use": "日志"
+    },
+    {
+     "cn": "查看",
+     "en": "cat",
+     "what": "看文件内容。",
+     "use": "验证"
+    }
+   ],
+   "topic": "文件操作",
+   "topicKey": "linux02"
+  },
+  {
+   "id": "lx02-03",
+   "group": "linux02",
+   "lv": 2,
+   "type": "fill",
+   "title": "复制、改名、移动",
+   "task": "把 hello.txt 复制一份叫 hello2.txt，再移到 b 目录，写出两条命令。",
+   "answer": [
+    "cp ~/练习/a/hello.txt ~/练习/a/hello2.txt; mv ~/练习/a/hello2.txt ~/练习/b/"
+   ],
+   "explain": "cp 复制，mv 移动（同目录下就是改名）。",
+   "hintTip": "答案：`cp hello.txt hello2.txt` 然后 `mv hello2.txt ../b/`。",
+   "hints": [
+    {
+     "t": "复制",
+     "where": "cp 源 目标",
+     "why": "原文件保留"
+    },
+    {
+     "t": "改名",
+     "where": "mv 旧 新",
+     "why": "同目录移动即改名"
+    },
+    {
+     "t": "移动",
+     "where": "mv 文件 目录/",
+     "why": "移到别处"
+    },
+    {
+     "t": "怎么自查",
+     "where": "ls b 里能看到 hello2.txt",
+     "why": "原文件还在 a"
+    },
+    {
+     "t": "常见坑",
+     "where": "目标目录不存在",
+     "why": "mv 会把它当文件名"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "复制",
+     "en": "cp",
+     "what": "复制文件。",
+     "use": "备份"
+    },
+    {
+     "cn": "移动/改名",
+     "en": "mv",
+     "what": "移动或改名。",
+     "use": "整理"
+    },
+    {
+     "cn": "目录结尾斜杠",
+     "en": "目录/",
+     "what": "明确是目录。",
+     "use": "避免歧义"
+    }
+   ],
+   "topic": "文件操作",
+   "topicKey": "linux02"
+  },
+  {
+   "id": "lx02-04",
+   "group": "linux02",
+   "lv": 3,
+   "type": "fill",
+   "title": "找回刚才的文件",
+   "task": "用 find 在家目录里找 hello2.txt，命令怎么写？",
+   "answer": [
+    "find ~ -name hello2.txt",
+    "find /home -name hello2.txt"
+   ],
+   "explain": "find 路径 -name 文件名，递归查找。",
+   "hintTip": "答案是 `find ~ -name hello2.txt`。",
+   "hints": [
+    {
+     "t": "语法",
+     "where": "find 范围 -name 名字",
+     "why": "从哪找、找什么"
+    },
+    {
+     "t": "范围",
+     "where": "~ 或 /home",
+     "why": "家目录"
+    },
+    {
+     "t": "忽略错误",
+     "where": "2>/dev/null",
+     "why": "权限报错不刷屏"
+    },
+    {
+     "t": "怎么自查",
+     "where": "输出路径以 hello2.txt 结尾",
+     "why": "能对应上"
+    },
+    {
+     "t": "常见坑",
+     "where": "通配符没加引号",
+     "why": "shell 先展开，find 就找不到"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "查找",
+     "en": "find",
+     "what": "递归找文件。",
+     "use": "找丢的文件"
+    },
+    {
+     "cn": "按名字",
+     "en": "-name",
+     "what": "匹配文件名。",
+     "use": "hello2.txt"
+    },
+    {
+     "cn": "错误丢弃",
+     "en": "2>/dev/null",
+     "what": "不看报错。",
+     "use": "清爽输出"
+    }
+   ],
+   "topic": "文件操作",
+   "topicKey": "linux02"
+  },
+  {
+   "id": "lx02-05",
+   "group": "linux02",
+   "lv": 3,
+   "type": "choice",
+   "title": "rm 的注意点",
+   "task": "关于 rm，下面哪个说法对？",
+   "options": [
+    "rm 删除后不进回收站，基本无法恢复",
+    "rm 会先问一遍再删",
+    "rm 只能删空目录",
+    "rm 删掉的文件在 ~/.trash 里"
+   ],
+   "correct": 0,
+   "explain": "Linux 命令行删除默认没有回收站；删之前一定确认路径，别在 / 或家目录乱用通配符。",
+   "hints": [
+    {
+     "t": "有没有回收站",
+     "where": "命令行 rm 没有",
+     "why": "删了就没了"
+    },
+    {
+     "t": "删目录",
+     "where": "rm -r 目录",
+     "why": "递归删除"
+    },
+    {
+     "t": "强制",
+     "where": "rm -f",
+     "why": "不提示，更危险"
+    },
+    {
+     "t": "怎么自查",
+     "where": "删除前先 ls 确认目标",
+     "why": "路径对再删"
+    },
+    {
+     "t": "常见坑",
+     "where": "rm -rf ~/*",
+     "why": "灾难级操作"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "删除",
+     "en": "rm",
+     "what": "删除文件。",
+     "use": "谨慎"
+    },
+    {
+     "cn": "递归",
+     "en": "-r",
+     "what": "删目录及内容。",
+     "use": "目录"
+    },
+    {
+     "cn": "强制",
+     "en": "-f",
+     "what": "不提示。",
+     "use": "更危险"
+    }
+   ],
+   "topic": "文件操作",
+   "topicKey": "linux02"
+  },
+  {
+   "id": "lx03-01",
+   "group": "linux03",
+   "lv": 2,
+   "type": "fill",
+   "title": "数一数有几个文件",
+   "task": "统计 ~/练习 目录下有几个文件，命令怎么写？",
+   "answer": [
+    "ls ~/练习 | wc -l"
+   ],
+   "explain": "ls 的输出交给 wc -l 数行数。",
+   "hintTip": "答案是 `ls ~/练习 | wc -l`。",
+   "hints": [
+    {
+     "t": "管道",
+     "where": "| 把输出交给下一个命令",
+     "why": "组合的基础"
+    },
+    {
+     "t": "计数",
+     "where": "wc -l",
+     "why": "数行"
+    },
+    {
+     "t": "只数文件",
+     "where": "ls -p | grep -v /",
+     "why": "排除目录"
+    },
+    {
+     "t": "怎么自查",
+     "where": "数字和 ls 出来的行数一致",
+     "why": "自己数一下"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为管道是重定向",
+     "why": "| 接命令，> 接文件"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "管道",
+     "en": "|",
+     "what": "输出转输入。",
+     "use": "组合命令"
+    },
+    {
+     "cn": "行数",
+     "en": "wc -l",
+     "what": "统计行数。",
+     "use": "计数"
+    },
+    {
+     "cn": "列出",
+     "en": "ls",
+     "what": "列文件。",
+     "use": "输入来源"
+    }
+   ],
+   "topic": "命令组合",
+   "topicKey": "linux03"
+  },
+  {
+   "id": "lx03-02",
+   "group": "linux03",
+   "lv": 2,
+   "type": "fill",
+   "title": "把列表存成文件",
+   "task": "把 ls -lah 的输出存到 列表.txt，命令怎么写？",
+   "answer": [
+    "ls -lah > 列表.txt"
+   ],
+   "explain": "重定向 > 把输出写进文件。",
+   "hintTip": "答案是 `ls -lah > 列表.txt`。",
+   "hints": [
+    {
+     "t": "重定向",
+     "where": "> 文件名",
+     "why": "覆盖写入"
+    },
+    {
+     "t": "追加",
+     "where": ">> 保留原内容",
+     "why": "日志常用"
+    },
+    {
+     "t": "怎么自查",
+     "where": "cat 列表.txt 看到内容",
+     "why": "行数对"
+    },
+    {
+     "t": "常见坑",
+     "where": "目录不存在",
+     "why": "会报 No such file"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "重定向",
+     "en": ">",
+     "what": "输出到文件。",
+     "use": "保存结果"
+    },
+    {
+     "cn": "追加",
+     "en": ">>",
+     "what": "写末尾。",
+     "use": "日志"
+    },
+    {
+     "cn": "长格式",
+     "en": "-lah",
+     "what": "详情+隐藏+可读大小。",
+     "use": "看全貌"
+    }
+   ],
+   "topic": "命令组合",
+   "topicKey": "linux03"
+  },
+  {
+   "id": "lx03-03",
+   "group": "linux03",
+   "lv": 3,
+   "type": "fill",
+   "title": "谁最占空间",
+   "task": "看当前目录下每个子目录占多少空间（人类可读），命令怎么写？",
+   "answer": [
+    "du -sh *"
+   ],
+   "explain": "du -sh 每个目录一行，-h 用 MB/GB 显示。",
+   "hintTip": "答案是 `du -sh *`。",
+   "hints": [
+    {
+     "t": "du",
+     "where": "du 看占用",
+     "why": "disk usage"
+    },
+    {
+     "t": "参数",
+     "where": "-s 汇总、-h 可读",
+     "why": "-sh"
+    },
+    {
+     "t": "排序",
+     "where": "du -sh * | sort -h",
+     "why": "从大到小"
+    },
+    {
+     "t": "怎么自查",
+     "where": "每个目录一行，单位是 K/M/G",
+     "why": "加起来接近总量"
+    },
+    {
+     "t": "常见坑",
+     "where": "和 df 混",
+     "why": "df 看分区，du 看目录"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "目录大小",
+     "en": "du -sh",
+     "what": "每个目录占多少。",
+     "use": "找大目录"
+    },
+    {
+     "cn": "排序",
+     "en": "sort -h",
+     "what": "按大小排。",
+     "use": "找罪魁"
+    },
+    {
+     "cn": "分区",
+     "en": "df -h",
+     "what": "磁盘剩余。",
+     "use": "另一个问题"
+    }
+   ],
+   "topic": "命令组合",
+   "topicKey": "linux03"
+  },
+  {
+   "id": "lx03-04",
+   "group": "linux03",
+   "lv": 3,
+   "type": "fill",
+   "title": "打包再解开",
+   "task": "把 ~/练习 打包成 练习.tar.gz，再解压，写出两条命令。",
+   "answer": [
+    "tar -czf 练习.tar.gz ~/练习; tar -xzf 练习.tar.gz"
+   ],
+   "explain": "-czf 打包压缩，-xzf 解压。",
+   "hintTip": "答案：`tar -czf 练习.tar.gz ~/练习`、`tar -xzf 练习.tar.gz`。",
+   "hints": [
+    {
+     "t": "打包",
+     "where": "-czf 包名 目录",
+     "why": "c 创建、z gzip、f 文件名"
+    },
+    {
+     "t": "解压",
+     "where": "-xzf 包名",
+     "why": "x 解压"
+    },
+    {
+     "t": "看内容",
+     "where": "tar -tzf 包名",
+     "why": "不解压先看"
+    },
+    {
+     "t": "怎么自查",
+     "where": "ls 有 tar.gz 文件，解压后目录还在",
+     "why": "两层都对"
+    },
+    {
+     "t": "常见坑",
+     "where": "参数顺序",
+     "why": "f 后面必须紧跟文件名"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "打包",
+     "en": "tar -czf",
+     "what": "创建压缩包。",
+     "use": "备份"
+    },
+    {
+     "cn": "解压",
+     "en": "tar -xzf",
+     "what": "解开包。",
+     "use": "恢复"
+    },
+    {
+     "cn": "预览",
+     "en": "tar -tzf",
+     "what": "列出内容。",
+     "use": "先看看"
+    }
+   ],
+   "topic": "命令组合",
+   "topicKey": "linux03"
+  },
+  {
+   "id": "lx03-05",
+   "group": "linux03",
+   "lv": 3,
+   "type": "fill",
+   "title": "找自己的 shell",
+   "task": "用 ps 和 grep 找出自己的 bash 进程，命令怎么写？",
+   "answer": [
+    "ps aux | grep bash"
+   ],
+   "explain": "ps aux 列出所有进程，grep 过滤。",
+   "hintTip": "答案是 `ps aux | grep bash`。",
+   "hints": [
+    {
+     "t": "进程列表",
+     "where": "ps aux",
+     "why": "全部进程"
+    },
+    {
+     "t": "过滤",
+     "where": "| grep bash",
+     "why": "只看含 bash 的行"
+    },
+    {
+     "t": "排除自己",
+     "where": "| grep -v grep",
+     "why": "去掉 grep 那一行"
+    },
+    {
+     "t": "怎么自查",
+     "where": "能看到你的 shell 进程和 PID",
+     "why": "PID 对应得上"
+    },
+    {
+     "t": "常见坑",
+     "where": "只写 ps",
+     "why": "进程太多看不清"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "进程",
+     "en": "ps aux",
+     "what": "列出所有进程。",
+     "use": "查找"
+    },
+    {
+     "cn": "过滤",
+     "en": "grep",
+     "what": "按关键词筛。",
+     "use": "bash"
+    },
+    {
+     "cn": "进程号",
+     "en": "PID",
+     "what": "进程唯一编号。",
+     "use": "杀进程"
+    }
+   ],
+   "topic": "命令组合",
+   "topicKey": "linux03"
+  },
+  {
+   "id": "lx04-01",
+   "group": "linux04",
+   "lv": 2,
+   "type": "fill",
+   "title": "看文件权限",
+   "task": "建一个 test.txt，查看它的权限，命令怎么写？",
+   "answer": [
+    "ls -l test.txt"
+   ],
+   "explain": "-l 会显示 rwx 权限位。",
+   "hintTip": "答案是 `ls -l test.txt`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "ls -l 文件",
+     "why": "长格式"
+    },
+    {
+     "t": "读权限",
+     "where": "如 -rw-r--r--",
+     "why": "属主/属组/其他人"
+    },
+    {
+     "t": "数字写法",
+     "where": "644 = rw-r--r--",
+     "why": "常用对照"
+    },
+    {
+     "t": "怎么自查",
+     "where": "第一列是 -rw-r--r-- 之类",
+     "why": "十位字符"
+    },
+    {
+     "t": "常见坑",
+     "where": "只看文件名",
+     "why": "不加 -l 看不到权限"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "长格式",
+     "en": "ls -l",
+     "what": "显示权限等详情。",
+     "use": "看权限"
+    },
+    {
+     "cn": "权限位",
+     "en": "rwx",
+     "what": "读/写/执行。",
+     "use": "理解 644"
+    },
+    {
+     "cn": "三类人",
+     "en": "属主/属组/其他",
+     "what": "权限分三组。",
+     "use": "分组看"
+    }
+   ],
+   "topic": "权限",
+   "topicKey": "linux04"
+  },
+  {
+   "id": "lx04-02",
+   "group": "linux04",
+   "lv": 2,
+   "type": "fill",
+   "title": "改成 600",
+   "task": "把 test.txt 的权限改成只有自己能读写（600），命令是什么？",
+   "answer": [
+    "chmod 600 test.txt"
+   ],
+   "explain": "chmod 600 = rw-------，其他人没有任何权限。",
+   "hintTip": "答案是 `chmod 600 test.txt`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "chmod 数字 文件",
+     "why": "数字是八进制"
+    },
+    {
+     "t": "600 含义",
+     "where": "属主 rw，其他无",
+     "why": "私有文件"
+    },
+    {
+     "t": "符号写法",
+     "where": "chmod u=rw,go= test.txt",
+     "why": "一样的效果"
+    },
+    {
+     "t": "怎么自查",
+     "where": "ls -l 显示 -rw-------",
+     "why": "其他人权限为 -"
+    },
+    {
+     "t": "常见坑",
+     "where": "给目录 600",
+     "why": "自己都进不去，需要 x 位"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "改权限",
+     "en": "chmod",
+     "what": "修改权限。",
+     "use": "600"
+    },
+    {
+     "cn": "八进制",
+     "en": "600",
+     "what": "rw-------。",
+     "use": "私有"
+    },
+    {
+     "cn": "目录需要 x",
+     "en": "执行位",
+     "what": "进目录靠 x。",
+     "use": "目录用 700/755"
+    }
+   ],
+   "topic": "权限",
+   "topicKey": "linux04"
+  },
+  {
+   "id": "lx04-03",
+   "group": "linux04",
+   "lv": 3,
+   "type": "fill",
+   "title": "脚本加执行权限",
+   "task": "写一个 hello.sh 打印「你好」，加上执行权限并运行，写出三条命令。",
+   "answer": [
+    "echo 'echo 你好' > hello.sh; chmod +x hello.sh; ./hello.sh"
+   ],
+   "explain": "脚本要能执行必须加 x 位，运行用 ./脚本名。",
+   "hintTip": "答案：`echo 'echo 你好' > hello.sh` → `chmod +x hello.sh` → `./hello.sh`。",
+   "hints": [
+    {
+     "t": "第一行",
+     "where": "#!/bin/bash",
+     "why": "指定解释器，建议加上"
+    },
+    {
+     "t": "加权限",
+     "where": "chmod +x hello.sh",
+     "why": "+x 执行位"
+    },
+    {
+     "t": "运行",
+     "where": "./hello.sh",
+     "why": "必须带 ./，否则会去 PATH 找"
+    },
+    {
+     "t": "怎么自查",
+     "where": "输出「你好」",
+     "why": "没有 Permission denied"
+    },
+    {
+     "t": "常见坑",
+     "where": "直接 hello.sh",
+     "why": "提示 command not found"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "执行权限",
+     "en": "+x",
+     "what": "允许运行。",
+     "use": "脚本"
+    },
+    {
+     "cn": "运行",
+     "en": "./脚本",
+     "what": "从当前目录执行。",
+     "use": "必须写 ./"
+    },
+    {
+     "cn": "解释器",
+     "en": "#!/bin/bash",
+     "what": "脚本第一行。",
+     "use": "指定 shell"
+    }
+   ],
+   "topic": "权限",
+   "topicKey": "linux04"
+  },
+  {
+   "id": "lx04-04",
+   "group": "linux04",
+   "lv": 4,
+   "type": "choice",
+   "title": "目录 000 还能进吗",
+   "task": "把一个目录 chmod 000，普通用户还能 cd 进去吗？",
+   "options": [
+    "不能，没有 x 权限就无法进入目录",
+    "能，只是看不到内容",
+    "能，而且能新建文件",
+    "能，root 也不行"
+   ],
+   "correct": 0,
+   "explain": "目录的 x 位代表「能否进入/穿过」，没有 x 连 cd 都不行；r 只决定能否列出名字。",
+   "hints": [
+    {
+     "t": "目录的权限含义",
+     "where": "r 列名、x 进入、w 新建",
+     "why": "和文件不同"
+    },
+    {
+     "t": "没有 x",
+     "where": "无法 cd、无法访问里面的文件",
+     "why": "即使文件本身可读"
+    },
+    {
+     "t": "root 例外",
+     "where": "root 能绕过大部分限制",
+     "why": "但普通用户不行"
+    },
+    {
+     "t": "怎么自查",
+     "where": "chmod 000 后 cd 提示 Permission denied",
+     "why": "改回 755 又能进"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为 r 就够了",
+     "why": "目录必须 x"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "进入目录",
+     "en": "x 位",
+     "what": "目录的执行位。",
+     "use": "cd 需要"
+    },
+    {
+     "cn": "列目录",
+     "en": "r 位",
+     "what": "能看文件名。",
+     "use": "ls 需要"
+    },
+    {
+     "cn": "新建文件",
+     "en": "w 位",
+     "what": "能增删内容。",
+     "use": "touch 需要"
+    }
+   ],
+   "topic": "权限",
+   "topicKey": "linux04"
+  },
+  {
+   "id": "lx04-05",
+   "group": "linux04",
+   "lv": 4,
+   "type": "choice",
+   "title": "umask 与 644",
+   "task": "新建文件的权限通常是 644，这是怎么来的？",
+   "options": [
+    "默认 666 减去 umask 022 得到 644",
+    "系统固定写死 644",
+    "由文件名决定",
+    "随机生成的"
+   ],
+   "correct": 0,
+   "explain": "创建文件默认 666（目录 777），减去 umask 里禁止的位，就得到实际权限。",
+   "hints": [
+    {
+     "t": "默认值",
+     "where": "文件 666、目录 777",
+     "why": "再减 umask"
+    },
+    {
+     "t": "umask 是什么",
+     "where": "禁止的权限位",
+     "why": "常见 022"
+    },
+    {
+     "t": "算一下",
+     "where": "666 - 022 = 644",
+     "why": "去掉组和其他人的写"
+    },
+    {
+     "t": "怎么自查",
+     "where": "umask 看当前值",
+     "why": "touch 新文件再用 ls -l 验证"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为 644 是硬编码",
+     "why": "改 umask 就会变"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "默认权限",
+     "en": "666",
+     "what": "文件创建上限。",
+     "use": "减 umask"
+    },
+    {
+     "cn": "掩码",
+     "en": "umask",
+     "what": "禁止哪些位。",
+     "use": "022"
+    },
+    {
+     "cn": "结果",
+     "en": "644",
+     "what": "实际权限。",
+     "use": "常见值"
+    }
+   ],
+   "topic": "权限",
+   "topicKey": "linux04"
+  },
+  {
+   "id": "lx05-01",
+   "group": "linux05",
+   "lv": 2,
+   "type": "choice",
+   "title": "换源有什么用",
+   "task": "把 apt 源换成国内镜像（如清华源），主要效果是？",
+   "options": [
+    "下载软件包更快、更稳定",
+    "让系统更安全",
+    "自动升级内核",
+    "减少磁盘占用"
+   ],
+   "correct": 0,
+   "explain": "源决定从哪下载；国内镜像延迟低，速度明显变快。",
+   "hints": [
+    {
+     "t": "源是什么",
+     "where": "软件包的下载地址",
+     "why": "决定快慢"
+    },
+    {
+     "t": "换完要做什么",
+     "where": "apt update 刷新索引",
+     "why": "不然还是旧列表"
+    },
+    {
+     "t": "怎么验证",
+     "where": "apt update 的速度和报错",
+     "why": "明显变快就对了"
+    },
+    {
+     "t": "怎么自查",
+     "where": "apt policy 看源地址",
+     "why": "是镜像站"
+    },
+    {
+     "t": "常见坑",
+     "where": "改了源不 update",
+     "why": "装的还是旧版本"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "软件源",
+     "en": "apt source",
+     "what": "下载地址列表。",
+     "use": "换镜像"
+    },
+    {
+     "cn": "刷新索引",
+     "en": "apt update",
+     "what": "更新包列表。",
+     "use": "换源后必做"
+    },
+    {
+     "cn": "升级",
+     "en": "apt upgrade",
+     "what": "升级已装软件。",
+     "use": "另一个动作"
+    }
+   ],
+   "topic": "软件安装",
+   "topicKey": "linux05"
+  },
+  {
+   "id": "lx05-02",
+   "group": "linux05",
+   "lv": 2,
+   "type": "fill",
+   "title": "装 tree 并看两层",
+   "task": "安装 tree，然后只看家目录两层结构，写出两条命令。",
+   "answer": [
+    "sudo apt install -y tree; tree -l 2 ~",
+    "apt install tree; tree -L 2 ~"
+   ],
+   "explain": "apt install 装包，tree -L 2 限制深度。",
+   "hintTip": "答案：`sudo apt install tree` 然后 `tree -L 2 ~`。",
+   "hints": [
+    {
+     "t": "安装",
+     "where": "sudo apt install tree",
+     "why": "需要管理员权限"
+    },
+    {
+     "t": "限制深度",
+     "where": "-L 2",
+     "why": "只看两层"
+    },
+    {
+     "t": "只看目录",
+     "where": "-d",
+     "why": "不显示文件"
+    },
+    {
+     "t": "怎么自查",
+     "where": "能画出目录树",
+     "why": "层级符合预期"
+    },
+    {
+     "t": "常见坑",
+     "where": "大小写",
+     "why": "是 -L 不是 -l（-l 是软链接跟随）"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "安装",
+     "en": "apt install",
+     "what": "装软件包。",
+     "use": "tree"
+    },
+    {
+     "cn": "目录树",
+     "en": "tree",
+     "what": "树形显示目录。",
+     "use": "看结构"
+    },
+    {
+     "cn": "深度",
+     "en": "-L 2",
+     "what": "限制两层。",
+     "use": "避免刷屏"
+    }
+   ],
+   "topic": "软件安装",
+   "topicKey": "linux05"
+  },
+  {
+   "id": "lx05-03",
+   "group": "linux05",
+   "lv": 3,
+   "type": "choice",
+   "title": "htop 和 top 的区别",
+   "task": "htop 相比 top 最明显的优势是？",
+   "options": [
+    "可以鼠标点击、彩色显示、直接杀进程，界面更友好",
+    "占用内存更小",
+    "只能 root 用",
+    "不需要安装"
+   ],
+   "correct": 0,
+   "explain": "top 是系统自带的基础版；htop 更直观，能滚动、搜索、按 F9 杀进程。",
+   "hints": [
+    {
+     "t": "top 的特点",
+     "where": "自带、纯文本",
+     "why": "够用但不好用"
+    },
+    {
+     "t": "htop 加了什么",
+     "where": "颜色、鼠标、快捷键",
+     "why": "交互更好"
+    },
+    {
+     "t": "都能做什么",
+     "where": "看 CPU/内存、杀进程",
+     "why": "功能重合"
+    },
+    {
+     "t": "怎么自查",
+     "where": "htop 里按 F9 能选信号杀进程",
+     "why": "top 里要记快捷键"
+    },
+    {
+     "t": "常见坑",
+     "where": "以为 htop 一定装了",
+     "why": "需要 apt install htop"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "进程查看",
+     "en": "top",
+     "what": "系统自带。",
+     "use": "基础版"
+    },
+    {
+     "cn": "增强版",
+     "en": "htop",
+     "what": "更友好的界面。",
+     "use": "日常看"
+    },
+    {
+     "cn": "杀进程",
+     "en": "F9",
+     "what": "htop 里选信号。",
+     "use": "结束程序"
+    }
+   ],
+   "topic": "软件安装",
+   "topicKey": "linux05"
+  },
+  {
+   "id": "lx05-04",
+   "group": "linux05",
+   "lv": 2,
+   "type": "fill",
+   "title": "看包详情",
+   "task": "查看 nginx 这个包的详细信息（版本、大小、描述），命令怎么写？",
+   "answer": [
+    "apt show nginx"
+   ],
+   "explain": "apt show 会列出包的信息和依赖。",
+   "hintTip": "答案是 `apt show nginx`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "apt show 包名",
+     "why": "显示详情"
+    },
+    {
+     "t": "看什么",
+     "where": "Version、Size、Description",
+     "why": "版本和大小"
+    },
+    {
+     "t": "已装的看什么",
+     "where": "dpkg -l | grep nginx",
+     "why": "本地已安装"
+    },
+    {
+     "t": "怎么自查",
+     "where": "能看到版本号和描述",
+     "why": "信息完整"
+    },
+    {
+     "t": "常见坑",
+     "where": "包名写错",
+     "why": "会提示 Unable to locate package"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "包信息",
+     "en": "apt show",
+     "what": "查看详情。",
+     "use": "装前确认"
+    },
+    {
+     "cn": "已安装",
+     "en": "dpkg -l",
+     "what": "本地包列表。",
+     "use": "确认装了没"
+    },
+    {
+     "cn": "搜索",
+     "en": "apt search",
+     "what": "按关键词找包。",
+     "use": "不知道名字时"
+    }
+   ],
+   "topic": "软件安装",
+   "topicKey": "linux05"
+  },
+  {
+   "id": "lx05-05",
+   "group": "linux05",
+   "lv": 3,
+   "type": "fill",
+   "title": "卸载并清理",
+   "task": "卸载 tree，并清理不再需要的依赖，写出两条命令。",
+   "answer": [
+    "sudo apt remove -y tree; sudo apt autoremove -y"
+   ],
+   "explain": "remove 卸载，autoremove 清理孤立的依赖。",
+   "hintTip": "答案：`sudo apt remove tree`、`sudo apt autoremove`。",
+   "hints": [
+    {
+     "t": "卸载",
+     "where": "apt remove 包名",
+     "why": "保留配置文件"
+    },
+    {
+     "t": "彻底卸载",
+     "where": "apt purge 包名",
+     "why": "连配置一起删"
+    },
+    {
+     "t": "清理依赖",
+     "where": "apt autoremove",
+     "why": "删掉没人用的依赖"
+    },
+    {
+     "t": "怎么自查",
+     "where": "tree 命令不存在了",
+     "why": "which tree 无输出"
+    },
+    {
+     "t": "常见坑",
+     "where": "直接 autoremove",
+     "why": "确认它列出的包你都不需要"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "卸载",
+     "en": "apt remove",
+     "what": "删除软件包。",
+     "use": "tree"
+    },
+    {
+     "cn": "清理",
+     "en": "apt autoremove",
+     "what": "删除孤立依赖。",
+     "use": "省空间"
+    },
+    {
+     "cn": "彻底删",
+     "en": "apt purge",
+     "what": "连配置删。",
+     "use": "重装前"
+    }
+   ],
+   "topic": "软件安装",
+   "topicKey": "linux05"
+  },
+  {
+   "id": "lx06-01",
+   "group": "linux06",
+   "lv": 2,
+   "type": "fill",
+   "title": "找自己的 shell",
+   "task": "找到自己的 bash 进程，命令怎么写？",
+   "answer": [
+    "ps aux | grep bash"
+   ],
+   "explain": "ps aux 列出全部，grep 过滤。",
+   "hintTip": "答案是 `ps aux | grep bash`。",
+   "hints": [
+    {
+     "t": "列表",
+     "where": "ps aux",
+     "why": "所有进程"
+    },
+    {
+     "t": "过滤",
+     "where": "grep bash",
+     "why": "只看 bash"
+    },
+    {
+     "t": "排除自身",
+     "where": "grep -v grep",
+     "why": "去掉 grep 行"
+    },
+    {
+     "t": "怎么自查",
+     "where": "看到自己的 shell 和 PID",
+     "why": "PID 能对上"
+    },
+    {
+     "t": "常见坑",
+     "where": "只看名字",
+     "why": "容易混进别的 bash"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "进程",
+     "en": "ps aux",
+     "what": "列进程。",
+     "use": "查找"
+    },
+    {
+     "cn": "过滤",
+     "en": "grep",
+     "what": "筛选。",
+     "use": "bash"
+    },
+    {
+     "cn": "PID",
+     "en": "进程号",
+     "what": "唯一编号。",
+     "use": "操作目标"
+    }
+   ],
+   "topic": "进程与服务",
+   "topicKey": "linux06"
+  },
+  {
+   "id": "lx06-02",
+   "group": "linux06",
+   "lv": 3,
+   "type": "choice",
+   "title": "htop 按 CPU 排序找元凶",
+   "task": "在 htop 里按 CPU 占用排序，应该按哪个键？",
+   "options": [
+    "F6 选 PERCENT_CPU（或 P）",
+    "F1",
+    "F10",
+    "F2"
+   ],
+   "correct": 0,
+   "explain": "F6 打开排序菜单，选 CPU%；也可以直接按 P 快速按 CPU 排。",
+   "hints": [
+    {
+     "t": "排序菜单",
+     "where": "F6",
+     "why": "选排序字段"
+    },
+    {
+     "t": "快捷方式",
+     "where": "P 键",
+     "why": "直接按 CPU 排"
+    },
+    {
+     "t": "看结果",
+     "where": "第一行就是最占 CPU 的",
+     "why": "重点看它"
+    },
+    {
+     "t": "怎么自查",
+     "where": "CPU% 从高到低",
+     "why": "顺序正确"
+    },
+    {
+     "t": "常见坑",
+     "where": "按内存排序当成 CPU",
+     "why": "字段不同"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "排序",
+     "en": "F6",
+     "what": "选排序字段。",
+     "use": "CPU%"
+    },
+    {
+     "cn": "CPU 排序",
+     "en": "P",
+     "what": "按 CPU 占用排。",
+     "use": "找元凶"
+    },
+    {
+     "cn": "进程名",
+     "en": "COMMAND",
+     "what": "哪个程序。",
+     "use": "定位"
+    }
+   ],
+   "topic": "进程与服务",
+   "topicKey": "linux06"
+  },
+  {
+   "id": "lx06-03",
+   "group": "linux06",
+   "lv": 3,
+   "type": "fill",
+   "title": "起一个后台进程再杀",
+   "task": "起一个 sleep 1000 的后台进程，然后杀掉它，写出两条命令。",
+   "answer": [
+    "sleep 1000 &",
+    "kill %1",
+    "kill 进程号"
+   ],
+   "explain": "& 放到后台；kill 用 PID 或 jobs 编号。",
+   "hintTip": "答案：`sleep 1000 &`，然后 `kill %1`（或 kill PID）。",
+   "hints": [
+    {
+     "t": "后台",
+     "where": "命令 &",
+     "why": "放后台运行"
+    },
+    {
+     "t": "查编号",
+     "where": "jobs",
+     "why": "显示 [1] 之类"
+    },
+    {
+     "t": "杀掉",
+     "where": "kill %1 或 kill PID",
+     "why": "两种都行"
+    },
+    {
+     "t": "怎么自查",
+     "where": "jobs 里没有该任务了",
+     "why": "ps 也查不到"
+    },
+    {
+     "t": "常见坑",
+     "where": "kill 写错编号",
+     "why": "先 jobs 确认"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "后台运行",
+     "en": "&",
+     "what": "放后台。",
+     "use": "sleep"
+    },
+    {
+     "cn": "任务编号",
+     "en": "%1",
+     "what": "jobs 里的编号。",
+     "use": "kill %1"
+    },
+    {
+     "cn": "结束进程",
+     "en": "kill",
+     "what": "发信号。",
+     "use": "终止"
+    }
+   ],
+   "topic": "进程与服务",
+   "topicKey": "linux06"
+  },
+  {
+   "id": "lx06-04",
+   "group": "linux06",
+   "lv": 4,
+   "type": "choice",
+   "title": "开机自启的服务",
+   "task": "写一个自己的 systemd service 让程序开机自启，最关键的两步是？",
+   "options": [
+    "写 .service 文件放进 /etc/systemd/system/，然后 systemctl enable --now 服务名",
+    "把程序加到 crontab",
+    "在 .bashrc 里启动",
+    "开机手动运行"
+   ],
+   "correct": 0,
+   "explain": "systemd 服务要描述文件 + enable；enable 才会开机启动，--now 顺便立刻启动。",
+   "hints": [
+    {
+     "t": "写文件",
+     "where": "/etc/systemd/system/xxx.service",
+     "why": "描述怎么启动"
+    },
+    {
+     "t": "重载",
+     "where": "systemctl daemon-reload",
+     "why": "改完要重载"
+    },
+    {
+     "t": "启用",
+     "where": "systemctl enable --now xxx",
+     "why": "开机自启 + 立即启动"
+    },
+    {
+     "t": "怎么自查",
+     "where": "systemctl status xxx 显示 active",
+     "why": "重启后还在"
+    },
+    {
+     "t": "常见坑",
+     "where": "只 start 不 enable",
+     "why": "重启就没了"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "服务文件",
+     "en": ".service",
+     "what": "描述服务怎么跑。",
+     "use": "systemd"
+    },
+    {
+     "cn": "开机自启",
+     "en": "enable",
+     "what": "设置开机启动。",
+     "use": "常驻服务"
+    },
+    {
+     "cn": "状态",
+     "en": "status",
+     "what": "看运行情况。",
+     "use": "排错"
+    }
+   ],
+   "topic": "进程与服务",
+   "topicKey": "linux06"
+  },
+  {
+   "id": "lx06-05",
+   "group": "linux06",
+   "lv": 4,
+   "type": "fill",
+   "title": "看实时日志",
+   "task": "实时查看某个 systemd 服务的日志，命令怎么写？",
+   "answer": [
+    "journalctl -u 服务名 -f"
+   ],
+   "explain": "-u 指定服务，-f 跟随输出。",
+   "hintTip": "答案是 `journalctl -u 服务名 -f`。",
+   "hints": [
+    {
+     "t": "journalctl",
+     "where": "看 systemd 日志",
+     "why": "统一日志"
+    },
+    {
+     "t": "指定服务",
+     "where": "-u 服务名",
+     "why": "只看它"
+    },
+    {
+     "t": "实时",
+     "where": "-f",
+     "why": "像 tail -f"
+    },
+    {
+     "t": "怎么自查",
+     "where": "有新日志会不断滚动",
+     "why": "Ctrl+C 退出"
+    },
+    {
+     "t": "常见坑",
+     "where": "不带 -u",
+     "why": "会刷全系统日志"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "日志",
+     "en": "journalctl",
+     "what": "systemd 日志工具。",
+     "use": "排错"
+    },
+    {
+     "cn": "按服务",
+     "en": "-u",
+     "what": "只看某个服务。",
+     "use": "精准"
+    },
+    {
+     "cn": "跟随",
+     "en": "-f",
+     "what": "实时输出。",
+     "use": "盯着看"
+    }
+   ],
+   "topic": "进程与服务",
+   "topicKey": "linux06"
+  },
+  {
+   "id": "lx07-01",
+   "group": "linux07",
+   "lv": 1,
+   "type": "fill",
+   "title": "看自己的 IP",
+   "task": "查看本机网卡和 IP，命令是什么？",
+   "answer": [
+    "ip addr",
+    "ip a"
+   ],
+   "explain": "ip addr 列出所有网卡和地址。",
+   "hintTip": "答案是 `ip addr`。",
+   "hints": [
+    {
+     "t": "命令",
+     "where": "ip addr",
+     "why": "新版工具"
+    },
+    {
+     "t": "简写",
+     "where": "ip a",
+     "why": "常用"
+    },
+    {
+     "t": "看哪行",
+     "where": "inet 后面是 IPv4",
+     "why": "lo 是回环"
+    },
+    {
+     "t": "怎么自查",
+     "where": "能看到 eth0/wlan0 的地址",
+     "why": "不是只有 127.0.0.1"
+    },
+    {
+     "t": "常见坑",
+     "where": "用老命令 ifconfig",
+     "why": "有些系统没装"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "网卡信息",
+     "en": "ip addr",
+     "what": "列网卡和 IP。",
+     "use": "查地址"
+    },
+    {
+     "cn": "inet",
+     "en": "地址行",
+     "what": "IPv4 地址。",
+     "use": "定位"
+    },
+    {
+     "cn": "回环",
+     "en": "lo",
+     "what": "127.0.0.1。",
+     "use": "本机测试"
+    }
+   ],
+   "topic": "网络实践",
+   "topicKey": "linux07"
+  },
+  {
+   "id": "lx07-02",
+   "group": "linux07",
+   "lv": 3,
+   "type": "fill",
+   "title": "起临时网页服务",
+   "task": "用 Python 起一个 8000 端口的静态服务，再用 ss 看这个端口，写出两条命令。",
+   "answer": [
+    "python3 -m http.server 8000 &",
+    "ss -lntp | grep 8000"
+   ],
+   "explain": "http.server 内置就能起服务；ss -lntp 看监听端口。",
+   "hintTip": "答案：`python3 -m http.server 8000 &`，然后 `ss -lntp | grep 8000`。",
+   "hints": [
+    {
+     "t": "起服务",
+     "where": "python3 -m http.server 8000",
+     "why": "当前目录当网站根"
+    },
+    {
+     "t": "后台",
+     "where": "命令末尾加 &",
+     "why": "不阻塞终端"
+    },
+    {
+     "t": "看端口",
+     "where": "ss -lntp",
+     "why": "监听状态"
+    },
+    {
+     "t": "怎么自查",
+     "where": "浏览器访问 localhost:8000 能打开",
+     "why": "ss 里能看到 8000"
+    },
+    {
+     "t": "常见坑",
+     "where": "端口被占用",
+     "why": "换端口或先杀掉占用者"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "临时服务",
+     "en": "http.server",
+     "what": "Python 内置静态服务器。",
+     "use": "分享文件"
+    },
+    {
+     "cn": "监听端口",
+     "en": "ss -lntp",
+     "what": "看谁在听。",
+     "use": "验证"
+    },
+    {
+     "cn": "后台",
+     "en": "&",
+     "what": "放后台。",
+     "use": "继续用终端"
+    }
+   ],
+   "topic": "网络实践",
+   "topicKey": "linux07"
+  },
+  {
+   "id": "lx07-03",
+   "group": "linux07",
+   "lv": 4,
+   "type": "fill",
+   "title": "SSH 免密",
+   "task": "给自己配 SSH 免密（本机测试），写出两个关键命令。",
+   "answer": [
+    "ssh-keygen -t rsa",
+    "ssh-copy-id localhost",
+    "ssh-keygen; ssh-copy-id 用户@主机"
+   ],
+   "explain": "先生成密钥，再把公钥拷到目标机的 authorized_keys。",
+   "hintTip": "答案：`ssh-keygen -t rsa`，然后 `ssh-copy-id localhost`。",
+   "hints": [
+    {
+     "t": "生成密钥",
+     "where": "ssh-keygen -t rsa",
+     "why": "一路回车即可"
+    },
+    {
+     "t": "拷贝公钥",
+     "where": "ssh-copy-id 目标",
+     "why": "自动写入对方 authorized_keys"
+    },
+    {
+     "t": "验证",
+     "where": "ssh localhost 不再问密码",
+     "why": "成功标志"
+    },
+    {
+     "t": "怎么自查",
+     "where": "~/.ssh/ 下有 id_rsa 和 id_rsa.pub",
+     "why": "两个文件"
+    },
+    {
+     "t": "常见坑",
+     "where": "权限太开放",
+     "why": ".ssh 要 700，私钥 600"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "生成密钥",
+     "en": "ssh-keygen",
+     "what": "创建公私钥。",
+     "use": "免密基础"
+    },
+    {
+     "cn": "拷贝公钥",
+     "en": "ssh-copy-id",
+     "what": "写入目标机。",
+     "use": "免密"
+    },
+    {
+     "cn": "权限",
+     "en": "600",
+     "what": "私钥权限。",
+     "use": "安全要求"
+    }
+   ],
+   "topic": "网络实践",
+   "topicKey": "linux07"
+  },
+  {
+   "id": "lx07-04",
+   "group": "linux07",
+   "lv": 4,
+   "type": "fill",
+   "title": "传文件到虚拟机",
+   "task": "用 scp 把本地 a.txt 传到虚拟机的家目录，命令怎么写？",
+   "answer": [
+    "scp a.txt kali@192.168.56.10:~/",
+    "scp a.txt 用户@主机:~/"
+   ],
+   "explain": "scp 源 目标：目标写成 用户@主机:路径。",
+   "hintTip": "答案是 `scp a.txt kali@192.168.56.10:~/`。",
+   "hints": [
+    {
+     "t": "语法",
+     "where": "scp 源 用户@主机:路径",
+     "why": "冒号分隔主机和路径"
+    },
+    {
+     "t": "反向",
+     "where": "从远程拉回",
+     "why": "scp 用户@主机:文件 ."
+    },
+    {
+     "t": "目录要 -r",
+     "where": "scp -r 目录 目标",
+     "why": "递归"
+    },
+    {
+     "t": "怎么自查",
+     "where": "目标机上 ls 能看到文件",
+     "why": "大小一致"
+    },
+    {
+     "t": "常见坑",
+     "where": "主机不可达",
+     "why": "先 ping 通再传"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "传文件",
+     "en": "scp",
+     "what": "安全复制。",
+     "use": "跨机器"
+    },
+    {
+     "cn": "用户主机",
+     "en": "user@host",
+     "what": "目标地址。",
+     "use": "kali@ip"
+    },
+    {
+     "cn": "递归",
+     "en": "-r",
+     "what": "传目录。",
+     "use": "整个文件夹"
+    }
+   ],
+   "topic": "网络实践",
+   "topicKey": "linux07"
+  },
+  {
+   "id": "lx07-05",
+   "group": "linux07",
+   "lv": 4,
+   "type": "choice",
+   "title": "放行 80 端口",
+   "task": "用 ufw 放行 80 端口并从 Windows 浏览器访问，关键两步是？",
+   "options": [
+    "sudo ufw allow 80/tcp，然后确认 ufw status 显示放行",
+    "直接关掉防火墙",
+    "改 hosts 文件",
+    "重启网卡"
+   ],
+   "correct": 0,
+   "explain": "ufw allow 80/tcp 放行，status 确认生效；别用 disable 图省事。",
+   "hints": [
+    {
+     "t": "放行",
+     "where": "sudo ufw allow 80/tcp",
+     "why": "指定端口和协议"
+    },
+    {
+     "t": "确认",
+     "where": "sudo ufw status",
+     "why": "看到的规则"
+    },
+    {
+     "t": "验证",
+     "where": "Windows 浏览器访问虚拟机 IP",
+     "why": "能打开页面"
+    },
+    {
+     "t": "怎么自查",
+     "where": "status 里有 80/tcp ALLOW",
+     "why": "规则生效"
+    },
+    {
+     "t": "常见坑",
+     "where": "用 ufw disable",
+     "why": "等于关掉防护"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "防火墙",
+     "en": "ufw",
+     "what": "Ubuntu 简易防火墙。",
+     "use": "放行端口"
+    },
+    {
+     "cn": "放行",
+     "en": "allow 80/tcp",
+     "what": "允许该端口。",
+     "use": "开网页"
+    },
+    {
+     "cn": "查看规则",
+     "en": "ufw status",
+     "what": "当前规则。",
+     "use": "确认"
+    }
+   ],
+   "topic": "网络实践",
+   "topicKey": "linux07"
+  },
+  {
+   "id": "lx-proj",
+   "group": "linux07",
+   "lv": 5,
+   "type": "choice",
+   "title": "项目题：搭一个自己的「家庭文件站」",
+   "task": "要在虚拟机里搭一个局域网可访问的文件站：能看文件列表、能看日志、开机自启。下面哪个方案最完整？",
+   "options": [
+    "写一个 systemd 服务跑 python3 -m http.server（或 nginx），放行端口，重启验证自启，把访问日志重定向到文件并用 journalctl 查看",
+    "每次手动 python3 -m http.server",
+    "把文件拷到 Windows 桌面",
+    "用 U 盘传"
+   ],
+   "correct": 0,
+   "explain": "完整方案要覆盖：服务化（systemd）、权限（端口放行）、持久化（开机自启）、可观测（日志）。",
+   "hints": [
+    {
+     "t": "先能访问",
+     "where": "起服务 + 放行端口",
+     "why": "局域网内能打开"
+    },
+    {
+     "t": "再能持久",
+     "where": "写 systemd 服务并 enable",
+     "why": "重启后还在"
+    },
+    {
+     "t": "还要能查问题",
+     "where": "日志重定向或 journalctl",
+     "why": "出问题能定位"
+    },
+    {
+     "t": "安全",
+     "where": "只在内网、别映射公网",
+     "why": "家里用够了"
+    },
+    {
+     "t": "怎么自查",
+     "where": "重启虚拟机后直接能访问",
+     "why": "不需要手动操作"
+    }
+   ],
+   "terms": [
+    {
+     "cn": "服务化",
+     "en": "systemd",
+     "what": "让程序作为服务运行。",
+     "use": "开机自启"
+    },
+    {
+     "cn": "端口放行",
+     "en": "ufw allow",
+     "what": "防火墙允许访问。",
+     "use": "80"
+    },
+    {
+     "cn": "日志",
+     "en": "journalctl",
+     "what": "查看服务日志。",
+     "use": "排错"
+    },
+    {
+     "cn": "静态服务",
+     "en": "http.server",
+     "what": "把目录当网站。",
+     "use": "共享文件"
+    }
+   ],
+   "steps": [
+    "在虚拟机里选一个目录，起 http.server（或装 nginx）",
+    "写 xxx.service 文件，ExecStart 指向你的启动命令",
+    "systemctl daemon-reload + enable --now",
+    "ufw allow 端口，并从宿主机浏览器访问验证",
+    "重启虚拟机，确认服务自动起来",
+    "把日志写到文件或确认 journalctl 能查到"
+   ],
+   "topic": "网络实践",
+   "topicKey": "linux07"
   }
  ]
 };

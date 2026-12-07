@@ -780,7 +780,7 @@ EXERCISES = {
     "py09-project": ("练习/play.html?subject=py&group=py09", "本课课后练习：py09"),
     "155-python-basic": ("练习/play.html?subject=py", "Python：20 道题，由易到难"),
     "py01-setup": ("练习/play.html?subject=py&group=py01", "本课课后练习：py01"),
-    "linux03-commands": ("练习/play.html?subject=linux", "Linux 命令：20 道题"),
+    "linux03-commands": ("练习/play.html?subject=linux&group=linux03", "本课课后练习"),
     "06-terminal": ("练习/play.html?subject=linux", "Linux 命令：20 道题"),
     "17-network": ("练习/play.html?subject=net", "网络基础：20 道题"),
     "115-subnet": ("练习/play.html?subject=net", "网络基础：20 道题"),
