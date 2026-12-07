@@ -753,6 +753,15 @@ EXERCISES = {
     "py01-setup": ("练习/play.html?subject=py", "Python：20 道题，由易到难"),
     "linux03-commands": ("练习/play.html?subject=linux", "Linux 命令：20 道题"),
     "06-terminal": ("练习/play.html?subject=linux", "Linux 命令：20 道题"),
+    "17-network": ("练习/play.html?subject=net", "网络基础：20 道题"),
+    "115-subnet": ("练习/play.html?subject=net", "网络基础：20 道题"),
+    "git02-history": ("练习/play.html?subject=git", "Git：20 道题"),
+    "git01-basic": ("练习/play.html?subject=git", "Git：20 道题"),
+    "db02-query": ("练习/play.html?subject=db", "SQL：20 道题"),
+    "db00-track": ("练习/play.html?subject=db", "SQL：20 道题"),
+    "kali03-info": ("练习/play.html?subject=kali", "Kali：20 道题"),
+    "kali00-track": ("练习/play.html?subject=kali", "Kali：20 道题"),
+    "157-python-crawler": ("练习/play.html?subject=crawl", "爬虫：20 道题"),
     "04-vm": ("练习/vm-01.html", "虚拟机：用命令查出开放的端口"),
 }
 
