@@ -2016,6 +2016,11 @@ window.EXERCISES['linux'] = {
      "t": "常见坑",
      "where": "目录不存在",
      "why": "会报 No such file"
+    },
+    {
+     "t": "第 4 层 · 常见坑",
+     "where": "目标目录必须存在",
+     "why": "路径里有不存在的目录时，重定向会报 No such file or directory；先 mkdir 或确认路径"
     }
    ],
    "terms": [
